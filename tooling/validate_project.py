@@ -220,6 +220,29 @@ def check_input_actions(files: list[Path]) -> None:
            f"{len(declared)} declared, all references resolve" if not unknown else f"unknown actions: {unknown}")
 
 
+# -------------------------------------------- 2b. GDScript type-inference hazards
+# `var x := <Variant expression>` is a HARD COMPILE ERROR in GDScript
+# ("Cannot infer the type of ... because the value doesn't have a set type").
+# These are the four shapes that produced it during authoring.
+VARIANT_ASSIGN = re.compile(
+    r"^\s*var\s+\w+\s*:=\s*(?:\w+\.)?(?:get|call)\("
+    r"|^\s*var\s+\w+\s*:=\s*ThemeService\.get_setting\("
+    r"|^\s*var\s+\w+\s*:=\s*\w+\["
+)
+
+
+def check_variant_inference(path: Path, src: str) -> None:
+    hits = []
+    for idx, line in enumerate(src.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            continue
+        if VARIANT_ASSIGN.search(line):
+            hits.append(f"line {idx}: {stripped[:70]}")
+    record(f"type inference {path.relative_to(ROOT)}", not hits,
+           "no ':=' on Variant-returning expressions" if not hits else str(hits))
+
+
 # ------------------------------------------------------------------- 3. scenes
 EXT_RES = re.compile(r'\[ext_resource type="[^"]+" path="res://([^"]+)"')
 NODE_LINE = re.compile(r'^\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?', re.M)
@@ -319,6 +342,7 @@ def main() -> int:
         check_brackets(f, src)
         check_indentation(f, src)
         check_res_paths(f, src)
+        check_variant_inference(f, src)
 
     table = build_symbol_table(files)
     for f in files:

@@ -23,7 +23,7 @@
 **Consequence:** *nothing in this report claims the game runs.* Every engine-dependent
 result is reported as **NOT RUN** with the reason. What *was* actually executed is the
 static project validator (`tooling/validate_project.py`), which parses every GDScript
-file, every scene, every data file and the autoload wiring, and reports **205/205 checks
+file, every scene, every data file and the autoload wiring, and reports **247/247 checks
 passed**. That is a real, reproducible result — and it is a *floor*, not proof of playability.
 
 The honest position: **Step 1 is IMPLEMENTED but UNVERIFIED IN-ENGINE.**
@@ -93,7 +93,7 @@ untracked report files). Those are preserved untouched.
 `locations.json` (7 POIs), `npc_schedules.json` (3 residents × 3–4 schedule entries)
 
 ### Tooling (1)
-`tooling/validate_project.py` — 205-check static project validator
+`tooling/validate_project.py` — 247-check static project validator
 
 **Totals:** 42 GDScript files · 8,732 lines of GDScript · 210 lines of JSON authoring ·
 104 lines of shader source · 6 scenes.
@@ -181,18 +181,19 @@ Legend: **PASS** = executed here with a real result · **NOT RUN** = requires th
 | 10 | Data JSON parses, ids unique | **PASS** | 7/7 files |
 | 11 | Recipe / crop / quest cross-references to item ids | **PASS** | 0 dangling |
 | 12 | `GameIds.ITEM_*` constants all present in `items.json` | **PASS** | 9/9 |
-| 13 | Report rotation (exactly one `(latest)`) | **PASS** | see §9 |
-| 14 | **Project boots in Godot** | **NOT RUN** | no engine binary |
-| 15 | **Scene tree instantiates without error** | **NOT RUN** | no engine |
-| 16 | **Player movement / camera / jump feel** | **NOT RUN** | no engine |
-| 17 | **Touch controls on device** | **NOT RUN** | no engine, no device session |
-| 18 | **Save → quit → reload → continue** | **NOT RUN** | no engine |
-| 19 | **Corrupt save recovery** | **NOT RUN** | logic + validator written, unexecuted |
-| 20 | **NPC schedule across a day boundary** | **NOT RUN** | no engine |
-| 21 | **Guardian/puzzle completion persists** | **NOT RUN** | no engine |
-| 22 | **Frame time, memory, thermal** | **NOT MEASURED** | no engine |
+| 13 | GDScript type-inference hazards (`var x := <Variant>`, a hard compile error) | **PASS** | 42/42 files; this check found and removed 3 real risks during the run |
+| 14 | Report rotation (exactly one `(latest)`) | **PASS** | see §9 |
+| 15 | **Project boots in Godot** | **NOT RUN** | no engine binary |
+| 16 | **Scene tree instantiates without error** | **NOT RUN** | no engine |
+| 17 | **Player movement / camera / jump feel** | **NOT RUN** | no engine |
+| 18 | **Touch controls on device** | **NOT RUN** | no engine, no device session |
+| 19 | **Save → quit → reload → continue** | **NOT RUN** | no engine |
+| 20 | **Corrupt save recovery** | **NOT RUN** | logic + validator written, unexecuted |
+| 21 | **NPC schedule across a day boundary** | **NOT RUN** | no engine |
+| 22 | **Guardian/puzzle completion persists** | **NOT RUN** | no engine |
+| 23 | **Frame time, memory, thermal** | **NOT MEASURED** | no engine |
 
-**Nothing in rows 14–22 may be described as working. They are unverified.**
+**Nothing in rows 15–23 may be described as working. They are unverified.**
 
 ---
 
@@ -265,7 +266,7 @@ in engine code, and all names and places are original to this project.
 ## 10. Owner actions still required
 
 1. **Open the project in the Godot Android Editor and press Play.** This is the only way
-   to convert §6 rows 14–22 from NOT RUN into real results. Check the editor's Output
+   to convert §6 rows 15–23 from NOT RUN into real results. Check the editor's Output
    panel for parse errors first — those will be the fastest signal.
 2. **Decide on the studio identity line** shown on the Boot card. It currently reads
    *"an original world · single player · offline"* with no invented studio name, so no
@@ -292,7 +293,7 @@ it has been executed by the engine in this environment. Claiming otherwise would
 > Open the project, run `Boot.tscn`, and clear parse/runtime errors in this order:
 > (a) any GDScript compiler error, (b) `GeoBatch` face winding, (c) the `SubViewport`
 > creator preview, (d) terrain build hitch. Then walk the acceptance list in §6 rows
-> 16–21 and record measured numbers. No new features until those rows read PASS.
+> 17–22 and record measured numbers. No new features until those rows read PASS.
 
 After that, the first *content* task should be the lodge interior dressing and the farm
 worker loop (Sefa harvesting alongside the player), because they are what turn the slice

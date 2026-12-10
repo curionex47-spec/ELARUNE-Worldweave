@@ -243,7 +243,7 @@ func _build_props() -> void:
 	if GameState.get_flag(GameIds.FLAG_LODGE_SWEPT):
 		hearth.call("_light_hearth")
 	_make_prop("table", Vector3(-6.0, terrain.height_at(-6.0, -12.0) + 0.34, -13.0), PI * 0.1)
-	var interior := lodge_info.get("interior", Vector3(-8.0, 0, -12.0)) as Vector3
+	var interior: Vector3 = lodge_info.get("interior", Vector3(-8.0, 0.0, -12.0))
 	var relic := _make_prop("relic", interior + Vector3(-2.0, 0.34, -1.2), 0.0)
 	if GameState.get_flag(GameIds.FLAG_COMPASS_FOUND):
 		relic.visible = false
@@ -380,7 +380,7 @@ func _spawn_wildlife() -> void:
 
 	guardian = Guardian.new()
 	guardian.name = "RootboundGuardian"
-	var gp := anchors.get("shrine_center", Vector3(-41, 0, 33)) as Vector3
+	var gp: Vector3 = anchors.get("shrine_center", Vector3(-41.0, 0.0, 33.0))
 	guardian.position = gp + Vector3(-2.4, 0.0, -1.4)
 	add_child(guardian)
 	guardian.connect("calmed", Callable(self, "_on_guardian_calmed"))

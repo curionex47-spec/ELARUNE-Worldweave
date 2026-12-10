@@ -59,7 +59,7 @@ func _draw() -> void:
 			draw_line(Vector2(74, 0), Vector2(74, size.y), Color(p.highlight, 0.28), 2.0)
 			# Grain.
 			for i in _grain.size():
-				var g := _grain[i]
+				var g: Vector2 = _grain[i]
 				draw_rect(Rect2(g.x * size.x, g.y * size.y, 1.6, 1.6),
 					Color(p.ink, _grain_alpha[i]))
 			# Botanical arcs, bottom-right.
