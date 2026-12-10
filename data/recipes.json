@@ -1,0 +1,20 @@
+[
+  {
+    "id": "traveler_torch",
+    "name": "Traveler's Torch",
+    "inputs": {"wood": 1, "reed_fibre": 2, "sap_resin": 1},
+    "output": "traveler_torch",
+    "count": 1,
+    "xp": 8,
+    "note": "A short, honest light for the Weeping Shrine."
+  },
+  {
+    "id": "bridge_planks",
+    "name": "Bridge Plank Bundle",
+    "inputs": {"wood": 3},
+    "output": "bridge_planks",
+    "count": 1,
+    "xp": 10,
+    "note": "Three greenwood branches, planed and lashed at the lodge bench."
+  }
+]

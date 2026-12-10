@@ -1,0 +1,31 @@
+[
+  {
+    "id": "q_bell_beneath_the_river",
+    "title": "The Bell Beneath the River",
+    "summary": "Mira Thistlewood says the Millrace has run wrong since the Silent Season — and that the two moons in the water are not a reflection.",
+    "steps": [
+      "Speak with Mira Thistlewood by the Hearthvale street",
+      "Gather greenwood along the Millrace bank",
+      "Craft a Bridge Plank Bundle at the lodge workbench",
+      "Repair the footbridge over the Millrace",
+      "Follow the Resonance Compass to the Weeping Shrine",
+      "Wake the three shrine lanterns in the order the compass hums",
+      "Return to Mira and tell her the water sings again"
+    ],
+    "reward_xp": 260,
+    "reward_items": {"sunroot_seed": 3, "stone": 2}
+  },
+  {
+    "id": "q_first_light",
+    "title": "First Light",
+    "summary": "The Wayfinder's Lodge has stood empty a long time. It needs a keeper, or at least a fire.",
+    "steps": [
+      "Sweep the lodge hearth and light it",
+      "Plant a sunroot seed in the lodge plot",
+      "Water the seed and let the day turn",
+      "Harvest your first sunroot"
+    ],
+    "reward_xp": 90,
+    "reward_items": {"sap_resin": 2}
+  }
+]

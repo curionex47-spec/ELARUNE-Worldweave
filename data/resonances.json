@@ -1,0 +1,9 @@
+[
+  {"id": "root", "name": "Root", "color": "#7fae52", "blurb": "Growth, soil, patience and the slow work of repair.", "unlocked": false},
+  {"id": "tide", "name": "Tide", "color": "#4f9fbf", "blurb": "Currents, rainfall, and the memory water keeps.", "unlocked": false},
+  {"id": "ember", "name": "Ember", "color": "#e0793a", "blurb": "Warmth, making, and the courage to begin again.", "unlocked": false},
+  {"id": "gale", "name": "Gale", "color": "#9fb9cf", "blurb": "Weather, distance, and the routes between places.", "unlocked": false},
+  {"id": "echo", "name": "Echo", "color": "#c9a6e8", "blurb": "What a place remembers. You can hear it, faintly.", "unlocked": true},
+  {"id": "lumen", "name": "Lumen", "color": "#f0d68a", "blurb": "Light, clarity, and the honest reading of a thing.", "unlocked": false},
+  {"id": "hollow", "name": "Hollow", "color": "#7c7f9c", "blurb": "Absence, stillness, and what preservation costs.", "unlocked": false}
+]

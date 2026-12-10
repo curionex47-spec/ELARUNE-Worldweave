@@ -1,0 +1,36 @@
+[
+  {
+    "id": "mira",
+    "name": "Mira Thistlewood",
+    "role": "Hearthvale keeper of the bell",
+    "palette": 0,
+    "entries": [
+      {"from": 0, "to": 120, "place": "hearthvale.street", "pose": "work", "line": "Morning, wayfarer. The street keeps its own hours now."},
+      {"from": 120, "to": 300, "place": "hearthvale.farm", "pose": "work", "line": "Soil first, questions after. That is how my mother taught it."},
+      {"from": 300, "to": 480, "place": "hearthvale.bridge", "pose": "idle", "line": "Listen. Under the wheel. Something down there is ringing out of time."},
+      {"from": 480, "to": 720, "place": "hearthvale.street", "pose": "idle", "line": "Evening. The moons will be up soon. Do not be out past the shrine."}
+    ]
+  },
+  {
+    "id": "halden",
+    "name": "Halden Reed",
+    "role": "Millrace miller",
+    "palette": 1,
+    "entries": [
+      {"from": 0, "to": 240, "place": "hearthvale.mill", "pose": "work", "line": "Wheel still turns. Water still won't keep a rhythm."},
+      {"from": 240, "to": 600, "place": "hearthvale.street", "pose": "idle", "line": "If you find my good chisel, I owe you a loaf."},
+      {"from": 600, "to": 720, "place": "hearthvale.lodge", "pose": "talk", "line": "The lodge light was on last night. Good. It was too quiet."}
+    ]
+  },
+  {
+    "id": "sefa",
+    "name": "Sefa Lull",
+    "role": "Hearthvale reed-gatherer",
+    "palette": 2,
+    "entries": [
+      {"from": 0, "to": 180, "place": "hearthvale.bridge", "pose": "work", "line": "Reeds at this bend are the softest in the valley."},
+      {"from": 180, "to": 420, "place": "hearthvale.overlook", "pose": "idle", "line": "From up here you can almost see the mountains breathe."},
+      {"from": 420, "to": 720, "place": "hearthvale.street", "pose": "idle", "line": "Birds came back to the west bank. First time since autumn."}
+    ]
+  }
+]
