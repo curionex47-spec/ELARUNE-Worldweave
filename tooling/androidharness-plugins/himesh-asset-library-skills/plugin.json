@@ -1,0 +1,10 @@
+{
+  "name": "himesh-asset-library-skills",
+  "version": "1.0.1",
+  "description": "Standalone skill pack for third-party asset acquisition in the ELARUNE: THE WORLDWEAVE Godot project. Four operational skills covering Poly Haven, ambientCG and Kenney connectors plus the end-to-end asset-library workflow (provider choice, owner approval, guarded download, integrity checks, safe archive extraction, Godot import, visual review, Android budgets and provenance). Contains no MCP server: the connector tools it documents exist only when the separate connector plugins are installed, enabled and approved.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://polyhaven.com/our-api",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"]
+}

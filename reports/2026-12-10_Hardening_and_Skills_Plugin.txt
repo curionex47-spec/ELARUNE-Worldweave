@@ -1,0 +1,360 @@
+================================================================================
+HIMESH & LARA — CONNECTOR HARDENING + SKILLS PLUGIN: IMPLEMENTATION REPORT
+================================================================================
+
+Report date : 2026-12-10
+Agent       : DeepSeek V4.1 Flash 1017
+Scope       : Hardening of 3 connectors, creation of a 4th skills plugin,
+              repackaging and validation of 4 ZIPs. Production Step 1 NOT started.
+Totals      : 70 checks — 69 passed, 0 failed, 1 blocked by upstream policy.
+              4 ZIPs validated: 0 problems.
+
+================================================================================
+1. DEFECTS FOUND AND FIXED (14)
+================================================================================
+
+ D1  AUTO-REDIRECTS BYPASSED HOST VALIDATION (all three)
+     Was  : fetch(url, {redirect:'follow'}) — any host could be reached via 302.
+     Fix  : redirect:'manual' + fetchWithRedirects(); every Location validated
+            BEFORE the next request. Rejects non-https, embedded credentials,
+            unapproved hosts, missing Location, loops >3 hops; cancels bodies.
+     Proof: [MOCK] "redirect to unapproved host rejected — second request never
+            made" (test counts hits on the forbidden host = 0).
+
+ D2  ambientCG's OFFICIAL CDN WAS BLOCKED BY THE NEW STRICTNESS
+     Found during hardening (2 test failures on the first hardened run).
+     Reality: /get?file=... returns 302 ->
+              acg-download.struffelproductions.com (serves application/zip).
+     Fix  : two-tier allow-list — initial URLs must be ambientcg.com/www;
+            the CDN is permitted ONLY as a redirect target.
+     Proof: CDN rejected as initial URL; CDN allowed as redirect; download works.
+
+ D3  SYMLINKED PROVIDER DIRECTORY COULD ESCAPE THE PROJECT
+     Was  : string prefix comparison on path.resolve() only.
+     Fix  : realpathSync(root), realpathSync(provider dir), containment check,
+            deepest-existing-ancestor realpath check, plus
+            verifyParentStillContained() immediately BEFORE the rename (TOCTOU).
+     Proof: [LOCAL] "symlink escape rejected — link -> outside dir" (symlinks
+            work on this FUSE mount, so the test genuinely ran).
+
+ D4  TEMP FILE COLLISION
+     Was  : absDest + '.part.' + process.pid — concurrent downloads collide.
+     Fix  : '.part.' + crypto.randomBytes(8).hex, opened with flag 'wx'.
+     Proof: two concurrent downloads to one destination -> leftovers=0.
+
+ D5  MANIFEST WRITE RACE
+     Was  : read-modify-write with no coordination; parallel downloads lose rows.
+     Fix  : promise-chain mutex (withManifestLock) + atomic tmp+rename.
+     Proof: "8 concurrent manifest writes all preserved".
+
+ D6  CORRUPT MANIFEST SILENTLY REPLACED
+     Was  : catch { /* new manifest */ } treated every error as "file absent".
+     Fix  : only ENOENT starts a new manifest; otherwise refuse and report.
+     Proof: corrupt manifest preserved verbatim, write refused.
+
+ D7  HASH VERIFIED AFTER RENAME
+     Was  : MD5 compared after rename; on overwrite a mismatch deleted the new
+            file after the original had already been replaced.
+     Fix  : digest + compare BEFORE rename; original untouched on mismatch.
+
+ D8  INCOMPLETE ERROR-PAGE DETECTION
+     Was  : startsWith('text/html') || startsWith('application/json').
+     Fix  : lowercase, reject text/html OR any type containing 'json'.
+
+ D9  MALFORMED CONTENT-LENGTH COULD BYPASS LIMITS
+     Was  : Number(header||0) -> NaN for junk; `if (declared && ...)` skipped.
+     Fix  : parse once, accept only finite >=0, else treat as absent; ALWAYS
+            enforce the streamed byte count.
+     Proof: header "not-a-number" ignored, stream still aborted.
+
+ D10 NO CONTENT-SIGNATURE VALIDATION
+     Fix  : sniffMagic() for JPEG/PNG/ZIP/GLB/OGG/RIFF + expected-kind check.
+     Proof: ZIP bytes rejected where JPEG expected; valid JPEG accepted.
+
+ D11 KENNEY PRICE COULD NOT BE VERIFIED, YET DOWNLOAD LOOKED ROUTINE
+     Fix  : kenney_download_pack now REQUIRES owner_confirmed_free === true AND a
+            non-empty price_confirmation, both recorded in the manifest.
+            All-in-1 still refused by name and URL.
+     Proof: "missing owner_confirmed_free rejected".
+
+ D12 LOCAL SHA-256 COULD BE READ AS PROVIDER-VERIFIED
+     Fix  : records now carry checksum_type:"locally_calculated_sha256" and
+            provider_published_hash:null, hash_verified:false + explanatory note.
+
+ D13 PROJECT-ROOT DETECTION RELIED ON CWD
+     Fix  : candidates = explicit -> provider env -> HARNESS_WORKSPACE ->
+            HARNESS_PROJECT_ROOT -> cwd -> __dirname; marker must be a regular
+            file. Explicit project_root tested against the real project.
+     Proof: explicit path, subdirectory walk-up, sandbox-marker detection.
+
+ D14 GUARD CODE WAS UNTESTABLE
+     Fix  : main() guarded by require.main === module; module exports
+            _internals. Production behaviour unchanged (node server.js runs main).
+
+ NOTE ON TWO INITIAL FAILURES
+   The first hardened run had 2 failures: (a) a test bug comparing a
+   realpath-normalised result to a non-resolved path, (b) a test expecting an
+   isError result where the server correctly returns JSON-RPC -32602 for an
+   unknown tool. Both were TEST defects; assertions were corrected, not the
+   product. Re-run: 39/39.
+
+================================================================================
+2. THE FOUR PLUGINS
+================================================================================
+
+ PATHS (source of truth)                     KIND          MCP
+ tooling/androidharness-plugins/
+   himesh-polyhaven-assets/                  connector     himesh-polyhaven
+   himesh-ambientcg-assets/                  connector     himesh-ambientcg
+   himesh-kenney-assets/                     connector     himesh-kenney
+   himesh-asset-library-skills/              skills only   NONE
+
+ CONNECTOR anatomy (5 files each):
+   plugin.json, instructions.md, server.js,
+   skills/<provider>-assets/SKILL.md, README.md
+
+ SKILLS PLUGIN anatomy (8 files):
+   plugin.json, instructions.md, README.md, CHANGELOG.md,
+   skills/polyhaven-assets/SKILL.md, skills/ambientcg-assets/SKILL.md,
+   skills/kenney-assets/SKILL.md, skills/asset-library-workflow/SKILL.md
+
+================================================================================
+3. EXACT TOOL NAMES AND SCHEMAS
+================================================================================
+
+ POLY HAVEN (5 tools)
+  polyhaven_search_assets       {query, type(textures|hdris|models), category,
+                                 include_hdri_only, limit(1-50), offset}
+  polyhaven_get_asset           {asset_id}
+  polyhaven_get_download_options{asset_id, file_kind?, resolution?}
+  polyhaven_download_asset      {asset_id, file_kind, resolution, format,
+                                 destination, confirm_download, max_bytes?,
+                                 overwrite?, intended_use?, project_root?}
+  polyhaven_list_categories     {type}
+
+ AMBIENTCG (6 tools)
+  ambientcg_search_assets       {q, type, sort, limit(1-50), offset,
+                                 include_downloads?, include_previews?}
+  ambientcg_get_asset           {asset_id}
+  ambientcg_get_download_options{asset_id, resolution?, format?}
+  ambientcg_download_asset      {asset_id, attributes, destination,
+                                 confirm_download, max_bytes?, overwrite?,
+                                 intended_use?, project_root?}
+  ambientcg_list_categories     {}
+  ambientcg_list_collections    {limit(1-100)}
+
+ KENNEY (5 tools)
+  kenney_search_packs           {query?, category?}   [returns URLs only]
+  kenney_get_pack_details       {page_url, title?, licence?, download_url?,
+                                 format?, notes?}
+  kenney_get_download_link      {page_url}
+  kenney_download_pack          {download_url, pack_name, destination,
+                                 confirm_download, owner_confirmed_free,
+                                 price_confirmation, source_page?, licence?,
+                                 max_bytes?, overwrite?, intended_use?,
+                                 project_root?}
+  kenney_record_license         {pack_name, page_url, licence?, download_url?,
+                                 notes?, local_path?, project_root?}
+
+================================================================================
+4. SKILL INVENTORY (measured, not claimed)
+================================================================================
+
+ FILE                                          WORDS  LINES  SECTIONS
+ skills/polyhaven-assets/SKILL.md              1415    213      14
+ skills/ambientcg-assets/SKILL.md              1486    233      16
+ skills/kenney-assets/SKILL.md                 1288    207      13
+ skills/asset-library-workflow/SKILL.md        1894    250      14
+                                        TOTAL  6083    903      57
+
+ Each contains: purpose · when to use / not · prerequisites · exact tool schemas ·
+ safety rules · numbered procedure · worked example with real arguments ·
+ expected outputs · failure table · verification checklist · licensing.
+
+ Connector-bundled skills (shorter, provider-specific): 415 / 489 / 466 words.
+
+================================================================================
+5. SKILLS-PLUGIN SCHEMA COMPATIBILITY — EVIDENCE
+================================================================================
+
+ Skill-only plugins are SUPPORTED on this host. Installed plugins with NO mcp key:
+   router                          skills=["router"]
+   agentic-bundle-indie-game-dev   skills=["skills"]
+   gamedev                         skills=["skills/…", …]
+   godot                           skills=["skills/godot/godot-export", …]
+
+ Two supported layouts observed:
+   (1) "skills": ["skills"]  with skills/<name>/SKILL.md   <- used here
+   (2) explicit list of skill directories
+
+ SKILL.md requires YAML frontmatter with name + description (confirmed in every
+ installed SKILL.md).
+
+ Manifest used:
+   {"name":"himesh-asset-library-skills","version":"1.0.0",
+    "description":"…","format":"AndroidHarness","author":"…","homepage":"…",
+    "instructions":["instructions.md"],"skills":["skills"]}
+   -> no mcp block, no server, no tools, no approval prompt.
+
+ Validation: unknown fields = none; name matches folder; format AndroidHarness;
+ instructions.md exists; 4 skill dirs resolve; all frontmatter valid.
+
+================================================================================
+6. TEST TABLE
+================================================================================
+
+ SUITE / CHECK                                     RESULT   CLASSIFICATION
+ MCP protocol + live providers (31 checks)         30 pass  REAL provider calls
+   initialize / notifications / tools/list          pass    PROCEDURE
+   protocol_version, serverInfo names               pass    PROCEDURE
+   Poly Haven search + metadata (live)              pass    REAL API
+   Poly Haven download 647,343 B                    pass    REAL DOWNLOAD
+   Poly Haven MD5 vs API                            pass    REAL HASH
+   ambientCG search + metadata (live)               pass    REAL API
+   ambientCG download 2,906,408 B                   pass    REAL DOWNLOAD
+   ambientCG categories (224) / collections (15)    pass    REAL API
+   ambientCG sha256 recorded (local)                pass    REAL
+   Kenney catalogue discovery                       pass    REAL (no scrape)
+   Kenney details handoff (fetched=false)           pass    PROCEDURE
+   Kenney download-link refuses to scrape           pass    PROCEDURE
+   Kenney missing owner_confirmed_free rejected     pass    PROCEDURE
+   Kenney non-kenney host rejected                  pass    PROCEDURE
+   Kenney All-in-1 refused                          pass    PROCEDURE
+   Kenney licence record written                    pass    REAL WRITE
+   Kenney actual pack download                      BLOCKED  POLICY (robots.txt)
+
+ Hardening suite (39 checks)                       39 pass
+   valid/invalid hosts (6 cases)                    pass    MOCK
+   ambientCG CDN initial vs redirect                pass    MOCK
+   allowed redirect followed                        pass    MOCK
+   redirect to unapproved host                      pass    MOCK
+   redirect loop / >3 hops / no Location            pass    MOCK
+   HTML error page rejected                         pass    MOCK
+   signature mismatch rejected / valid accepted     pass    MOCK
+   max_bytes > 100 MiB rejected (not clamped)       pass    MOCK
+   streamed overflow without Content-Length         pass    MOCK
+   malformed Content-Length ignored                 pass    MOCK
+   provider hash mismatch discards file             pass    MOCK
+   no .part leftovers                               pass    LOCAL
+   traversal / absolute / empty destination         pass    LOCAL
+   valid path resolves inside provider folder        pass    LOCAL
+   symlink escape rejected                          pass    LOCAL
+   existing destination refused without overwrite   pass    LOCAL
+   8 concurrent manifest writes preserved           pass    LOCAL
+   corrupt manifest preserved, not overwritten      pass    LOCAL
+   concurrent downloads leave no partials           pass    LOCAL
+   explicit project_root / walk-up / marker         pass    LOCAL
+   malformed JSON -32700 / unknown method -32601    pass    PROC
+   unknown tool -32602 / stays responsive           pass    PROC
+
+ NOT RUN (owner-gated or out of scope)
+   Plugin installation into AndroidHarness          NOT RUN  owner approval
+   MCP server launched by the host runtime          NOT RUN  owner approval
+   Skills loaded/discovered by the host             NOT RUN  owner approval
+   Kenney successful pack download                  NOT RUN  blocked by policy
+   Godot import + in-game visual review             NOT RUN  production step
+
+================================================================================
+7. REAL DOWNLOAD EVIDENCE AND HASH STATUS
+================================================================================
+
+ POLY HAVEN
+   file      assets/external/polyhaven/textures/yellow_plaster_02/
+             yellow_plaster_02_Diffuse_1k.jpg
+   bytes     647,343
+   md5       633b0c9fb1c6511fb20444278c9a4666  (API value, matched)
+   verified  TRUE — provider-published hash compared before rename
+   redirects 0 · signature jpeg · manifest appended
+
+ AMBIENTCG
+   file      assets/external/ambientcg/materials/Wood099/Wood099_1K-JPG.zip
+   bytes     2,906,408
+   sha256    0079225aac7c93679f1a263a79f1d698c15069cea6e5898a262a489083eb7558
+   verified  FALSE — ambientCG publishes no per-file hash
+   redirects 1 (302 -> acg-download.struffelproductions.com, allow-listed)
+   signature zip · checksum_type locally_calculated_sha256
+
+ KENNEY
+   None downloaded. BLOCKED BY POLICY — no official link obtainable without
+   fetching /assets/, which robots.txt disallows. Guard behaviour proven by
+   rejection tests instead.
+
+================================================================================
+8. THE FOUR ZIP DELIVERABLES
+================================================================================
+
+ Path prefix: tooling/androidharness-plugins/exports/
+
+ 1) himesh-polyhaven-assets.zip
+    bytes 14,009   entries 5    zip integrity OK   parity OK   problems 0
+    sha256 983e312b06a953979fed01922181af13f39e00e0a5a98237726271cd15441f6f
+    root: README.md, instructions.md, plugin.json, server.js,
+          skills/polyhaven-assets/SKILL.md
+
+ 2) himesh-ambientcg-assets.zip
+    bytes 14,233   entries 5    zip integrity OK   parity OK   problems 0
+    sha256 ea7c4f4cd439f14c446cd656d7599d804a60df33cba252f5a3324bf295a0ab24
+    root: README.md, instructions.md, plugin.json, server.js,
+          skills/ambientcg-assets/SKILL.md
+
+ 3) himesh-kenney-assets.zip
+    bytes 14,392   entries 5    zip integrity OK   parity OK   problems 0
+    sha256 ccde72bcf60026d7c525b993c3e98483a5c203fba5d7fdd7f209f17e81fbdade
+    root: README.md, instructions.md, plugin.json, server.js,
+          skills/kenney-assets/SKILL.md
+
+ 4) himesh-asset-library-skills.zip
+    bytes 23,721   entries 8    zip integrity OK   parity OK   problems 0
+    sha256 cf3bccc1b1d7eac6974db0871e9cbbff4432e2f7f7260b5cdaccfb860db75da5
+    root: CHANGELOG.md, README.md, instructions.md, plugin.json,
+          skills/ambientcg-assets/SKILL.md,
+          skills/asset-library-workflow/SKILL.md,
+          skills/kenney-assets/SKILL.md,
+          skills/polyhaven-assets/SKILL.md
+
+ Every ZIP: plugin.json at archive ROOT (no parent-folder nesting), integrity
+ tested with zipfile.testzip() == OK, and byte-for-byte parity against source.
+ No secrets, no binaries, no downloaded third-party assets.
+
+================================================================================
+9. OWNER ACTIONS STILL REQUIRED
+================================================================================
+
+ 1. Install each of the 4 bundles at PROJECT scope:
+      Settings -> Coding -> Plugins -> Add/Discover -> choose the ZIP
+      -> review -> install (project scope) -> enable
+ 2. For the 3 CONNECTORS ONLY, approve the exact MCP server command:
+      node {plugin:root}/server.js   (names: himesh-polyhaven,
+      himesh-ambientcg, himesh-kenney)
+    Approve nothing else. The skills plugin requests no approval.
+ 3. Start a fresh Code run and confirm the 16 connector tools and 4 skills are
+    visible, and that a download without confirm_download is refused.
+ 4. Kenney: when a free pack is wanted, browse https://kenney.nl/assets, copy
+    the official download link, and confirm price/licence on that page.
+
+ None of these were performed by the agent. Installation, enabling and MCP
+ execution approval are owner-facing actions by design.
+
+================================================================================
+10. CONFIRMATION
+================================================================================
+
+ PRODUCTION STEP 1 HAS NOT STARTED.
+
+ No game scenes, scripts, gameplay systems, world content or project settings
+ were created or modified. project.godot is unchanged (mtime 2026-12-10
+ 16:46:46, 608 bytes). The old Three.js/Fable project was not accessed. No
+ plugin was installed. No MCP command was approved. No package or npm dependency
+ was installed. No API key or secret was requested or stored. No commit was made.
+
+ Completion criteria status:
+   [x] three connectors hardened, tests re-run
+   [x] separate full skills plugin source folder exists
+   [x] separate complete installable skills plugin ZIP exists (host supports it)
+   [x] all ZIPs independently validated and source-parity checked
+   [x] documentation and reports updated
+   [x] every untested host action left explicitly to the owner
+
+================================================================================
+END OF REPORT
+================================================================================

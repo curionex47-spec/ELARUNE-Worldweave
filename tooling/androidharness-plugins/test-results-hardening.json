@@ -1,0 +1,319 @@
+{
+  "at": "2026-12-10T15:06:36.471Z",
+  "sandbox": "/data/user/0/com.androidharness.app/files/.harness-scratch/asset-guard-tests-1796915192849",
+  "node": "v26.4.0",
+  "results": [
+    {
+      "section": "url",
+      "name": "allowed host",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "accepted",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "http scheme rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "only https URLs are allowed (got http:)",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "embedded credentials rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "URLs with embedded credentials are rejected",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "unapproved host rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "host not allowed: evil.example.com. Allowed: dl.polyhaven.org, polyhav",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "look-alike host rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "host not allowed: dl.polyhaven.org.evil.com. Allowed: dl.polyhaven.org",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "malformed URL rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "malformed URL: not a url",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "ambientCG CDN rejected as an initial URL",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "initial host list stays strict",
+      "blocked": false
+    },
+    {
+      "section": "url",
+      "name": "ambientCG CDN allowed as a redirect target",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "verified 302 target",
+      "blocked": false
+    },
+    {
+      "section": "redirect",
+      "name": "allowed same-host redirect followed",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "chain length 1",
+      "blocked": false
+    },
+    {
+      "section": "redirect",
+      "name": "redirect to unapproved host rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "second request never made",
+      "blocked": false
+    },
+    {
+      "section": "redirect",
+      "name": "redirect loop detected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "A -> B -> A",
+      "blocked": false
+    },
+    {
+      "section": "redirect",
+      "name": "excessive redirects rejected (limit 3)",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "5-hop chain",
+      "blocked": false
+    },
+    {
+      "section": "redirect",
+      "name": "redirect without Location rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "no header",
+      "blocked": false
+    },
+    {
+      "section": "content",
+      "name": "HTML error page rejected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "text/html",
+      "blocked": false
+    },
+    {
+      "section": "content",
+      "name": "ZIP bytes rejected where JPEG expected",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "magic-byte check",
+      "blocked": false
+    },
+    {
+      "section": "content",
+      "name": "valid JPEG accepted and written",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "signature + atomic rename",
+      "blocked": false
+    },
+    {
+      "section": "limits",
+      "name": "max_bytes above 100 MiB rejected (not clamped)",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "200 MiB request",
+      "blocked": false
+    },
+    {
+      "section": "limits",
+      "name": "streamed overflow rejected without Content-Length",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "bytes counted while streaming",
+      "blocked": false
+    },
+    {
+      "section": "limits",
+      "name": "no .part files left behind after failures",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "found 0",
+      "blocked": false
+    },
+    {
+      "section": "limits",
+      "name": "malformed Content-Length ignored, stream still enforced",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "header \"not-a-number\"",
+      "blocked": false
+    },
+    {
+      "section": "content",
+      "name": "provider hash mismatch discards file",
+      "ok": true,
+      "kind": "MOCK",
+      "detail": "expected MD5 wrong",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "polyhaven: ../../ traversal rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "ambientcg: ../../ traversal rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "kenney: ../../ traversal rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "absolute destination rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "/etc/passwd",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "empty destination rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "valid relative path resolves inside provider folder",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "textures/a/b.jpg",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "symlink escape rejected",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "link -> outside dir",
+      "blocked": false
+    },
+    {
+      "section": "containment",
+      "name": "existing destination refused without overwrite",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "manifest",
+      "name": "8 concurrent manifest writes all preserved",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "serialised + atomic rename",
+      "blocked": false
+    },
+    {
+      "section": "manifest",
+      "name": "corrupt manifest preserved, not overwritten",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "",
+      "blocked": false
+    },
+    {
+      "section": "manifest",
+      "name": "concurrent downloads leave no partial files",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "leftovers=0",
+      "blocked": false
+    },
+    {
+      "section": "root",
+      "name": "explicit project_root resolves to the real project",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot",
+      "blocked": false
+    },
+    {
+      "section": "root",
+      "name": "root found by walking up from a subdirectory",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "plugin launch context",
+      "blocked": false
+    },
+    {
+      "section": "root",
+      "name": "ambientCG finds sandbox root by marker",
+      "ok": true,
+      "kind": "LOCAL",
+      "detail": "project.godot marker",
+      "blocked": false
+    },
+    {
+      "section": "protocol",
+      "name": "malformed JSON -> -32700",
+      "ok": true,
+      "kind": "PROC",
+      "detail": "parse error",
+      "blocked": false
+    },
+    {
+      "section": "protocol",
+      "name": "unknown method -> -32601",
+      "ok": true,
+      "kind": "PROC",
+      "detail": "method not found",
+      "blocked": false
+    },
+    {
+      "section": "protocol",
+      "name": "unknown tool -> -32602",
+      "ok": true,
+      "kind": "PROC",
+      "detail": "invalid params",
+      "blocked": false
+    },
+    {
+      "section": "protocol",
+      "name": "server stays responsive after errors",
+      "ok": true,
+      "kind": "PROC",
+      "detail": "tools/list answered",
+      "blocked": false
+    }
+  ]
+}

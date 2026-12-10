@@ -1,0 +1,2309 @@
+ELARUNE: THE WORLDWEAVE
+FULL CREATIVE VISION, GAME DESIGN BIBLE & SEVEN-STEP PRODUCTION BLUEPRINT
+Version 2.0 — Single-Player Edition
+10 December 2026
+
+================================================================================
+DOCUMENT PURPOSE, AUTHORITY AND SCOPE
+================================================================================
+
+This document defines the new creative identity of the game. It replaces the earlier
+Himesh-and-Lara, dual-protagonist and romance-centred concept in full. The game is now
+an original, offline, single-player fantasy open-world life-simulation adventure RPG.
+
+There is ONE player-controlled protagonist: the player. The protagonist may be
+customised by the player and is provisionally called THE WAYFARER in design documents.
+The Wayfarer is not a second character, not a fixed named hero and not a reference to
+the owner's identity. The player may choose a name and appearance. All other people
+and creatures are AI-controlled inhabitants of the world.
+
+This is a creative and production blueprint, not a claim that all features, quantities,
+world content or visual targets already exist. Every ambitious target must be proven
+through staged prototypes, actual Android-device profiling, content audits and
+playable acceptance tests. A feature is not considered complete merely because it
+appears in this document or in an agent report.
+
+PROJECT CONTEXT
+- Current engine baseline: Godot 4.7.2, GDScript, Mobile renderer.
+- Current development workflow: Android-first, using AndroidHarness and AI coding
+  assistance; no desktop PC or VPS is assumed to be available.
+- Primary release target: an offline-capable Android APK.
+- The existing working directory may still carry an older technical folder name.
+  That folder name does not determine the in-game title or story. Do not rename the
+  project directory or alter project settings merely as part of this creative rewrite.
+- Development AI: Claude Fable 5.2 is the proposed lead architect for production;
+  DeepSeek V4.1 Flash 1017 is the proposed infrastructure, plugin, testing and
+  maintenance engineer. Both are development-time tools, not runtime dependencies.
+
+================================================================================
+0. THE NON-NEGOTIABLE CREATIVE RESET
+================================================================================
+
+THE GAME IS SINGLE-PLAYER ONLY.
+
+The player controls one protagonist throughout the entire game. There is no second
+playable lead, no character-switching campaign, no local co-op, no online co-op, no
+multiplayer, no PvP, no shared persistent world, no player-hosted server and no
+network requirement for ordinary gameplay.
+
+The world can contain hundreds of AI-controlled residents, wildlife, monsters,
+traders, guides and temporary mission allies. Their presence does not make the game
+multiplayer. They are simulated characters and creatures inside the single-player
+world. A temporary AI-controlled NPC may accompany the protagonist during a specific
+story or escort sequence, but the player never takes control of that NPC and it does
+not become a second protagonist.
+
+REMOVED FROM THE GAME CONCEPT
+- The Himesh-and-Lara identity, characters and relationship premise.
+- The dual-protagonist structure.
+- The romance-centred main storyline.
+- Shared-home and shared-adventure mechanics written specifically for a couple.
+- Any plot resolution dependent on a romantic pair.
+- Any multiplayer or co-op interpretation of the world.
+
+RETAINED AND REBUILT FOR A SOLO HERO
+- A large, beautiful, living fantasy world.
+- Farming, building, gathering, crafting, fishing, cooking and home customisation.
+- Deep exploration, caves, ruins, dungeons, puzzles and hidden mysteries.
+- A long original main story with regional arcs and memorable antagonists.
+- NPC friendship, trust, mentorship, rivalry, family stories and community bonds.
+- A large natural and fantastical ecosystem.
+- Hundreds of meaningful places, creatures and environmental discoveries.
+- First-person and third-person camera modes for the same player character.
+- A charming, readable, animated UI.
+- Offline-first design and an Android-focused technical plan.
+
+NPCs may have their own families, friendships, romances, conflicts and personal
+histories. These are parts of the world's society. The core protagonist storyline is
+not a romance plot. Any optional player-NPC romance system is explicitly OUT OF SCOPE
+for this baseline and must not be quietly introduced by an agent.
+
+================================================================================
+1. THE GAME IN ONE SENTENCE
+================================================================================
+
+ELARUNE: THE WORLDWEAVE is a vast, fully 3D, offline, single-player fantasy
+open-world life-simulation adventure RPG in which one customisable Wayfarer builds a
+home, explores a living world, restores broken ecosystems and settlements, befriends
+its inhabitants, discovers ancient mysteries, masters seven environmental Resonances
+and confronts the force that has trapped the world in an unnatural, unchanging season.
+
+WORKING TITLE: ELARUNE: THE WORLDWEAVE
+WORKING WORLD NAME: ELARUNE
+PLAYER CHARACTER DESIGNATION: THE WAYFARER
+
+The title is provisional. It is an original working identity for this project and must
+be checked for naming, trademark and store-title conflicts before commercial release.
+
+CORE CREATIVE MIX
+- Minecraft: player freedom, discovery, resource gathering, crafting, construction,
+  caves, emergent play and the ability to create personal goals.
+- Stardew Valley: warmth, farming, seasonal routines, festivals, friendships,
+  community life, fishing, cooking and the attachment to a home base.
+- Zelda: Breath of the Wild / Tears of the Kingdom: curiosity-led exploration,
+  traversal, verticality, sky spaces, caves, environmental puzzles and discoveries
+  that reward observation.
+- Genshin Impact: strongly differentiated regions, vivid fantasy art direction,
+  distinct cultures, elemental/environmental interactions and memorable vistas.
+- Red Dead Redemption 2: wildlife that behaves as part of an ecosystem rather than
+  functioning only as target practice.
+- Monster Hunter: creature anatomy, readable behaviour, territory, ecology and
+  bosses that feel like unique living threats.
+- Valheim: regional preparation, biome identity, resources, hazards and progression
+  linked to exploration and major guardians.
+- Dragon Quest Builders 2: construction and restoration that visibly change
+  settlements, services, residents and the local economy.
+- Animal Crossing: seasonal collection, gentle daily rituals, natural history and
+  small discoveries that make returning to familiar places rewarding.
+- Outer Wilds: mysteries solved through observation, patterns, chronology and
+  knowledge rather than only keys, combat or quest markers.
+- The Witcher 3: optional stories with character motivation, consequences and local
+  histories that can connect to the wider narrative.
+
+These are design references only. Do not copy proprietary characters, maps, plots,
+creature designs, distinctive UI layouts, music, models, textures, names or other
+protected expression. The game must have its own world, narrative, visual identity,
+mechanics, characters and assets.
+
+================================================================================
+2. THE PLAYER EXPERIENCE AND DESIGN PILLARS
+================================================================================
+
+THE PLAYER FANTASY
+The player begins as an unknown traveller and gradually becomes an explorer,
+builder, naturalist, craftsperson, protector and trusted member of Elarune's
+communities. The world does not treat the player as an all-powerful chosen one from
+the first minute. Their importance is earned through curiosity, learning, decisions,
+helping communities and restoring the broken systems that connect the world.
+
+THE EIGHT DESIGN PILLARS
+
+1. A WORLD WORTH EXPLORING
+Every region has a recognisable skyline, route network, climate, wildlife, culture,
+architecture, resources, mysteries and landmarks. Curiosity should frequently lead
+to a meaningful discovery. Do not fill the map with empty distance or repetitive
+procedural points that exist only to increase a count.
+
+2. A HOME WORTH RETURNING TO
+The player has a customisable homestead and can restore additional settlements.
+Home is not merely a menu or save point. It is where crops grow, equipment is stored,
+collections are displayed, crafting is performed, animals are cared for, visitors
+arrive and visible progress accumulates.
+
+3. A LIVING WORLD THAT CONTINUES WITHOUT THE PLAYER
+NPCs follow routines and remember important events. Animals forage, sleep, migrate,
+feed, flee and reproduce where appropriate. Weather and seasons change the world.
+Restoration affects habitats, routes, settlement activity and creature populations.
+
+4. DISCOVERY THROUGH UNDERSTANDING
+The player should learn how a place works. A strange water sound, a pattern of
+lanterns, a migrating flock, an ancient mural or an unusual moon reflection may be
+a clue. Mysteries should reward reasoning, not just inventory key collection.
+
+5. BUILDING THAT CHANGES THE WORLD
+The player can repair, decorate, expand and construct. Buildings and infrastructure
+should have utility and visible effects: restored bridges reconnect people, repaired
+mills process crops, irrigation revives farmland and restored shelters attract
+residents or wildlife.
+
+6. CREATURES WITH PURPOSE
+Animals and monsters must have silhouettes, habitats, behaviours, sound identities,
+reasons to be in a location and responses to the player. Creatures are not simply
+reskinned enemies with different health totals.
+
+7. A STORY THAT GROWS WITH EXPLORATION
+The main plot is substantial, but it must not invalidate free play. The player can
+spend time farming, collecting, building, fishing, studying creatures or exploring
+without being forced to advance the central quest every session.
+
+8. MOBILE-READY PRESENTATION WITHOUT LOSING THE DREAM
+The game targets rich stylised 3D, expressive animation, strong lighting, water,
+sky, atmosphere and reflections. Quality must be achieved through deliberate art
+direction, efficient shaders, streaming, LOD and scalable settings—not by enabling
+every expensive effect everywhere.
+
+================================================================================
+3. REFERENCE IMAGE ANALYSIS — THE VISUAL SOUL
+================================================================================
+
+The supplied reference images point toward several compatible visual families.
+They should be treated as art-direction references rather than templates to copy.
+
+A. GRAND GREEN FANTASY VALLEYS
+- Layered mountain ranges and dramatic silhouettes.
+- A central castle, citadel or large town overlooking farms and river networks.
+- Waterfalls descending through cliffs and forests.
+- Terraced agriculture, winding roads, bridges and distant points of interest.
+- Warm sunlight, bright skies, strong foreground/midground/background composition.
+- A sense that the player can travel from the foreground farm to the distant city.
+
+B. JAPANESE-INSPIRED STORYBOOK SETTLEMENTS
+- Pagoda silhouettes, shrine gates, timber houses, tiled roofs and elevated paths.
+- Bamboo groves, flowering cherry trees, red bridges and mountain temples.
+- Tea terraces, misty ponds, lantern roads and hillside settlements.
+- Pink, green, warm wood and indigo accents balanced by natural stone and water.
+- These should form a distinct region, not the architecture of every province.
+
+C. DETAILED VOXEL SETTLEMENTS
+- Chunky, readable architecture and modular construction.
+- Warm timber, stone foundations, orange/red roofs, lanterns, docks, canals and farms.
+- Visible beams, roof layers, foundations, windows, railings, chimneys and interiors.
+- A tactile handmade feeling. The player should want to walk each lane and enter
+  important buildings.
+
+D. CINEMATIC FANTASY ATMOSPHERE
+- Purple twilight, golden sunrise, glowing foliage, fireflies and reflective water.
+- Rich sun and moon direction, soft atmospheric distance, colourful clouds and
+  strong silhouettes.
+- A cartoon-like world with believable material response, not photorealism.
+
+E. VARIETY OF SCALE
+- Some vistas should be enormous: valleys, waterfalls, mountain chains and cities.
+- Other moments should be intimate: a lantern-lit path, a tiny shrine, a cabin,
+  a garden, a pond, a burrow or a little bridge over a stream.
+- The camera should move between awe and intimacy. Not every scene must be epic.
+
+RECOMMENDED ART DIRECTION: STORYBOOK VOXEL REALISM
+Use stylised voxel-inspired architecture and chunky silhouettes, sculpted low-poly
+or voxel-hybrid terrain, hand-painted colour accents, expressive character forms,
+physically based material response and cinematic lighting. It should look like a
+beautiful fantasy diorama that the player can enter and explore at human scale.
+
+It must NOT be pure Minecraft block art, flat low-poly art, photorealistic AAA art,
+or a direct recreation of any supplied screenshot. Different regions may lean more
+Japanese, alpine, pastoral, coastal, mystical, volcanic or ancient while sharing
+consistent shape language, scale rules, material treatment and lighting principles.
+
+VISUAL PILLARS
+1. Readable silhouettes: buildings, creatures, plants and landmarks are identifiable
+   from a distance.
+2. Rich but controlled colour: regional palettes are vivid but retain clear value
+   contrast and visual hierarchy.
+3. Tactile materials: timber, carved stone, moss, ceramic roofs, leaves, water,
+   fabrics, metal, crystals and soil have distinct stylised responses.
+4. Cinematic atmosphere: sun/moon direction, weather, cloud layers, fog, colour
+   grading and environmental animation make scenes feel alive.
+5. Animation sells life: breathing, eye focus, foot placement, cloth/hair, tails,
+   ears, foliage, water, birds and creature behaviour.
+6. Coherence over spectacle: effects must support readability and world identity.
+
+================================================================================
+4. PLAYER CHARACTER — ONE HERO, FULL PLAYER OWNERSHIP
+================================================================================
+
+THE WAYFARER
+The only playable character is the player-created Wayfarer. The player controls this
+one character from the beginning to the end of the game. No second playable hero is
+introduced later, and no chapter transfers control to another protagonist.
+
+CHARACTER CUSTOMISATION
+- Choose a player name. The word “Wayfarer” remains the world-facing title if the
+  game needs a spoken or written role that avoids repeated name substitution.
+- Customise face presets, hair, hair colour, skin palette, eye options and body
+  proportions within a manageable rig and animation budget.
+- Choose from practical starting outfits, later expanded through craftable and
+  collectible clothing.
+- Support cosmetic outfit layers: headwear, top, outerwear, trousers, boots,
+  gloves, accessories and backpack.
+- Character customisation must not create gameplay advantages tied to appearance.
+- Gender selection or pronoun presentation may be included if it can be implemented
+  cleanly and consistently. Do not create a large branching voice-acting burden.
+
+CHARACTER PRESENTATION
+- Third-person is the recommended default because it showcases the character,
+  animation, environment and traversal.
+- First-person is a seamless optional camera mode for immersion, building precision,
+  inspection and certain exploration moments.
+- The same character, inventory, abilities, progression and story apply in both
+  camera modes. First-person is not a separate gameplay campaign.
+- The protagonist should be expressive through body language, gestures, posture,
+  facial animation and authored dialogue choices.
+- Avoid making the protagonist completely silent if that damages story clarity.
+  Equally, avoid requiring extensive voice acting before a playable slice exists.
+  A practical initial approach is authored dialogue choices with concise text,
+  expressive animation and optional short vocal reactions.
+
+PLAYER IDENTITY AND AGENCY
+The Wayfarer is a traveller who arrives in Elarune with a partially damaged field
+journal and a personal reason for travelling that the player can interpret through
+small optional background choices. The game's main plot does not depend on a fixed
+romantic history, family pairing or named co-protagonist.
+
+The Wayfarer's importance is earned. They are not automatically loved by every
+resident and are not the only person capable of helping. NPCs have their own agency,
+expertise and goals. The player becomes trusted through consistent action.
+
+SINGLE-PLAYER RULES
+- One active player character.
+- No player-to-player interaction.
+- No online or local multiplayer.
+- No co-op, PvP, split-screen or shared-world features.
+- No mandatory server, account or internet connection after installation.
+- No online LLM dependency for NPC dialogue or gameplay.
+- AI-controlled NPCs may assist in specific scripted or local situations, but the
+  player does not switch into their bodies or control them as party members.
+- Optional mounts, pets and temporary escorts are AI-controlled systems, not other
+  player slots.
+
+================================================================================
+5. WORLD OVERVIEW — ELARUNE
+================================================================================
+
+Elarune is a world connected by an ancient living system called the WORLDWEAVE.
+Its roots travel beneath continents, its currents flow through rivers and seas, its
+branches reach into the sky, and its rhythms influence seasons, weather, memory,
+creature migration and the growth of living things.
+
+The Worldweave is not a simple machine and not a single crystal. It is a network of
+natural and magical exchanges between ecosystems, places and communities. It works
+because many different parts of the world respond to one another.
+
+The player gradually discovers that the world is not broken in one simple way.
+Different regions have developed distinct symptoms: frozen weather, displaced
+waterways, migrating creatures that cannot find old habitats, plants growing in
+impossible cycles, floating islands drifting from their routes and memories appearing
+as physical disturbances.
+
+WORLD THEMES
+- Change is necessary for life.
+- Memory is valuable, but preservation without renewal becomes stagnation.
+- A living world is a network of relationships, systems and choices—not a resource
+  pile for one hero to consume.
+- Restoration is not simply defeating enemies; it requires understanding causes.
+- The player can create a meaningful place in the world without being its ruler.
+
+================================================================================
+6. THE WORLDWEAVE AND THE SEVEN RESONANCES
+================================================================================
+
+The First Weavers discovered seven great patterns in the Worldweave. These patterns
+are called RESONANCES. They are both natural principles and magical interactions.
+The player gradually learns to recognise and influence them.
+
+1. BLOOM — GROWTH, ROOTS AND RENEWAL
+Themes: seeds, growth, pollination, healing habitats, cycles and living structures.
+Possible interactions:
+- Awaken dormant roots and grow temporary bridges or platforms.
+- Restore damaged groves and revive selected plants.
+- Encourage crop and herb growth in puzzle spaces.
+- Bind light objects with vines and manipulate living plant mechanisms.
+- Calm certain plant creatures by restoring their habitat.
+
+2. TIDE — WATER, CURRENTS AND CHANGE
+Themes: flow, pressure, tides, reflection, erosion and memory carried through water.
+Possible interactions:
+- Redirect water channels and activate waterwheels.
+- Raise or lower local water levels in designed puzzle chambers.
+- Reveal routes during specific tide states.
+- Carry the player through currents or create temporary water lifts.
+- Read memory traces reflected in specific pools.
+
+3. EMBER — WARMTH, TRANSFORMATION AND CRAFT
+Themes: heat, forging, transformation, light, courage and controlled destruction.
+Possible interactions:
+- Ignite old forges and thermal mechanisms.
+- Melt selected ice or wax-like barriers.
+- Power pressure systems and heat-reactive devices.
+- Create temporary updrafts from thermal vents.
+- Transform selected materials through crafting stations.
+
+4. GALE — WIND, SOUND AND MOVEMENT
+Themes: air, motion, resonance, navigation and freedom.
+Possible interactions:
+- Ride wind currents while gliding.
+- Move sails, turbines, seed pods and wind instruments.
+- Reveal sound trails or hidden wind paths.
+- Redirect airborne objects and light projectiles.
+- Influence selected bird or sky-creature behaviours without mind control.
+
+5. STONE — FOUNDATION, ENDURANCE AND HISTORY
+Themes: geology, fossils, pressure, structures, memory embedded in matter.
+Possible interactions:
+- Stabilise selected cliffs and old structures.
+- Shift ancient stone mechanisms.
+- Expose fossils, mineral seams and buried inscriptions.
+- Create short-lived stone steps or platforms in marked puzzle areas.
+- Repair foundations and protect settlements from local hazards.
+
+6. VEIL — REFLECTION, DREAMS AND HIDDEN PATHS
+Themes: illusion, shadow, reflection, sleep, hidden spaces and perception.
+Possible interactions:
+- Reveal paths visible only in reflections or moonlight.
+- Distinguish real objects from memory projections.
+- Enter designed dreamlike puzzle states.
+- Reveal concealed symbols, invisible bridges or false walls.
+- Understand how certain Echoforms are anchored to a place.
+
+7. ECHO — SOUND, MEMORY AND PATTERN
+Themes: recorded events, rhythm, history, repeated patterns and traces of the past.
+Possible interactions:
+- Replay limited environmental memory fragments.
+- Tune ancient instruments and resonant devices.
+- Compare sound patterns to solve puzzles.
+- Read traces left by creatures and ancient machines.
+- Reveal the chronology of a location from layered environmental clues.
+
+ABILITY DESIGN RULES
+- Every Resonance must have exploration, puzzle, restoration and combat uses.
+- Abilities should combine with each other in readable ways.
+- Abilities are not seven coloured projectile attacks. They change how the player
+  understands and interacts with the world.
+- Do not make every puzzle a simple “use the correct colour” lock.
+- The player should have enough freedom to discover alternate solutions within
+  authored puzzle constraints.
+- Resonances unlock gradually and are introduced in safe learning spaces before
+  being combined in complex dungeons.
+- Abilities must work offline and should not require an external AI model.
+
+EXAMPLE COMBINATIONS
+- Bloom + Tide: redirect water into dry roots to restore a bridge-grove.
+- Gale + Echo: carry a bell tone through a wind tunnel to activate distant anchors.
+- Ember + Stone: heat mineral seams before shifting ancient pressure plates.
+- Veil + Tide: reveal a hidden waterway visible only in a moonlit reflection.
+- Bloom + Stone: grow roots through cracked masonry to stabilise a ruined tower.
+- Gale + Ember: redirect a thermal updraft to reach a high ledge.
+
+================================================================================
+7. ORIGINAL MAIN STORY — THE SILENT SEASON
+================================================================================
+
+THE CENTRAL DISASTER
+Long ago, Elarune's Worldweave was tended by a civilisation known as the FIRST
+WEAVERS. They studied the seven Resonances and built observatories, root bridges,
+water engines, sky routes and listening temples. Their greatest achievement was a
+network of Confluence Anchors that helped the Worldweave move naturally between
+seasons and regions.
+
+A disaster called the LONG LOSS destroyed a major First Weaver settlement. The
+survivors feared that every place, creature and memory could eventually disappear.
+A gifted keeper known later as THE STILLWRIGHT attempted to prevent all future loss.
+They developed a system that could preserve a perfect record of a place and hold
+its state in a fixed pattern.
+
+The Stillwright's preservation system expanded beyond its intended limits. It began
+to suppress change itself. Rivers repeated old paths even when their sources changed.
+Forests became trapped in partial seasons. Sky islands stopped following natural
+currents. Some creatures became fused with impressions of their past and turned into
+ECHOForms. The Worldweave fractured into isolated regional patterns.
+
+The event became known as THE SILENT SEASON: a long unnatural stillness in which
+the world continued to exist but could no longer renew itself properly.
+
+THE ECHOFORMS
+Echoforms are not one species and not automatically evil. They are distortions
+formed when memory patterns, natural life and broken Resonance energy overlap.
+Some are aggressive because their habitats are damaged or their instincts are
+repeating. Some protect a location. Some are confused. Some can be calmed, healed,
+redirected or understood. A few are dangerous even after their origin is understood.
+
+THE PLAYER'S ARRIVAL
+The player begins as a solitary traveller whose route through the mountains is
+interrupted by a strange weather event. A river in Hearthvale reflects two moons,
+although only one moon is visible in the sky. A broken observatory bell rings from
+beneath the valley, and a nearby bridge collapses during a flood that should not
+have happened in that season.
+
+The player reaches a neglected WAYFINDER'S LODGE on the edge of Hearthvale. It was
+once used by field explorers to map paths, record wildlife and document regional
+phenomena. The lodge is damaged and nearly abandoned. A local resident offers basic
+shelter in exchange for helping restore the bridge and water channel.
+
+During the repair, the player finds a strange field instrument: the RESONANCE
+COMPASS. It reacts to places where the Worldweave has become unstable. It is not a
+weapon and does not explain the mystery automatically. It gives the player a way to
+notice patterns and record discoveries.
+
+The player chooses to remain in Hearthvale, restore the lodge and investigate the
+strange events. The central story grows from this decision. The player is not forced
+to become a world-saviour through an arbitrary prophecy; their actions gradually
+make them one of the few people capable of understanding what is happening.
+
+THE MAIN ANTAGONIST — THE STILLWRIGHT
+The Stillwright is the last active keeper of the preservation system. They believe
+change is the root of suffering. They intend to complete a final process called the
+PERFECT SEASON, which would lock every region into a permanent, idealised state.
+
+The Stillwright should be intelligent, persuasive and tragic, not cartoonishly evil.
+Their system genuinely protected some places temporarily. Their records preserve
+lost languages, extinct creatures and memories of people no longer alive. The danger
+comes from turning preservation into control. A world that cannot change cannot
+heal, adapt, reproduce or create anything new.
+
+The Stillwright's presence should be felt through environmental changes, messages,
+recorded memories, altered machines and occasional direct encounters. Do not reveal
+their full identity too early. Let the player form theories and revise them as new
+evidence appears.
+
+THE LONG-FORM STORY STRUCTURE
+
+PROLOGUE — THE BELL BENEATH THE RIVER
+- Introduce character customisation and the lone Wayfarer's arrival.
+- Teach movement, interaction, camera, gathering and basic observation.
+- Show the impossible double-moon reflection and unstable river.
+- Meet a small number of Hearthvale residents.
+- Repair a bridge and clear a water channel.
+- Discover the Resonance Compass and the abandoned Wayfinder's Lodge.
+- End with the observatory bell ringing from an underground chamber.
+
+CHAPTER I — HEARTHVALE: THE FIRST CONFLUENCE
+- Restore the lodge as a home and field station.
+- Learn Echo and the basic principles of the Worldweave.
+- Investigate repeating weather and a herd that keeps returning to a damaged valley.
+- Restore the first Confluence Anchor beneath the old observatory.
+- Discover the first clear evidence of the Silent Season.
+- The valley begins to recover: water resumes its route, birds return and a local
+  market reopens.
+
+CHAPTER II — BLOSSOMREACH: THE DAY THAT WOULD NOT END
+- Travel to the Sakura Highlands after a wind route becomes visible.
+- Find a village caught in a repeating festival day. Residents remember small
+  inconsistencies but cannot explain them.
+- Learn Gale and investigate shrine bells, bamboo wind tunnels and a mountain
+  observatory.
+- Discover that the preservation system has trapped a community memory rather than
+  simply freezing physical time.
+- Resolve the local guardian encounter through a combination of traversal, sound
+  and environmental restoration.
+- Restore migration routes for cranes, insects and highland animals.
+
+CHAPTER III — EMERALD CANOPY: THE ROOTS REMEMBER
+- Enter the vast living rainforest and its canopy settlements.
+- Learn Bloom and study plant creatures, pollinators and ancient seed vaults.
+- Discover a damaged root network that is forcing plants to grow in repeated patterns.
+- Explore a giant tree dungeon whose chambers are arranged like living rings.
+- Decide how to restore a seed sanctuary and which habitats to prioritise.
+- Restore the forest's natural growth cycle and open new canopy routes.
+
+CHAPTER IV — TIDEGLASS COAST: THE CITY UNDER THE TIDE
+- Reach the island chain and coastal settlements.
+- Learn Tide and study the relationship between tides, fish, coral and old canals.
+- Follow clues that appear only at certain tide levels.
+- Explore shipwrecks, tidal caves and a drowned First Weaver city.
+- Discover preserved memories of the Long Loss and the earliest work on the
+  preservation engine.
+- Restore a coastal Confluence Anchor and revive part of the marine ecosystem.
+
+CHAPTER V — EMBERCRAG: THE FORGE THAT NEVER COOLED
+- Enter volcanic canyons, hot springs, redstone settlements and obsidian fields.
+- Learn Ember and discover that ancient forges are still consuming energy from the
+  Worldweave.
+- Investigate an industrial settlement whose machines preserve old production cycles
+  while starving nearby habitats.
+- Explore a multi-level volcanic forge dungeon.
+- Confront a fire-adapted guardian whose behaviour is tied to thermal imbalance.
+- Restore heat flow, forge safety and local trade without destroying the region's
+  useful craft traditions.
+
+CHAPTER VI — FROSTSONG CROWN: THE SKY OF OLD NAMES
+- Travel into the snowy high mountains and frozen observatories.
+- Learn Stone and study fossils, pressure mechanisms and old mountain routes.
+- Discover an observatory containing star charts that do not match the current sky.
+- Learn that the Stillwright's system was built to preserve a lost settlement and
+  was later expanded far beyond its original purpose.
+- Explore glaciers, ice caverns and a high-altitude archive.
+- Restore a mountain Confluence Anchor and reopen safe passes for wildlife.
+
+CHAPTER VII — MOONFEN & GLOAMROOT: THE REFLECTION BENEATH
+- Enter luminous wetlands, mushroom forests and the deepest root tunnels.
+- Learn Veil and understand the relationship between reflections, dreams and
+  preserved memory spaces.
+- Follow a sequence of environmental clues that challenge earlier assumptions.
+- Discover the original control chamber of the Worldweave and the real cost of the
+  Perfect Season.
+- Learn how Echoforms are created and why some can be healed rather than destroyed.
+- Prepare the restored regional anchors for the final convergence.
+
+SKYREALM ARC — THE ISLANDS THAT FORGOT THEIR WIND
+- Unlock access to floating islands through multiple regional routes.
+- Explore cloud gardens, wind temples, broken skyships and observatories.
+- Study migration routes of sky creatures and the ancient wind network.
+- Discover the Stillwright's attempts to preserve entire sky ecosystems.
+- Restore the high-altitude Confluence routes and reach the final sky observatory.
+
+UNDERDEEP ARC — THE FIRST WEAVERS' LAST RECORD
+- Explore interconnected caves, underground rivers, crystal caverns, buried cities,
+  giant roots and fungal ecosystems.
+- Recover lost records that explain the Worldweave's original purpose.
+- Encounter ancient mechanisms and creatures adapted to darkness and mineral heat.
+- Learn that the Worldweave was designed to distribute balance across the world,
+  not to be controlled by a single keeper.
+
+FINAL CHAPTER — THE PERFECT SEASON
+- The Stillwright activates the final preservation process.
+- Regions begin to lose seasonal variation and ecosystems become unstable.
+- The player must use all seven Resonances in a multi-region sequence that tests
+  abilities learned throughout the adventure.
+- The final confrontation should combine puzzle-solving, environmental choices,
+  creature behaviour and a distinctive boss encounter.
+- The player decides how the restored Worldweave should be governed: not by one
+  person or one frozen design, but by a network of living regional systems.
+- The ending reflects the player's restoration record, major local choices,
+  discovered memories and the state of the seven provinces.
+
+THE FINAL REVELATION
+The Worldweave cannot be repaired by restoring the original control system exactly
+as it was. It was never meant to be controlled by one keeper. It depended on
+communities, ecosystems, landscapes and seasons responding to one another. The
+player helps Elarune create a new balance in which memory is preserved without
+stopping change.
+
+ENDING PRINCIPLES
+- The climax is about responsibility, adaptation and the meaning of preservation.
+- There is no romantic pair resolution.
+- The player is recognised for choices and deeds, not crowned ruler by default.
+- A final choice may affect how the new Worldweave distributes energy, but each
+  ending should feel thematically complete rather than a simple good/bad score.
+- The postgame should remain playable and show the world after the ending.
+
+STORY CONTENT STRUCTURE
+- Main story: long campaign with a mystery that deepens across seven regions.
+- Regional arcs: local characters, ecological problem, history, dungeon, guardian
+  and visible restoration.
+- NPC stories: ambitions, family, friendship, rivalry, grief, work, secrets and
+  community responsibilities.
+- World mysteries: environmental clues, songs, murals, creature behaviour,
+  star patterns, architecture and hidden locations.
+- Optional stories: lost expeditions, treasure routes, beast research, festivals,
+  settlement requests, restoration projects and ancient puzzles.
+- Choices: meaningful local consequences, not constant binary good/evil prompts.
+  Major choices can affect relationships, settlement states, routes, ecology,
+  rewards and dialogue.
+
+================================================================================
+8. WORLD SCALE, GEOGRAPHY AND THREE LAYERS
+================================================================================
+
+PROVISIONAL SURFACE MAP TARGET: 35 SQUARE KILOMETRES OF PLAYABLE GROUND AREA.
+This is approximately 7 km by 5 km of irregular playable geography. It is NOT a
+35 km by 35 km map. The Skyrealm and Underdeep add vertical exploration beyond the
+ground footprint and are not counted inside the 35 km² surface target.
+
+“Playable” means terrain that can actually be traversed, entered, climbed, sailed,
+explored or reached by a designed route. The map must not be mostly empty space with
+inaccessible scenery. Some distant skyline silhouettes may be visual scenery, but
+major landmarks must become reachable during normal progression.
+
+THE THREE-LAYER WORLD
+
+A. SURFACE WORLD
+Valleys, forests, rivers, farms, towns, coasts, mountains, wetlands, ruins, fields,
+roads, caves entrances, hidden gardens and wilderness.
+
+B. UNDERDEEP
+Caves, underground rivers, crystal caverns, buried cities, giant roots, fungal
+forests, mineral ecosystems, ancient machines, deep ruins and major subterranean
+boss locations. The Underdeep is a connected network, but should contain distinct
+regions rather than one repetitive cave tunnel.
+
+C. SKYREALM
+Floating islands, wind temples, cloud gardens, aerial ruins, sky bridges, storm
+nests, observatories, skyship wrecks, high-altitude wildlife and moving air routes.
+The Skyrealm is a connected archipelago accessible from several provinces.
+
+SEVEN MAJOR SURFACE PROVINCES
+The names are working names and may be refined during production. The proposed
+areas below total 35 km². Region boundaries should follow believable mountains,
+rivers, coastlines and ecological transitions rather than perfect rectangles.
+
+1. HEARTHVALE — THE HOME VALLEY — approximately 6.0 km²
+Visual identity:
+- Lush green valley with a broad river, tributaries, waterfalls and terraced farms.
+- A central town, old stone bridges, orchards, mills and a castle-like civic landmark.
+- Rolling hills, pine groves, flower meadows and distant mountain ranges.
+- Warm daylight, golden evenings, bright skies and occasional valley fog.
+Major content:
+- The Wayfinder's Lodge and customisable homestead.
+- Hearthvale town, market square, mill, inn, workshop and riverside docks.
+- Old observatory and the first Confluence Anchor.
+- Caves, abandoned farmsteads, forest dens and river shrines.
+- The first wildlife sanctuary and introductory dungeon.
+Activities:
+Farming, fishing, gathering, building, local trade, wildlife observation, bridge
+repair, forest exploration and beginner combat.
+
+2. BLOSSOMREACH — THE SAKURA HIGHLANDS — approximately 4.5 km²
+Visual identity:
+- Japanese-inspired timber villages, tiled roofs, pagodas and shrine gates.
+- Cherry-blossom valleys, bamboo forests, red bridges and misty mountain lakes.
+- Tea terraces, cliff paths, stone lanterns and waterfalls.
+- Pink, green, indigo and warm timber colour language.
+Major content:
+- Several hillside villages and a mountain temple town.
+- Wind shrines, a repeating festival square and an ancient bell network.
+- Bamboo maze, tea gardens, mountain observatory and a hidden sky dock.
+- Crane nesting cliffs, fox dens and rare blossom creatures.
+Activities:
+Gliding, wind puzzles, tea and cooking recipes, gathering, festivals, shrine
+exploration, sound puzzles and mountain traversal.
+
+3. EMERALD CANOPY — THE LIVING RAINFOREST — approximately 6.0 km²
+Visual identity:
+- Enormous ancient trees, layered canopy, hanging settlements and waterfalls.
+- Giant leaves, lush undergrowth, glowing fungi and shafts of coloured light.
+- Root bridges, rope walkways and high platforms.
+- Deep green, teal, golden flower and bioluminescent night accents.
+Major content:
+- Canopy villages, tree platforms and root-level settlements.
+- Giant seed vaults, overgrown temples and a root-network dungeon.
+- Giant flowers, pollinator gardens, hidden water pools and tree hollows.
+- Rare insects, arboreal mammals, tree-dwelling birds and plant creatures.
+Activities:
+Vertical exploration, plant research, seed collection, habitat restoration,
+climbing, root puzzles, gliding between canopy routes and creature observation.
+
+4. TIDEGLASS COAST — THE WATER KINGDOM — approximately 5.0 km²
+Visual identity:
+- Island chains, turquoise shallows, sea cliffs and winding coastal villages.
+- Coral gardens, mangroves, beaches, tidal pools and sea caves.
+- Canals, docks, lighthouses, boatyards and underwater ruins.
+- Blue, teal, coral, cream stone and warm sunset reflections.
+Major content:
+- Fishing towns and island outposts.
+- Shipwrecks, tidal caves, coral reefs and drowned city districts.
+- Mangrove wetlands, underwater gardens and a tidal observatory.
+- Sea bird colonies, coastal mammals, reef fish and large marine creatures.
+Activities:
+Fishing, boating, diving or underwater traversal where technically feasible,
+tide puzzles, shipwreck exploration, aquaculture, navigation and coastal restoration.
+
+5. EMBERCRAG — THE REDSTONE FRONTIER — approximately 4.0 km²
+Visual identity:
+- Red canyons, volcanic slopes, basalt columns and obsidian fields.
+- Hot springs, thermal vents, lava-lit caverns and wind-carved rock arches.
+- Forge settlements with dark stone, copper, bronze and orange light.
+- Ember skies, heat haze and dramatic sunset silhouettes.
+Major content:
+- Forge towns, mining camps and a cliffside industrial settlement.
+- Volcanic forge dungeon, geothermal tunnels and obsidian shrine.
+- Hot-spring gardens, mineral caves and fire-adapted habitats.
+- Ash birds, heat lizards, stone burrowers and ember creatures.
+Activities:
+Mining, advanced crafting, heat puzzles, forge restoration, rare mineral gathering,
+thermal traversal and dangerous monster encounters.
+
+6. FROSTSONG CROWN — THE HIGH MOUNTAINS — approximately 4.5 km²
+Visual identity:
+- Snow forests, glaciers, alpine lakes and immense mountain peaks.
+- Frozen waterfalls, cliff monasteries, ice bridges and observatories.
+- Aurora skies, blue shadows, warm windows and snow-lit nights.
+Major content:
+- Mountain settlements, shelter huts and a high-altitude archive.
+- Frozen observatory, glacier caves and ancient pressure mechanisms.
+- Alpine wildlife routes, skyship moorings and wind-carved passes.
+- Snow birds, mountain goats, cold-adapted predators and frost creatures.
+Activities:
+Climbing, survival-lite cold preparation, gliding, ice puzzles, mountain rescue,
+fossil discovery and sky-route access.
+
+7. MOONFEN & GLOAMROOT — THE MYSTIC WETLANDS — approximately 5.0 km²
+Visual identity:
+- Luminous marshes, purple-blue night skies and reflective pools.
+- Giant mushrooms, floating plants, fireflies and twisted mangroves.
+- Abandoned villages, spirit gardens and root tunnels.
+- Purple, blue, silver, deep green and subtle luminous accents.
+Major content:
+- Marsh villages, hidden garden settlements and abandoned research sites.
+- Dream shrines, fungal caverns, submerged root halls and the deepest Underdeep
+  entrances.
+- Luminous insect colonies, amphibians, nocturnal birds and Veil-altered creatures.
+Activities:
+Night exploration, stealth, reflection puzzles, mushroom cultivation, rare species
+study, hidden paths and advanced Resonance puzzles.
+
+The seven proposed region areas total 35.0 km². The final map must be measured using
+actual playable paths, not only a bounding rectangle or terrain mesh size.
+
+================================================================================
+9. WORLD DENSITY — 1,000+ MEANINGFUL STRUCTURES AND LOCATIONS
+================================================================================
+
+TARGET: at least 1,044 discoverable structures and points of interest in the complete
+world, built and curated over production. This is a content target, not a promise that
+all 1,044 are unique handcrafted buildings or all contain large interiors.
+
+PROPOSED CONTENT BREAKDOWN
+- 8 major settlement/city hubs.
+- 36 villages, hamlets, camps or outposts.
+- 120 cave, dungeon, ruin, shrine or temple sites.
+- 180 major landmarks: waterfalls, observatories, giant trees, bridges, monuments,
+  shipwrecks, ancient machines and unusual natural formations.
+- 300 functional structures: mills, inns, farms, docks, watchtowers, mines,
+  workshops, shelters, stables, greenhouses and waystations.
+- 400 smaller discoveries: nests, dens, abandoned cabins, shrines, wells, camps,
+  hidden gardens, altars, fossils, micro-ruins and secret viewpoints.
+TOTAL: 1,044 planned content entries.
+
+HYBRID PRODUCTION METHOD
+1. Handcraft major cities, story locations, unique temples, primary dungeons and
+   important landmarks.
+2. Build region-specific modular kits for houses, workshops, farms, docks, shrines,
+   fences, bridges, towers, inns and civic structures.
+3. Use controlled procedural placement for common structures and environmental
+   details, guided by terrain, roads, water, biome, climate, settlement role and
+   regional architecture rules.
+4. Use curated interior templates and room-function rules. Avoid every building
+   having the same interior.
+5. Use unique story props, local signs, clutter, plants, lighting and resident
+   routines to keep repeated building modules from feeling duplicated.
+6. Track every generated or hand-authored POI by a stable ID and region.
+
+LOCATION QUALITY CHECKLIST
+Every major location should have:
+- A distinct silhouette and reason to exist.
+- A believable approach route and relationship to terrain.
+- A purpose: story, utility, resource, puzzle, resident, creature habitat, view,
+  history, collection or world-state change.
+- Appropriate interior access or a clear reason it cannot be entered.
+- Environmental storytelling and at least one discovery.
+- A reward or useful consequence proportionate to effort.
+- A local ecosystem and soundscape.
+- A state that can be saved when the player changes it.
+
+VISITABILITY RULE
+Major visible landmarks must be reachable eventually or deliberately presented as
+background scenery without implying accessibility. Do not decorate the horizon with
+hundreds of impossible buildings. The world must feel broad and layered, but its
+promises must be honest.
+
+================================================================================
+10. EXPLORATION, TRAVERSAL AND WORLD INTERACTION
+================================================================================
+
+CAMERA MODES
+- Third-person default camera with adjustable distance, sensitivity and field of view.
+- First-person toggle for immersion, building precision, close inspection and selected
+  exploration moments.
+- Both modes control the same Wayfarer and use the same progression.
+- Camera collision, obstacle avoidance, slope awareness and indoor camera behaviour.
+- Optional cinematic camera framing for vistas and story moments, without taking
+  control away for long periods.
+
+MOVEMENT AND TRAVERSAL
+- Walk, jog, sprint, jump and crouch.
+- Context-sensitive climb on authored climbable surfaces and selected natural routes.
+- Swim in rivers, lakes and coastal areas, with stamina and water-condition rules.
+- Glide after unlocking suitable equipment or a Gale-related ability.
+- Use boats, rafts or small watercraft in rivers and coastal regions.
+- Use mounts in regions where they suit the terrain and world lore.
+- Use mine lifts, pulley platforms, rope bridges, ziplines, elevators and ancient
+  transport devices in specific locations.
+- Add advanced traversal only after base movement is polished and reliable.
+
+LANDMARK-LED NAVIGATION
+- Strong skyline silhouettes and natural landmarks guide the player.
+- Roads, rivers, ridgelines, wind direction, bird movement and lights can indicate
+  routes without relying on constant map markers.
+- The map starts incomplete and fills through exploration, local maps and discoveries.
+- The compass identifies broad Resonance disturbances but does not solve every mystery.
+- The player can place custom map markers and journal notes.
+
+ENVIRONMENTAL INTERACTION
+- Cut or gather selected plants with appropriate tools.
+- Push, pull, carry or rotate designed puzzle objects.
+- Repair bridges, gates, pumps, mills, lifts, fences and irrigation systems.
+- Light or extinguish selected sources.
+- Examine inscriptions, tracks, nests, damaged machinery, strange water and fossils.
+- Interact with animals through feeding, care, observation and safe distance rules.
+- World objects should respond consistently to physics and game state where practical.
+
+================================================================================
+11. CORE PLAY LOOPS AND PACING
+================================================================================
+
+THE CORE DAILY LOOP
+Wake at the Wayfinder's Lodge → check crops, animals, weather and letters → review
+journal and local requests → choose an activity → travel to a nearby region or site →
+gather, build, fish, cook, explore, study wildlife, solve a puzzle or fight → return
+home → craft, decorate, organise collections, speak with residents and record clues
+→ sleep or continue evening activities → observe the next day and world state.
+
+THE EXPLORATION LOOP
+Notice a distant landmark → identify a possible route → prepare tools and supplies
+→ travel through a region → encounter a discovery or obstacle → learn a local rule
+or ability → reach the site → solve its challenge → obtain a meaningful reward or
+world change → record the discovery in the journal.
+
+THE RESTORATION LOOP
+Discover a damaged ecosystem or settlement → identify its cause → gather required
+knowledge and resources → repair or cleanse the core system → observe immediate
+changes → return later to see population, services, routes and habitat recover.
+
+THE DUNGEON LOOP
+Notice an entrance or clue → identify the dungeon's local rule → prepare equipment
+and Resonances → explore connected chambers → solve environmental puzzles → face
+elite encounters or guardian → discover a story revelation → restore or redirect
+its core mechanism → unlock a route, resource or world-state change.
+
+THE LIFE-SIM LOOP
+Plant and care for crops → tend animals and gardens → produce goods → cook, craft,
+trade or decorate → participate in festivals and resident stories → expand the home
+and community → unlock better tools and new regional crops.
+
+PACING PRINCIPLES
+- Do not punish the player for choosing a relaxing activity.
+- The main story should create curiosity, not a constant countdown.
+- Major story arcs should have quieter sections for farming, exploration and social life.
+- Optional systems must be rewarding without becoming mandatory chores.
+- Avoid excessive inventory pressure, repetitive fetch quests and artificial timers.
+- Let players pause story progression to decorate, collect, fish or explore.
+
+================================================================================
+12. FARMING, GARDENING AND ANIMAL CARE
+================================================================================
+
+FARMING GOAL
+Farming should be tactile, visually rewarding and integrated into the ecology. It
+should be satisfying to watch a small plot become a diverse productive farm, and the
+player should be able to design a beautiful homestead without optimising every tile.
+
+CROP SYSTEM
+- Multiple crop families: vegetables, grains, fruits, herbs, flowers, mushrooms,
+  medicinal plants, fibres and fantastical crops.
+- Crop growth stages must have clearly visible models or mesh states.
+- Seasons influence planting windows and harvest conditions.
+- Soil types, moisture, sunlight, elevation and region can affect crop performance.
+- Irrigation may use rivers, channels, rain collectors and crafted devices.
+- Crop rotation or soil health can provide depth without requiring micromanagement.
+- Greenhouses and Resonance-controlled gardens can extend growing seasons.
+- Rare crops may require specific habitats, pollinators or puzzle discoveries.
+
+GARDENING
+- Place flower beds, shrubs, decorative trees, hedges, ponds, benches and lanterns.
+- Encourage native plants and create pollinator habitats.
+- Grow medicinal herbs, dye flowers, aromatic plants and rare fantasy species.
+- Seasonal gardens should visibly change throughout the year.
+
+FARM ANIMALS
+- Animals require suitable shelter, food, water and basic care.
+- Individual animals can have names, temperament, affection and visual variation.
+- Animal products should follow a reasonable daily/seasonal cycle.
+- Neglect may reduce wellbeing and productivity, but should not create cruel or
+  punishing failure states.
+- Animals can be rescued or adopted through regional quests and sanctuaries.
+
+WILDLIFE-FRIENDLY FARMING
+- Pollinators influence selected crop systems.
+- Predators may threaten unprotected poultry or livestock in specific regions.
+- Fences, shelters, planting choices and habitat edges can manage risk.
+- The player can create ponds, nesting zones and corridors that attract wildlife.
+- Do not simulate every ecological variable in exhaustive detail; use readable game
+  rules and visible feedback.
+
+================================================================================
+13. BUILDING, HOMESTEAD AND SETTLEMENT RESTORATION
+================================================================================
+
+BUILDING PHILOSOPHY
+Building should support creativity and utility. It should be easy to begin, offer
+advanced decoration for players who enjoy detail, and avoid excessive structural
+simulation that frustrates casual players.
+
+PLAYER HOMESTEAD
+The Wayfinder's Lodge begins damaged and modest. It can become:
+- A home with rooms, storage, workshop, kitchen, bedroom and display areas.
+- A field station with maps, specimen shelves, notes and research equipment.
+- A farm with crop fields, orchard, greenhouse, animal shelters and irrigation.
+- A craft hub with workbenches, forge, cooking stations and material storage.
+- A naturalist centre with habitats, creature records and rescued species support.
+- A personal visual expression through furniture, colour themes, plants, lighting,
+  paths, fencing, roof options and seasonal decorations.
+
+CONSTRUCTION SYSTEM
+- Grid/snapping construction for foundations, walls, roofs, beams, floors, stairs,
+  doors, windows, railings and structural modules.
+- Free placement for decorations where collision and usability permit.
+- Modular building pieces with clear category, material and rotation controls.
+- Blueprint/ghost preview before placement.
+- Undo and redo for recent placement operations.
+- Material requirements that are readable and not excessively grindy.
+- Building limits and placement rules to protect roads, key habitats and quest spaces.
+- Selected terrain editing in controlled zones, with safe save-state handling.
+
+RESTORATION PROJECTS
+- Repair a bridge to reconnect a village to its farms.
+- Restore a mill to process grain and provide a service.
+- Rebuild a dock to reopen coastal trade.
+- Repair a greenhouse to grow rare crops.
+- Rebuild a shelter to help mountain travellers and wildlife.
+- Restore a waterwheel to distribute irrigation.
+- Reopen an observatory to provide maps and sky research.
+- Replant a sacred grove to bring back pollinators and birds.
+
+COMMUNITY CONSEQUENCES
+Restored infrastructure should change resident routes, shop availability, settlement
+activity, local resource supply, festivals, creature migration or story dialogue.
+The player does not become ruler of every town; communities retain leaders and
+local decision-making.
+
+================================================================================
+14. GATHERING, CRAFTING, COOKING AND ECONOMY
+================================================================================
+
+RESOURCE FAMILIES
+- Wood, branches, bark, resin and seeds.
+- Stone, clay, sand, gravel and specialised minerals.
+- Ores, metal fragments, gems and crystals.
+- Fibres, cloth plants, leather alternatives and animal products.
+- Herbs, flowers, mushrooms, fruit, vegetables and grains.
+- Fish, shellfish and coastal materials.
+- Monster materials and rare Resonance fragments.
+- Recovered mechanical components and ancient inscriptions.
+
+TOOLS
+- Axe, pickaxe, hoe, watering tool, fishing rod, net, hammer, shovel, sickle and
+  region-specific research tools.
+- Tool upgrades improve efficiency or unlock selected resource categories.
+- Tools have readable durability or maintenance rules. Avoid constant breakage
+  that interrupts exploration.
+
+CRAFTING CATEGORIES
+- Tools and equipment.
+- Building pieces and repair kits.
+- Furniture and decorations.
+- Cooking stations and food.
+- Farm equipment and irrigation.
+- Clothing and accessories.
+- Boats, gliders and traversal equipment.
+- Resonance devices and puzzle components.
+- Storage, collection displays and research instruments.
+
+COOKING
+- Meals combine ingredients and recipes discovered through residents, books,
+  exploration and experimentation.
+- Food may restore health/stamina or grant temporary resistance and activity buffs.
+- Regional cuisine provides identity and optional social rewards.
+- Cooking should be a creative activity and not a mandatory buff tax.
+
+ECONOMY
+- Each settlement has local goods, needs, specialties and trade routes.
+- Prices may respond to restored infrastructure and seasonal supply.
+- Avoid extreme price manipulation or exploit loops that trivialise progression.
+- Player-made goods can be sold, gifted, donated or used in restoration projects.
+- The economy should support several playstyles rather than forcing farming or combat.
+
+COLLECTIONS
+- Natural history collection: fish, insects, birds, plants, fossils and minerals.
+- Cultural collection: maps, tools, textiles, instruments, recipes and relics.
+- Worldweave collection: Resonance traces, ancient records and unique fragments.
+- Display cases and museum-style exhibits can be built at the homestead or restored
+  civic locations.
+
+================================================================================
+15. SKILLS, PROGRESSION AND REWARDS
+================================================================================
+
+PROGRESSION PHILOSOPHY
+The player should become more capable through learning and equipment, but not be
+forced into a rigid class. Progression should reward different activities without
+punishing experimentation.
+
+SUGGESTED SKILL PATHS
+- WAYFINDER: navigation, traversal, map reading, climbing and exploration tools.
+- GARDENER: soil care, crop variety, irrigation and habitat gardening.
+- ARTISAN: crafting efficiency, building options, repairs and material techniques.
+- NATURALIST: tracking, creature observation, species care and field research.
+- DELVER: dungeon preparation, puzzle observation, mining and relic handling.
+- WARDEN: defensive techniques, monster study, survival and creature rescue.
+
+Skill progression may use experience from relevant activities, discoveries and
+milestones. Do not lock important story Resonances behind excessive grinding.
+
+REWARD TYPES
+- New traversal route or ability.
+- New recipe, tool, weapon or building kit.
+- New crop, animal, plant or creature record.
+- Local story revelation or resident trust.
+- A visible settlement or habitat improvement.
+- A new map area, dungeon layer or sky island.
+- Cosmetic outfit, furniture, decoration or musical instrument.
+- Unique crafting material and optional challenge reward.
+
+================================================================================
+16. COMBAT AND NON-COMBAT RESOLUTION
+================================================================================
+
+COMBAT IDENTITY
+Combat should feel responsive and readable, with clear anticipation, impact,
+recovery and reactions. It must not overwhelm the cosy life-simulation side of the
+game. Dangerous regions should feel dangerous, but not every outdoor encounter
+should force combat.
+
+PLAYER COMBAT OPTIONS
+- Light and heavy attacks with a small, well-tested weapon roster.
+- Defensive timing, dodge, block or parry where appropriate to the selected weapon.
+- Ranged tools and Resonance interactions.
+- Traps, environmental hazards and creature-specific tactics.
+- Stamina management and recovery windows.
+- Crafted equipment with meaningful style differences rather than endless stat tiers.
+
+WEAPON FAMILIES (WORKING SET)
+- One-handed blade and shield.
+- Two-handed hammer or axe.
+- Spear or polearm.
+- Bow or simple projectile tool.
+- Staff or Resonance focus.
+- Tools that double as traversal or puzzle equipment.
+
+NON-COMBAT OPTIONS
+- Observe and learn a monster's territory or feeding pattern.
+- Distract, lure or redirect a creature.
+- Repair or restore its habitat.
+- Calm a creature whose aggression comes from an Echoform disturbance.
+- Use stealth, weather, sound or terrain to avoid an encounter.
+- Complete a puzzle or ritual that resolves a guardian conflict without killing it.
+
+DIFFICULTY AND ACCESSIBILITY
+- Offer configurable combat difficulty or assist options.
+- Telegraph dangerous attacks clearly.
+- Avoid mandatory precision timing for every boss.
+- Make healing and recovery rules understandable.
+- Support players who prefer building, collecting and exploring over combat.
+
+================================================================================
+17. NPCs — A BELIEVABLE SOCIETY AROUND ONE PLAYER
+================================================================================
+
+NPC DESIGN TARGET
+Aim for approximately 40–60 deeply written named residents across the main regions,
+plus supporting residents and ambient populations with lighter simulation. This is
+a long-term content target and must be paced to writing, animation and performance
+capacity.
+
+NPCs are not player slots. They never become alternative controllable protagonists.
+They can be friends, teachers, rivals, merchants, local leaders, guides, witnesses,
+researchers, family members, craftspeople, farmers and temporary mission allies.
+
+EACH MAJOR NPC SHOULD HAVE
+- Name, role, home, work location and regional culture.
+- Personality, goals, fears, likes, dislikes and personal history.
+- Daily schedule with variations for weather, seasons, festivals and world state.
+- Needs such as food, safety, belonging, curiosity, rest and work.
+- Relationships with other NPCs: family, friendship, rivalry, affection, suspicion,
+  mentorship, professional trust and community ties.
+- Memory of important player actions using curated tags and saved story facts.
+- Context-sensitive dialogue based on time, place, weather, season, trust, recent
+  events, completed quests and restored regions.
+- Personal stories that change the NPC or local community, not only give rewards.
+- Animation layers: gaze, face direction, idle, posture, gestures, work loops,
+  expressions and reactions.
+
+NPC SOCIAL SYSTEM
+- Friendship and trust grow through consistent interaction and help.
+- NPCs remember selected meaningful actions, not every button press.
+- Residents may disagree, have conflicting goals and resolve matters through their
+  own routines.
+- The player can develop friendships, mentorships and community bonds.
+- No protagonist romance arc is included in this baseline.
+- NPC relationships with one another may include family or romantic relationships
+  as part of their independent lives, where appropriate to the story.
+- Festivals, birthdays, memorials, seasonal events and community work create social
+  opportunities without requiring a romance mechanic.
+
+OFFLINE NPC INTELLIGENCE
+Use authored dialogue, contextual selection and local decision systems. Do not make
+a live cloud LLM necessary for conversations or behaviour.
+
+Recommended architecture:
+- Utility AI for choosing between needs and goals.
+- Behaviour trees or state machines for immediate action sequences.
+- GOAP-style planning for selected NPCs that need multi-step goals.
+- Schedule data for daily work and travel.
+- Memory tags for relevant player and world events.
+- Relationship graphs for important social links.
+- Authored dialogue pools with conditions and small variations.
+- Local save data for personal and settlement state.
+
+NPC SIMULATION TIERS
+- NEARBY: full navigation, animation, schedule, interactions and selected decision AI.
+- REGIONAL: simplified schedule and state updates; no expensive constant pathfinding.
+- DISTANT: time-skipped state simulation, with stored work results and location.
+- UNLOADED: only persistent state and scheduled consequences are updated.
+
+The world should feel busy where the player is, but it should not run full AI for every
+NPC in every region every frame.
+
+================================================================================
+18. WILDLIFE, BIRDS, INSECTS AND PLANT LIFE
+================================================================================
+
+THE WORLD'S NATURAL LIFE
+The world should include ordinary and fantastical species. Ordinary wildlife creates
+believability; fantasy wildlife creates discovery and wonder. Both must have clear
+habitats and behaviour.
+
+NATURAL WILDLIFE CATEGORIES
+- Grazers: deer-like animals, mountain goats, rabbits and small herd species.
+- Predators: fox-like hunters, wildcats, bears and regional ambush species.
+- Small mammals: otters, squirrels, moles, burrowers and nocturnal creatures.
+- Amphibians and reptiles: frogs, newts, lizards, turtles and marsh species.
+- Birds: songbirds, cranes, waterfowl, owls, raptors, cliff nesters and migratory flocks.
+- Fish: river, lake, reef, deep-water and seasonal species.
+- Insects: bees, butterflies, moths, beetles, dragonflies, fireflies, ants and rare
+  Resonance-sensitive species.
+
+FANTASTICAL LIFE CATEGORIES
+- Floating ray-like sky creatures.
+- Crystal beetles and mineral-feeding insects.
+- Lantern moths and cloud-drifting jellyfish-like organisms.
+- Walking rootlings and mobile seed pods.
+- Mushroom colonies with coordinated movement.
+- Tide spirits and reef guardians.
+- Cloud serpents and storm birds.
+- Living flowers and giant pollinator creatures.
+- Stone turtles and fossil-backed wanderers.
+- Echoforms and other memory-distorted life.
+
+PLANT LIFE
+- Ordinary flora: grasses, shrubs, reeds, trees, flowers, crops, fungi and moss.
+- Interactive fantasy flora: carnivorous plants, moving vines, spore flowers,
+  giant seed pods, root networks, glow plants and seasonal crystal blooms.
+- Plant creatures can defend themselves, retreat, sleep, grow, communicate through
+  environmental signals or react to Resonances.
+- Restoration should affect plant density, flowering, pollination and habitat health.
+
+ECOLOGY RULES
+- Every species has a habitat, preferred temperature, food, activity time, nesting
+  or shelter behaviour and reaction to weather.
+- Herbivores graze and flee; predators stalk or ambush; scavengers investigate
+  remains; birds flock and perch; insects pollinate or swarm; fish respond to water
+  conditions.
+- Creatures may compete, hunt, flee, defend young, migrate, hide, sleep and react
+  to player behaviour.
+- Some creatures may be rescued, studied, tracked, photographed, fed or peacefully
+  redirected. Do not make every species a combat target.
+- Habitats recover when the player restores water, replants vegetation, cleans a
+  damaged site or removes an ecological threat.
+- The ecosystem must be simulated at useful levels of detail, not as a full
+  scientific model of every organism.
+
+CREATURE CONTENT TARGETS
+- 100–150+ ambient wildlife species and regional variants over the full game.
+- 70–100 core fantasy monster families if production capacity supports it.
+- 16–24 major, genuinely distinct boss encounters.
+- Hundreds of meaningful variants and thousands of possible encounter configurations
+  through habitat, size, elemental traits, behaviour, animation and visual modules.
+
+Do not claim thousands of individually modelled, rigged and fully programmed
+species. Quality and ecological behaviour matter more than an inflated count.
+
+================================================================================
+19. MONSTERS, HOSTILE CREATURES AND BOSSES
+================================================================================
+
+MONSTER DESIGN RULE
+A monster must have more than a model, health bar and attack. It needs a silhouette,
+habitat, reason for existing, behaviour pattern, readable tells, sound identity,
+weakness or interaction, and a relationship to the region's story or ecology.
+
+MONSTER FAMILIES (ORIGINAL WORKING CONCEPTS)
+1. ROOTBOUND: living wood-and-vine guardians that protect damaged groves.
+2. GLASSBORN: brittle crystal organisms that refract light and split into smaller
+   forms under stress.
+3. TIDEWROUGHT: water-shaped creatures that use currents and pressure.
+4. ASHEN: heat-adapted beasts from volcanic tunnels and forge ruins.
+5. GALEKIN: aerial hunters that ride wind corridors and attack from above.
+6. FROSTHOLLOW: cold-adapted creatures that use ice, concealment and sound.
+7. VEILWALKERS: creatures whose bodies appear differently in reflection or darkness.
+8. ECHOFORMS: memory-distorted creatures with repeating behaviours or altered
+   instincts.
+9. BURROWERS: underground predators that use vibration and collapsing terrain.
+10. SWARMKIN: coordinated insects, spores or tiny creatures that act as one threat.
+11. MIMICS: environmental organisms that imitate objects, plants or ruins.
+12. STONEWARDENS: ancient mechanisms and mineral creatures that protect structures.
+13. SKYRIFT: floating hunters and storm organisms found in the Skyrealm.
+14. DEEPSONG: pressure-adapted beings from underground lakes and drowned chambers.
+
+BOSS ENCOUNTER TARGETS — WORKING CONCEPTS
+
+HEARTHVALE: THE HOLLOW BELL STAG
+A colossal antlered guardian whose antlers resonate with the old observatory bell.
+It repeats a migration route because its habitat memory is damaged. The encounter
+uses sound, terrain, water and defensive timing. The player can calm or defeat it;
+restoring its route changes wildlife migration through the valley.
+
+BLOSSOMREACH: THE LANTERN-MASKED CRANE
+A giant highland guardian that moves between shrine roofs and wind tunnels. Its
+attacks create wind patterns and echoing bell pulses. The challenge is partly a
+gliding and sound puzzle. The player learns why the village festival repeats.
+
+EMERALD CANOPY: THE ROOTMOTHER COLOSSUS
+A vast plant-and-stone guardian whose body is woven through an ancient tree. It
+responds to damage by closing passages and growing defensive roots. The encounter
+requires restoring water and pollination pathways before reaching its core.
+
+TIDEGLASS COAST: THE LEVIATHAN OF QUIET TIDES
+A huge marine creature whose movement affects local currents and tidal routes.
+The player studies its patterns, navigates a submerged arena and discovers that
+its aggression is caused by a damaged resonance anchor lodged in a reef.
+
+EMBERCRAG: THE FURNACE WYRM
+A heat-adapted burrowing creature that moves through volcanic tunnels and vents.
+The fight changes with temperature, air pressure and forge machinery. The player
+must manage the arena rather than simply attack a weak point.
+
+FROSTSONG CROWN: THE ARCHIVE WARDEN
+An ancient stone-and-ice sentinel protecting a mountain memory archive. Its attacks
+rearrange the arena and create temporary frozen geometry. The player must read its
+patterns and discover the purpose of its preservation commands.
+
+MOONFEN & GLOAMROOT: THE CHOIR BENEATH
+A collective fungal Echoform made of several connected bodies and resonant chambers.
+The player must identify the source of its repeating song, separate corrupted
+patterns and decide how to restore the ecosystem without destroying the colony.
+
+SKYREALM: THE CROWN OF GALE
+A storm creature that controls a network of floating islands and aerial ruins.
+The battle is a multi-stage traversal encounter using wind direction, gliding and
+Resonance timing.
+
+UNDERDEEP / FINAL: THE STILLWRIGHT'S LAST ENGINE
+The final confrontation combines the Stillwright's preservation machinery with
+an enormous Echoform. Its phases test all seven Resonances, the player's knowledge
+of previous regions and the restoration choices made throughout the campaign.
+
+BOSS DESIGN PRINCIPLES
+- Each major boss has a unique silhouette, arena, soundtrack, lore, locomotion,
+  attack language, phase changes and region consequence.
+- Some guardians can be calmed, healed, outsmarted or redirected rather than killed.
+- Boss encounters should reveal something about the world, not just unlock loot.
+- Avoid repeated “large beast with three attacks” encounters.
+- Use clear tells, readable hit feedback and accessibility options.
+
+================================================================================
+20. CAVES, DUNGEONS, RUINS AND MYSTERIES
+================================================================================
+
+DUNGEON FAMILIES
+- Overgrown temples and collapsed shrines.
+- Flooded ruins and underwater vaults.
+- Giant tree/root complexes.
+- Crystal caverns and mineral labyrinths.
+- Volcanic forges and pressure chambers.
+- Frozen observatories and moving ice caverns.
+- Ancient sky stations and floating monasteries.
+- Living fungal networks and dreamlike Echo chambers.
+- Abandoned mines, crypts, forts, towers and research stations.
+- Ancient machine complexes connected to the Worldweave.
+
+DUNGEON STRUCTURE
+A major dungeon should have a distinct visual identity, entrance, navigation logic,
+local hazard, puzzle language, optional secrets, environmental story, resource
+rewards and a guardian or climax. Not every dungeon needs combat; some can be
+exploration and puzzle-focused.
+
+PUZZLE TYPES
+- Sound and tuning patterns.
+- Water flow, pressure and tide control.
+- Wind direction, gliding and moving platforms.
+- Light, shadow and reflection.
+- Seasons and plant growth.
+- Creature behaviour and migration.
+- Ancient machinery and spatial navigation.
+- Weight, balance and moving geometry.
+- Environmental storytelling and chronology.
+- Multi-Resonance combinations.
+
+MYSTERY DESIGN
+Use layered clues:
+visible clue → journal note → related landmark → NPC interpretation or historical
+record → new understanding → newly accessible route, puzzle solution or story.
+
+Mysteries must be fair. The player should be able to reason toward a solution. The
+journal can record clues and provide optional hints, but it must not automatically
+solve every puzzle. No important clue should be hidden behind an obscure random drop.
+
+================================================================================
+21. SKY, SUN, MOON, CLOUDS, WEATHER AND SEASONS
+================================================================================
+
+THE SKY IS A PLAYABLE PART OF THE WORLD'S IDENTITY
+The sky must not be a static background. It should feel vast, layered and connected
+to time, weather, region and story. The player should regularly notice the sun,
+moon, stars, clouds, birds and distant floating geography.
+
+DAY/NIGHT CYCLE
+- Dawn, sunrise, golden morning, bright noon, afternoon, golden hour, sunset,
+  twilight, blue hour, night and pre-dawn.
+- Sun direction and colour shift through the cycle.
+- Moon phases, star visibility and occasional special sky events.
+- Selected eclipses and auroras may be linked to world state or story progression.
+- Interior lighting and town routines should respond to time.
+
+CLOUD SYSTEM
+- High wisps and cirrus-like streaks.
+- Soft cumulus clouds and large cloud banks.
+- Layered overcast and storm formations.
+- Mountain mist, valley fog and low cloud layers.
+- Special luminous or Resonance-distorted cloud formations.
+- Cloud movement and colour should respond to wind and time of day.
+- Cloud shadows and expensive layered effects must be used selectively on mobile.
+
+WEATHER
+- Clear, partly cloudy, overcast, drizzle, rain, heavy rain, thunderstorm, fog,
+  mist, snow, blizzard, heat haze, rainbow and region-specific magical events.
+- Weather changes plant motion, puddles, river flow, creature activity, visibility,
+  resident schedules and selected traversal routes.
+- Weather should never become a constant nuisance. Forecasting and shelter matter.
+
+SEASONS
+- Spring: new growth, flowers, migration and renewal.
+- Summer: long days, abundant crops, storms and active wildlife.
+- Autumn: harvest, falling leaves, migration and warm colour palettes.
+- Winter: snow, frozen paths, special fish, warm interiors and different routines.
+- Some regions may have local seasonal variations and magical microclimates.
+- Seasonal changes must be saved and visible in vegetation, water, clothing, crops,
+  town decorations, animals and music.
+
+SKY CONTENT
+- Floating islands with distinct ecosystems.
+- Wind temples, hanging gardens, sky docks and broken airships.
+- Cloud creatures, migrating sky fauna, storm nests and aerial ruins.
+- Bridges formed from roots, ancient chains or Resonance paths.
+- Sky currents that create traversal routes and puzzle opportunities.
+
+SUN AND MOON PRESENTATION
+Use a readable stylised sky shader, sky gradients, sun glare controlled for mobile,
+moon phases, stars, atmospheric depth and selective god-ray-like effects. The sun and
+moon should be beautiful focal points without overexposing the screen or obscuring
+important silhouettes.
+
+================================================================================
+22. WATER, RIVERS, LAKES AND REFLECTIONS
+================================================================================
+
+WATER IS A PRIMARY VISUAL AND GAMEPLAY FEATURE
+The world is defined by rivers, canals, ponds, waterfalls, coastlines, underground
+streams and reflective marshes. Water must look attractive and behave consistently.
+
+WATER VISUAL REQUIREMENTS
+- Distinct material response for rivers, lakes, shallow water, deep water, waterfalls,
+  wet surfaces, ice and magical water.
+- Stylised depth colour, Fresnel response, controlled specular highlights, normal
+  movement, foam at selected edges and clear underwater colour transition.
+- Reflections should be convincing through ReflectionProbes, sky radiance, authored
+  reflection textures and carefully designed shaders. Use more expensive planar
+  reflection only in limited hero locations if profiling proves it acceptable.
+- Water should react to rain, wind, currents, boats and selected Resonance effects.
+- Puddles and wet surfaces may be represented through material changes or decals.
+- Underwater visibility, caustic-like patterns and particles should be tiered.
+
+WATER GAMEPLAY
+- Rivers can power mills and irrigation.
+- Dams, gates and channels can be redirected in authored puzzles.
+- Tides reveal and hide coastal routes.
+- Fish species depend on water type, time, weather and season.
+- Waterways connect settlements and can support boats.
+- Pollution or corruption can reduce local ecosystem quality; restoration reverses it.
+
+================================================================================
+23. ANIMATION, CHARACTER FEEL AND CAMERA
+================================================================================
+
+PLAYER ANIMATION
+- Idle variation, breathing, weight shifts and looking at nearby points of interest.
+- Walk/jog/sprint blending, acceleration/deceleration and turn-in-place.
+- Jump start, apex, landing, stumble, slope adaptation and foot placement.
+- Climb, swim, glide, crouch, dodge and traversal transitions.
+- Farming: hoeing, planting, watering, harvesting and carrying.
+- Crafting: hammering, cutting, stirring, forging and repairing.
+- Fishing: casting, waiting, bite reaction, reeling and catch presentation.
+- Combat: anticipation, attacks, blocks, dodges, hits, recovery and finishers.
+- Social: greetings, pointing, gestures, sitting, listening and reacting.
+- Contextual animations should be interruptible where gameplay responsiveness matters.
+
+NPC ANIMATION
+- Work loops, walking routes, idle poses, gaze, facial expression and gestures.
+- Social interactions, celebrations, arguments, mourning, shopping and repair work.
+- Weather reactions: umbrellas, shelter, warmth, rain discomfort and snow preparation.
+- Distance-based animation update and simpler distant rigs.
+
+CREATURE ANIMATION
+- Distinct locomotion and silhouette for each family.
+- Anticipation, impact, recoil and recovery in combat.
+- Gait differences by terrain and speed.
+- Birds: perch, preen, takeoff, landing, flocking and alarm response.
+- Insects: hover, crawl, land, swarm and pollinate.
+- Fish: schooling, feeding, escape and depth movement.
+- Mammals: sniff, graze, rest, groom, flee, stalk, pounce and protect young.
+- Plants: sway, open, close, grow, react and defend.
+- Secondary motion for tails, ears, leaves, cloth and hanging props where affordable.
+
+ANIMATION QUALITY PRINCIPLE
+Prioritise response and contact. Good timing, anticipation, foot placement, weight,
+follow-through and transition quality are more important than a large raw animation
+count. Use carefully designed animation libraries and reusable motion sets, but
+ensure signature creatures and bosses receive bespoke movement.
+
+CAMERA
+- Third-person shoulder/orbit camera with adjustable distance and sensitivity.
+- First-person camera for close exploration and immersion.
+- Camera collision and indoor obstruction handling.
+- Camera shake is restrained and adjustable.
+- Cinematic camera may frame major vistas and story beats, but the player retains
+  control except for short, purposeful transitions.
+- Avoid motion sickness through optional camera bob, head sway, blur and shake.
+
+================================================================================
+24. CARTOONY UI/UX — FIELD JOURNAL DESIGN
+================================================================================
+
+UI IDENTITY
+A friendly illustrated field journal combined with an adventure toolkit. Rounded
+panels, hand-drawn icons, botanical details, map textures, warm paper, regional
+colour accents, subtle transitions and clear visual hierarchy.
+
+The UI should feel like a crafted object from Elarune, not a generic sci-fi HUD.
+However, it must remain readable, quick and accessible on a phone screen.
+
+CORE INTERFACES
+1. FIELD JOURNAL
+   Quests, clues, map notes, local histories, creature records, crop notes, recipes,
+   discovered mechanisms, Resonance observations and personal notes.
+2. WORLD MAP
+   Illustrated regions, roads, rivers, elevation hints, settlements, discovered
+   routes, custom markers and fog-of-war for unexplored areas.
+3. INVENTORY
+   Clear item categories, stack counts, sorting, quick slots and contextual actions.
+4. BUILDING PALETTE
+   Structure categories, rotation, snap/free placement, preview, material cost,
+   undo/redo and saveable blueprints.
+5. CRAFTING
+   Stations, recipes, ingredient requirements, output previews and favourites.
+6. FARMING
+   Crop calendar, seed information, soil/moisture hints, animal care and storage.
+7. CREATURE ENCYCLOPEDIA
+   Sketches, habitats, tracks, active times, diet, behaviour notes and discoveries.
+8. RESONANCE WHEEL
+   Seven abilities, upgrades, contextual actions and combination hints.
+9. DIALOGUE
+   Authored response choices, clear speaker identity, optional history and readable
+   subtitles. Never require a network connection.
+10. SETTINGS
+   Graphics presets, resolution scaling, audio, controls, sensitivity, text size,
+   subtitles, contrast, accessibility and save management.
+
+MOBILE CONTROLS
+- Scalable virtual joystick or movement pad.
+- Contextual action buttons.
+- Camera drag area and adjustable sensitivity.
+- Optional dedicated jump, interact, dodge and quick-action buttons.
+- Build mode controls designed for touch, with clear preview and undo.
+- Support compatible controllers and keyboards where the platform permits.
+- Avoid placing critical buttons under common hand positions or screen notches.
+
+UI ANIMATION
+- Gentle page turns or slide transitions for journal sections.
+- Animated icon reactions and small contextual feedback.
+- Reward presentation should be satisfying but not slow.
+- Avoid excessive particles, bouncing panels or distracting notification spam.
+
+ACCESSIBILITY
+- Adjustable text size and subtitle background.
+- High-contrast UI option.
+- Colourblind-friendly iconography; do not rely on colour alone.
+- Remappable inputs and adjustable camera sensitivity.
+- Reduced camera motion and screen shake.
+- Optional combat assists and puzzle hint levels.
+- Hold/toggle options for repeated actions.
+- Clear feedback for interactable objects.
+
+================================================================================
+25. AUDIO, MUSIC AND ENVIRONMENTAL SOUND
+================================================================================
+
+MUSIC IDENTITY
+Each region has its own musical language, instruments, rhythm, ambience and motifs.
+Music should respond to exploration, danger, discovery, weather, festivals, dungeons
+and boss encounters without becoming repetitive.
+
+AUDIO LAYERS
+- Surface ambience: wind, leaves, grass, water, insects, birds and distant activity.
+- Settlement ambience: tools, conversation, market sounds, bells, doors, animals,
+  cooking, crafting and footsteps.
+- Wilderness ambience: changing birdsong, predator calls, night insects, distant
+  creatures, storms and forest movement.
+- Underdeep ambience: drips, low resonance, mineral creaks, fungal pulses, distant
+  movement and muffled water.
+- Skyrealm ambience: wind layers, cloud movement, aerial creature calls and
+  structural creaks.
+- Weather: rain on different materials, thunder, snow wind, roof impacts and water
+  level changes.
+- Combat: readable creature calls, attack warnings, impacts, defensive reactions
+  and boss phase transitions.
+
+DYNAMIC MUSIC
+- Exploration themes may add layers when a landmark is discovered.
+- Danger music should respond to threat state and stop when danger has passed.
+- Dungeons may use local motifs that change after puzzle milestones.
+- Boss music should communicate phase changes.
+- Restoration music may introduce a region's recovered motif after its Confluence
+  Anchor is restored.
+
+ASSET LICENCE RULES
+- Only use audio assets whose licence and provenance are recorded.
+- Sonniss GDC sounds may be used only under the verified applicable bundle licence.
+- Sonniss sounds must not be uploaded to AI services, used for AI training or
+  enhancement, or redistributed as standalone sound libraries/packs.
+- Keep original licence and provenance records with asset metadata.
+- Do not commit huge archive files or raw sound libraries to a public repository.
+
+================================================================================
+26. TECHNICAL FOUNDATION — GODOT 4.7.2 AND ANDROID-FIRST DELIVERY
+================================================================================
+
+ENGINE DIRECTION
+- Godot 4.7.2 baseline.
+- GDScript for gameplay, world systems, tools and UI.
+- Godot Shader Language for custom stylised materials and effects.
+- Mobile renderer as the current target baseline.
+- Use built-in engine features first; avoid adding native extensions unless a measured
+  bottleneck justifies their complexity.
+- Keep gameplay offline and deterministic where practical.
+
+RENDERER REALITY
+Godot 4.7 provides Forward+, Mobile and Compatibility renderers. Forward+ has the
+widest advanced feature set and is mainly intended for desktop. Mobile is the current
+practical direction for newer mobile hardware, but advanced effects are limited by
+hardware and renderer feature availability. Compatibility is a fallback for older
+hardware and has a smaller feature set.
+
+For the current Mobile renderer, plan around:
+- ReflectionProbe support.
+- Baked LightmapGI support.
+- Depth and height fog.
+- Glow and colour adjustments.
+- Custom fullscreen quad post-processing where appropriate.
+- MSAA, FXAA or SMAA options supported by the renderer.
+- Custom water and sky shaders designed for the target devices.
+
+Do NOT assume the Mobile renderer provides:
+- Screen-space reflections.
+- Volumetric fog.
+- Screen-space ambient occlusion.
+- Screen-space indirect lighting.
+- SDFGI or VoxelGI.
+- Forward+-only advanced rendering features.
+
+Therefore the desired high-quality look must be achieved with art direction,
+ReflectionProbes, baked lighting, environment lighting, carefully authored water
+shaders, depth/height fog, glow, stylised materials, selective dynamic lights and
+regional set dressing. Use limited hero-scene effects only after they are profiled.
+
+LIGHTING PLAN
+- One principal sun DirectionalLight3D with carefully configured shadows.
+- A separate moon contribution may be simulated through environment colours,
+  subtle directional light and local night lighting.
+- Baked lighting for static interiors and suitable fixed structures.
+- Reflection probes in towns, important interiors, water-adjacent hero scenes and
+  selected dungeons.
+- Selective OmniLight3D and SpotLight3D for lanterns, torches, magic and focal props.
+- Avoid hundreds of real-time shadow-casting lights.
+- Use emissive materials and restrained glow for magical accents.
+- Provide quality tiers for shadow distance, shadow resolution, foliage and effects.
+
+WATER AND REFLECTION PLAN
+- Custom water shader with moving normals, depth tint, Fresnel, controlled specular,
+  foam masks and region-specific colour.
+- ReflectionProbes and sky contribution for believable environment reflections.
+- Limited planar-reflection test only in a small number of hero locations if the
+  actual Android hardware sustains the target frame rate.
+- Do not promise perfect real-time mirrors over every river, lake and ocean.
+
+SKY AND CLOUD PLAN
+- Custom sky shader or layered sky materials with time-based colour.
+- Mesh/particle cloud layers and region-specific distant cloud banks.
+- Procedural movement, wind response and selected cloud shadow approximations.
+- Use layered geometry and fog for depth rather than full volumetric cloud simulation.
+- Keep the sun, moon and horizon readable at phone resolution.
+
+================================================================================
+27. LARGE WORLD, STREAMING AND PERFORMANCE ARCHITECTURE
+================================================================================
+
+WORLD STREAMING
+Never load the entire 35 km² terrain, all interiors, all NPCs, all wildlife and all
+asset variants at once.
+
+Use a hierarchical world structure:
+- Seven surface region definitions.
+- Each region divided into manageable world tiles.
+- Tiles subdivided into streaming chunks.
+- Separate scene/resource packages for important interiors and dungeons.
+- Skyrealm and Underdeep streamed as connected sub-world layers.
+- Persistent world-state database for player changes.
+
+STREAMING BEHAVIOUR
+- Load nearby chunks around the player and a small safety ring ahead of movement.
+- Preload known destinations when approaching gates, lifts, boats or major transitions.
+- Unload transient actors and props beyond the active radius.
+- Preserve only state that needs to persist: opened chests, repaired structures,
+  harvested rare resources, quest changes, NPC state and player building placement.
+- Use asynchronous resource loading where possible.
+- Never perform expensive mass generation on the main thread during gameplay.
+- Use deterministic seeds so returning to a region does not randomly replace its
+  terrain or procedural placements.
+
+RENDERING OPTIMISATION
+- MultiMesh/instancing for repeated grass, flowers, small plants, stones and selected
+  repeated props.
+- LOD for trees, buildings, rocks, distant creatures and large structures.
+- HLOD for distant settlement clusters and landscape silhouettes.
+- Occlusion culling in dense villages, interiors and dungeons where beneficial.
+- Visibility ranges for distant decorative detail.
+- Impostors or simplified silhouettes for distant vegetation if needed.
+- Limit transparent overdraw, excessive particles and overlapping foliage layers.
+- Use texture atlases or shared materials where practical.
+- Profile draw calls, memory, CPU, GPU and frame pacing continuously.
+
+SIMULATION OPTIMISATION
+- Nearby NPCs: full behaviour and navigation.
+- Regional NPCs: coarse schedule and state updates.
+- Distant NPCs: time-skipped simulation.
+- Nearby wildlife: full relevant behaviours.
+- Regional wildlife: population and territory summaries.
+- Distant wildlife: saved population state, not live actors.
+- Reduce animation updates for distant or occluded actors.
+- Use bounded populations and spawn rules per biome chunk.
+
+WORLD COORDINATES
+A 7 km × 5 km ground world is within the order of magnitude Godot documents as
+acceptable for standard single-precision coordinates when centred around the origin
+for third-person 3D projects. Do not enable double-precision large-world coordinates
+by default on mobile. Reassess only if precision tests show artifacts or the world
+expands substantially. Origin shifting is a possible later technique, but it adds
+complexity and must be justified by measured need.
+
+PERFORMANCE TARGETS
+- Establish a minimum supported Android device profile during Step 1.
+- Target stable 30 FPS first on the minimum device.
+- Aim for 60 FPS on stronger hardware through scalable quality settings.
+- Define frame-time, RAM, storage and thermal budgets from actual tests.
+- Do not publish a universal performance claim before testing multiple devices.
+- The game should degrade gracefully: fewer shadows, lower foliage density, simpler
+  reflections, shorter draw distance and reduced effects at lower quality.
+
+GRAPHICS PRESETS
+LOW:
+- Lower render scale, shorter shadows, reduced foliage/particles, simplified water,
+  fewer dynamic lights, lower texture detail and shorter view distance.
+
+MEDIUM:
+- Balanced shadows, foliage, effects, view distance, water quality and resolution.
+
+HIGH:
+- Longer view distance, richer foliage, better shadow quality, more effects,
+  higher render scale and additional reflection-probe coverage where supported.
+
+These presets are starting profiles. The actual values must be decided by device tests.
+
+================================================================================
+28. OFFLINE-FIRST SAVE SYSTEM AND DATA ARCHITECTURE
+================================================================================
+
+OFFLINE REQUIREMENT
+The released game must be playable without internet after installation. No online
+account, remote model, online asset API or plugin server may be needed for the main
+story, NPC decisions, inventory, world generation, save/load or normal gameplay.
+
+SAVE SYSTEM
+- Save player position, appearance, inventory, equipment, skills and Resonances.
+- Save homestead buildings, decorations, crops, animal states and storage.
+- Save quest flags, clue discoveries, dungeon progress and boss outcomes.
+- Save NPC relationship tags, important memories and schedule/world-state changes.
+- Save region restoration state, opened routes, discovered POIs and repaired systems.
+- Save wildlife sanctuary changes and important population/habitat states.
+- Use versioned save data and migration tests.
+- Use safe write operations and recovery from interrupted saves.
+- Provide multiple save slots if storage budgets permit.
+- Clearly display autosave state and prevent accidental loss during scene transitions.
+
+DATA SEPARATION
+Separate definitions from runtime state:
+- Resource/data files define crops, recipes, NPCs, creature types, items, structures,
+  quests, dialogue, Resonance abilities and region metadata.
+- Save files contain the player's changed state, not copies of every static definition.
+- Procedural content uses deterministic seeds and stable IDs.
+- Asset provenance and licence manifests are development/release audit data.
+
+AI RUNTIME RULE
+Claude Fable, DeepSeek and other external models may help author systems during
+development but must not be required by the shipped APK. NPC intelligence is local
+and authored. No Sonniss audio is uploaded to any AI service.
+
+================================================================================
+29. ASSET ACQUISITION AND CONTENT PIPELINE
+================================================================================
+
+EXISTING DEVELOPMENT ASSET SOURCES
+- Poly Haven: textures, HDRIs and selected 3D assets, with required live-API credit
+  displayed as required by its API rules.
+- ambientCG: material and texture assets.
+- Kenney: individually verified game asset packs through official manual handoff.
+- Quaternius: individually checked model packs, with the precise licence and free/paid
+  tier confirmed on each official pack page.
+- Sonniss: selected audio assets downloaded manually under the verified bundle licence.
+
+ASSET PIPELINE
+1. Identify the specific gameplay or environment need.
+2. Search only approved official catalogues or sources.
+3. Inspect pack contents, polygon count, texture size, rig, animation format and scale.
+4. Verify the exact licence and price tier for that pack.
+5. Download only the selected files, at suitable resolution and format.
+6. Validate archive integrity and file signatures.
+7. Extract only to approved project folders using safe path checks.
+8. Import into Godot and inspect materials, orientation, scale, rig and animation.
+9. Optimise meshes, textures, materials and animation for mobile.
+10. Record source, creator, licence, file hash, local path and intended use.
+11. Only mark an asset integrated after it is used in a scene and tested in-game.
+
+ART CONSISTENCY
+- Do not import every available asset merely because it is free.
+- Prefer cohesive packs and adapt them to the Storybook Voxel Realism style.
+- Re-texture, remesh or combine assets only when licence permits and quality improves.
+- Avoid mixing realistic PBR assets with stylised voxel models without art direction.
+- Create original hero models and important story assets where stock packs are not
+  distinctive enough.
+- Keep a consistent scale guide, pivot convention, collision standard and naming
+  scheme for every asset category.
+
+LICENSE AND PROVENANCE
+- Every external asset must have a recorded licence and source page.
+- Preserve original licence files where provided.
+- Never redistribute raw downloaded asset packs as standalone downloadable content.
+- Never imply a provider endorses the game.
+- Do not put large archives or raw Sonniss audio packs in a public repository.
+- Include required credits in the game's credits screen and release notes.
+- Perform a final licence audit before release.
+
+================================================================================
+30. WORLD GENERATION AND PROCEDURAL CONTENT RULES
+================================================================================
+
+PROCEDURAL GENERATION IS A TOOL, NOT THE AUTHOR
+Use procedural systems for scale, variation and repeated environmental content.
+Use human-authored design for identity, narrative, pacing and quality.
+
+TERRAIN GENERATION
+- Define region macro shapes and elevation profiles first.
+- Establish major mountain ranges, watersheds, rivers, coastlines and valleys.
+- Use erosion-inspired shaping and hand-authored corrections where needed.
+- Place settlements only where geography and resources support them.
+- Create authored paths between key locations, then add optional trails.
+- Ensure no critical route relies on unpredictable random generation.
+
+BIOME AND VEGETATION PLACEMENT
+- Use slope, altitude, moisture, sunlight, soil, water proximity and region identity.
+- Apply density masks for forest edges, clearings, riverbanks, cliffs and farms.
+- Use species-specific rules for tree types, flowers, grasses and ground cover.
+- Prevent foliage from blocking roads, doors, combat arenas or important sightlines.
+- Use deterministic seeds and hand-authored exclusion zones.
+
+STRUCTURE GENERATION
+- Use modular kits for common settlements.
+- Use region-specific roof, wall, foundation, door, window and decoration rules.
+- Assign building functions and interior layouts.
+- Use population, road access, water access, materials and climate when placing
+  settlement structures.
+- Place unique landmarks manually.
+- Avoid repeating exact building silhouettes in nearby clusters.
+
+DUNGEON GENERATION
+- Major story dungeons should be handcrafted.
+- Minor caves and optional challenge rooms may use room templates and rules.
+- Ensure puzzle progression is readable and not random.
+- Use a stable seed for optional procedural encounters, not for core story facts.
+
+PROCEDURAL QUALITY CHECKS
+- No impossible terrain intersections.
+- No floating buildings unless intentionally designed.
+- No blocked doors, stairs, bridges or traversal routes.
+- No missing interior exits.
+- No creatures spawning inside walls or water volumes incorrectly.
+- No unfinishable quest due to random world generation.
+- Every POI receives a stable ID and content classification.
+
+================================================================================
+31. ENDGAME, POSTGAME AND REPLAY VALUE
+================================================================================
+
+The main story ending should not empty the world of purpose. Postgame play should
+allow the player to continue living in Elarune and see the results of their decisions.
+
+POSTGAME ACTIVITIES
+- Finish remaining region restoration projects.
+- Complete optional dungeons, ruins and boss challenges.
+- Discover remaining species, fish, insects, fossils and rare plants.
+- Complete museum and field journal collections.
+- Expand and decorate the Wayfinder's Lodge.
+- Help settlements complete long-term infrastructure projects.
+- Restore hidden Skyrealm routes and Underdeep regions.
+- Participate in seasonal festivals and community events.
+- Build specialist gardens, sanctuaries, workshops and viewing areas.
+- Pursue challenge boards for traversal, crafting, photography or creature study.
+
+REPLAY VALUE
+- Meaningful build and exploration choices.
+- Multiple ways to solve selected puzzles and encounter guardians.
+- Different home designs and skill focus.
+- Optional discoveries and hidden environmental narratives.
+- Regional restoration priorities may lead to different local outcomes.
+- Avoid procedural randomisation that makes the main world incoherent or invalidates
+  the player's memory of geography.
+
+================================================================================
+32. ACCESSIBILITY, COMFORT AND PLAYER RESPECT
+================================================================================
+
+- Adjustable text size, dialogue speed and subtitle background.
+- High-contrast mode and icons that do not rely on colour alone.
+- Remappable controller/keyboard inputs where supported.
+- Adjustable touch layout and button size.
+- Adjustable camera sensitivity and inversion.
+- Toggle/hold options for sprint, aim and repeated interactions.
+- Reduced camera bob, motion blur, shake and rapid screen flashes.
+- Optional combat assists and difficulty settings.
+- Optional puzzle hints with graduated assistance.
+- Clear warnings before irreversible story or world-state choices.
+- No daily login requirement, energy timer, forced online event or monetisation gate.
+- No manipulative time-limited pressure as a substitute for meaningful content.
+
+================================================================================
+33. PRODUCTION REALITY, RISKS AND SCOPE CONTROL
+================================================================================
+
+THE COMPLETE VISION IS AMBITIOUS
+A 35 km² world, 1,044 POI target, 40–60 deeply written named NPCs, large creature
+catalogues, many bosses, detailed animation, advanced shaders and long-form story
+cannot be built safely as one enormous first attempt. It must be built in verified
+layers with a playable slice and regular performance checks.
+
+MAJOR RISKS
+1. WORLD SIZE: large empty areas, excessive memory usage and streaming complexity.
+2. CONTENT CONSISTENCY: art packs with incompatible scale, materials, rigs and style.
+3. NPC SIMULATION: too many active agents and pathfinding calculations.
+4. CREATURE WORKLOAD: high rigging, animation, behaviour and balance costs.
+5. MOBILE RENDERING: reflections, shadows, foliage, transparent materials and effects.
+6. STORY SCALE: too many quests and characters without a coherent narrative spine.
+7. PROCEDURAL QUALITY: repetitive layouts, inaccessible structures or broken routes.
+8. SAVE COMPLEXITY: large numbers of mutable world objects and migrations.
+9. ANDROID WORKFLOW: editor and export limitations, memory and testing time.
+10. ASSET LICENSING: incompatible licences or missing provenance.
+
+SCOPE CONTROL RULES
+- Do not create all seven provinces at once.
+- Do not create 1,000 structures before the world streaming and POI systems work.
+- Do not build 100 monsters before the animation and behaviour pipeline is proven.
+- Do not implement an expensive shader before testing it in a real scene on the target
+  Android device.
+- Do not create extensive story dialogue before narrative structure and NPC format
+  are approved.
+- Do not add multiplayer, networking or external AI runtime features.
+- Do not use placeholder reports as proof of actual playable quality.
+- Every production step must end with a testable build and a clear sign-off report.
+
+================================================================================
+34. FIRST VERTICAL SLICE — THE PROOF BEFORE THE WORLD EXPANDS
+================================================================================
+
+Build one small, polished playable piece of HEARTHVALE, approximately 400–600 metres
+of test area or a smaller scope if device profiling requires it.
+
+VERTICAL SLICE CONTENT
+- One customisable Wayfarer with third-person movement and first-person toggle.
+- One home/lodge with at least one usable interior and a small farm plot.
+- One village street with a handful of named NPCs and ambient residents.
+- One NPC with a believable daily schedule and contextual dialogue.
+- One stream or pond with stylised water, a bridge and a functioning water feature.
+- A small selection of plants, trees, flowers, wildlife and one fantasy creature.
+- Day/night, sun, moon, two cloud types and one weather event.
+- One small cave or ruin with a readable puzzle and one mini-guardian.
+- Basic gathering, inventory, crafting, farming and a save/load loop.
+- A small sample of the final cartoony UI, audio and animation quality.
+- A visible restoration event that changes the environment.
+- Performance profiling on the actual Android device.
+
+VERTICAL SLICE ACCEPTANCE
+- Player movement and camera switching are stable.
+- Touch controls are comfortable and do not obscure gameplay.
+- One complete save/load cycle preserves player and world state.
+- NPC schedule changes correctly across a day transition.
+- At least one creature performs its habitat behaviour without the player.
+- Water, lighting and sky remain visually coherent at target settings.
+- The puzzle can be completed and its result persists.
+- The restored area visibly changes.
+- The scene is stable during a representative play session.
+- Actual frame-time, memory and thermal observations are recorded.
+
+Only after the slice is enjoyable, readable, stable, visually coherent and technically
+measured should production expand to the larger region and world systems.
+
+================================================================================
+35. THE SEVEN PRODUCTION STEPS
+================================================================================
+
+STEP 1 — FOUNDATION AND SINGLE-PLAYER VERTICAL SLICE
+Purpose:
+Create the project architecture and prove that the core solo adventure works.
+
+Workstreams:
+- Lock the Game Design Bible and technical architecture.
+- Define the Wayfarer avatar, customisation and animation rig.
+- Implement player input, third-person controller and first-person switching.
+- Implement interaction, collision, traversal and basic camera behaviour.
+- Establish save/load architecture and project data conventions.
+- Create the first small Hearthvale terrain slice.
+- Build the Wayfinder's Lodge exterior and one functional interior.
+- Build one village street and a small NPC set.
+- Create basic lighting, sky, water, vegetation and one weather event.
+- Implement one small farm, one crafting station and gathering.
+- Create one puzzle site and one mini-guardian.
+- Profile on the real target Android device.
+
+Deliverables:
+- A playable vertical-slice build.
+- Architecture notes and scene/resource conventions.
+- Performance report and visual quality review.
+- Save/load verification.
+- Clear list of defects and next-step decisions.
+
+STEP 1 EXIT GATE:
+The core loop must be playable, stable and visually representative. Do not expand
+world content until this gate passes.
+
+STEP 2 — CORE GAMEPLAY SYSTEMS
+Purpose:
+Create the systems that make daily play and exploration meaningful.
+
+Workstreams:
+- Inventory, item definitions, quick slots and storage.
+- Gathering, tool upgrades and resource categories.
+- Crafting stations, recipes and cooking.
+- Modular building and placement tools.
+- Farming, crops, soil, irrigation and seasons.
+- Animal care and farm progression.
+- Fishing, foraging and natural history collection.
+- Journal, map, discoveries and clue tracking.
+- Quest framework and authored dialogue system.
+- NPC friendship, trust and community request systems.
+- Basic combat, defensive actions and creature interaction.
+
+Deliverables:
+A stable core systems build with data-driven items, recipes, crops, quests, NPCs and
+player progression. Test each system independently and together.
+
+STEP 3 — WORLD TECHNOLOGY AND ENVIRONMENT
+Purpose:
+Build the technical foundation for the 35 km² world and its vertical layers.
+
+Workstreams:
+- Region/biome data model and macro terrain pipeline.
+- Deterministic terrain and vegetation placement.
+- Region tile and chunk streaming.
+- Asynchronous resource loading.
+- LOD/HLOD and occlusion strategy.
+- Rivers, lakes, waterfalls, coastlines and water state.
+- Sky shader, sun, moon, clouds, stars and atmospheric depth.
+- Weather, wind, season and time systems.
+- Traversal routes, gliding, boats and selected mounts.
+- Surface/Underdeep/Skyrealm transition architecture.
+
+Deliverables:
+A streaming world prototype with at least two distinct connected terrain areas and
+measured memory/performance behaviour.
+
+STEP 4 — LIVING WORLD AND OFFLINE NPC AI
+Purpose:
+Make Elarune feel alive even when the player is not directly interacting with it.
+
+Workstreams:
+- Named NPC schedules, routines and social graphs.
+- Utility AI, behaviour trees or GOAP planning for selected NPCs.
+- Contextual authored dialogue and memory tags.
+- Settlement roles, services and population state.
+- Wildlife habitat and population rules.
+- Bird, insect, fish and plant-creature behaviour.
+- Predator/prey, migration, feeding and shelter routines.
+- Seasonal festivals, local events and weather reactions.
+- Restoration-driven ecological and social changes.
+- Distance-tiered simulation and persistence.
+
+Deliverables:
+A living-world test area with NPC routines, wildlife ecology, daily changes and
+visible restoration consequences. All systems must operate offline.
+
+STEP 5 — ADVENTURE, STORY, RESONANCES AND BOSSES
+Purpose:
+Build the full adventure framework and narrative progression.
+
+Workstreams:
+- Seven Resonance abilities and interaction combinations.
+- Main quest and regional story framework.
+- Dungeon, ruin and puzzle systems.
+- Combat expansion and creature behaviour.
+- Monster families, elite encounters and boss framework.
+- Stillwright narrative presence and environmental clues.
+- Cutscenes, dialogue staging and story presentation.
+- Regional restoration and ending-state logic.
+- Quest choices and world consequence tracking.
+
+Deliverables:
+A complete playable main-story prototype across multiple regions, with at least one
+major dungeon and one distinctive boss encounter.
+
+STEP 6 — FULL WORLD AND CONTENT PRODUCTION
+Purpose:
+Expand the proven systems into the complete Elarune world.
+
+Workstreams:
+- Build and populate the seven provinces.
+- Create the 1,044+ POI/structure target using handcrafted, modular and procedural
+  methods.
+- Build major cities, villages, landmarks, functional structures and micro-discoveries.
+- Add interiors, architecture kits and regional decorative assets.
+- Create the Skyrealm archipelago and Underdeep network.
+- Expand flora, fauna, fantasy creatures and monster families.
+- Create the 16–24 major boss target if quality and production capacity support it.
+- Write and implement the named NPC stories and regional questlines.
+- Add festivals, collections, music, soundscapes and cutscenes.
+- Curate the world for navigation, density, story flow and visual variety.
+
+Deliverables:
+A content-complete world candidate with a full location index, creature catalogue,
+quest coverage and region-by-region quality review.
+
+STEP 7 — OPTIMISATION, ACCESSIBILITY AND OFFLINE RELEASE
+Purpose:
+Make the full game stable, polished, accessible and distributable.
+
+Workstreams:
+- Android device performance and thermal testing.
+- Graphics presets, resolution scaling and memory optimisation.
+- Streaming stress tests and save-data integrity.
+- Animation, collision and navigation bug fixing.
+- Accessibility and touch control review.
+- Audio mix, subtitles and UI polish.
+- Licence and provenance audit for every shipped asset.
+- Offline verification with network disabled.
+- Export templates, Android export and APK validation.
+- Final release notes, known issues and backup procedures.
+
+Deliverables:
+A signed/testable Android APK, source project, release manifest, licence audit,
+performance matrix, save validation and final sign-off.
+
+================================================================================
+36. WHAT MUST NEVER BE COMPROMISED
+================================================================================
+
+1. The game remains single-player only.
+2. There is exactly one player-controlled protagonist throughout the game.
+3. The Himesh-and-Lara theme and all dual-protagonist/romance-centred plot material
+   are excluded from this creative direction.
+4. The world must feel alive, not merely large.
+5. Every region needs a distinct visual and ecological identity.
+6. Exploration must reward curiosity and observation.
+7. Building and restoration must visibly change the world.
+8. NPCs must have their own lives, routines and relationships outside the player.
+9. Wildlife must have believable habitat behaviour.
+10. Monsters and bosses must be memorable and connected to the world.
+11. Combat must not be the only way to interact with dangerous creatures.
+12. The UI must be charming, readable and usable on mobile.
+13. The world must remain playable offline.
+14. No online LLM is required for NPC intelligence or gameplay.
+15. Performance must be tested continuously, not postponed until release.
+16. The 35 km² and 1,000+ content targets are staged goals, not excuses to sacrifice
+    quality, accessibility, stability or originality.
+17. Inspirations guide design principles; Elarune, its lore, people, creatures,
+    architecture, UI and story must be original.
+
+================================================================================
+37. FINAL CREATIVE BRIEF
+================================================================================
+
+We are making ELARUNE: THE WORLDWEAVE — a fully 3D, offline, single-player fantasy
+open-world life-simulation adventure RPG. One customisable Wayfarer explores a world
+of rivers, farms, towns, Japanese-inspired mountain settlements, enormous forests,
+coastal islands, dangerous volcanic lands, frozen peaks, luminous wetlands, a vast
+underground ecosystem and a sky full of floating islands and creatures.
+
+The player can build, farm, fish, cook, craft, decorate, explore, climb, glide, sail,
+solve mysteries, collect species, befriend residents, restore settlements, discover
+ruins, study creatures, fight or understand monsters, defeat unique bosses and
+uncover the ancient history of the Worldweave.
+
+NPCs have their own schedules, goals, families, friendships, rivalries and memories.
+Wildlife, birds, insects, fish and plant creatures form ecosystems. Weather, seasons,
+time, migration and restoration change what happens in the world. The player is the
+only playable character; every other person or creature is an AI-controlled part of
+Elarune.
+
+The central story follows the lone Wayfarer as they investigate the Silent Season,
+learn the seven Resonances, restore the Confluence Anchors and confront the Stillwright,
+whose attempt to preserve every memory has stopped the world from changing. The
+resolution is about restoring a living balance, not romantic partnership or a dual
+hero narrative.
+
+The working scale is a 35 km² playable ground world plus explorable Skyrealm and
+Underdeep layers, with a target of 1,044+ meaningful structures/POIs built through a
+hybrid of handcrafted landmarks, modular architecture and controlled procedural
+placement. Creature variety should reach hundreds of distinct lifeforms and many
+more encounter combinations through modular systems, not by pretending thousands of
+fully unique rigs and AI packages are feasible for an Android-first production.
+
+The visual target is STORYBOOK VOXEL REALISM: stylised 3D models, readable chunky
+architecture, expressive animation, rich material response, cinematic lighting,
+carefully art-directed reflections, beautiful water, dynamic sky, detailed clouds,
+vivid regional palettes and a friendly illustrated UI.
+
+The technical target is a streamed, offline-first Godot game with graphics tiers,
+carefully managed memory, persistent world state and mobile-tested performance.
+The production method is seven verified steps, beginning with one small but highly
+polished vertical slice and scaling only after the foundations are proven.
+
+THE PROMISE OF THE GAME:
+
+A world worth exploring.
+A home worth returning to.
+People worth knowing.
+Creatures worth understanding.
+Mysteries worth solving.
+A world that changes because of what one player chooses to do.
+
+================================================================================
+38. RESEARCH REFERENCES AND TECHNICAL BASIS
+================================================================================
+
+GAME DESIGN REFERENCES
+Minecraft — official overview:
+https://www.minecraft.net/en-us/about-minecraft
+
+Stardew Valley — official features and characters:
+https://www.stardewvalley.net/about/
+
+The Legend of Zelda: Breath of the Wild — official exploration/features:
+https://zelda.nintendo.com/features/
+
+Tears of the Kingdom terrain/LOD tool development — Nintendo European Research &
+Development:
+https://www.nerd.nintendo.com/2024/06/24/TOTK1.html
+
+Genshin Impact — official game features and world regions:
+https://genshin.hoyoverse.com/en/game
+https://genshin.hoyoverse.com/en/map
+
+Red Dead Redemption 2 — Rockstar wildlife article:
+https://www.rockstargames.com/newswire/article/51974aa3a8k847/Wildlife-in-Red-Dead-Redemption-2
+
+Monster Hunter Wilds — PlayStation interview about monster ecology and behaviour:
+https://blog.playstation.com/2024/06/13/monster-hunter-wilds-interview-how-capcom-is-evolving-its-apex-franchise/
+
+Valheim — official game features:
+https://www.valheimgame.com/
+
+Dragon Quest Builders 2 — official Square Enix store/game description:
+https://na.store.square-enix-games.com/dragon-quest-builders-2
+
+Animal Crossing: New Horizons — official daily-life features:
+https://animalcrossing.nintendo.com/new-horizons/explore/
+
+Outer Wilds — developer perspective on knowledge-based exploration:
+https://blog.playstation.com/archive/2019/10/08/explore-a-solar-system-that-resets-every-22-minutes-in-the-outer-wilds-out-this-month
+
+The Witcher 3 — interview about side quests connected to the main story:
+https://www.gamespot.com/articles/how-the-side-quests-in-the-witcher-3-can-change-th/1100-6426897/
+
+GODOT 4.7 TECHNICAL REFERENCES
+Godot 4.7 — renderer feature comparison:
+https://docs.godotengine.org/en/4.7/tutorials/rendering/renderers.html
+
+Godot 4.7 — list of supported features:
+https://docs.godotengine.org/en/4.7/about/list_of_features.html
+
+Godot 4.7 — large world coordinates:
+https://docs.godotengine.org/en/4.7/tutorials/physics/large_world_coordinates.html
+
+Godot 4.7 — MultiMesh optimisation:
+https://docs.godotengine.org/en/4.7/tutorials/performance/using_multimesh.html
+
+Godot 4.7 — occlusion culling:
+https://docs.godotengine.org/en/4.7/tutorials/3d/occlusion_culling.html
+
+Godot 4.7 — visibility ranges / HLOD:
+https://docs.godotengine.org/en/4.7/tutorials/3d/visibility_ranges.html
+
+Godot 4.7 — background loading:
+https://docs.godotengine.org/en/4.7/tutorials/io/background_loading.html
+
+Godot 4.7 — thread-safe APIs:
+https://docs.godotengine.org/en/4.7/tutorials/performance/thread_safe_apis.html
+
+RESEARCH INTERPRETATION
+These sources inform general design lessons and engine constraints. They do not prove
+that this game's proposed content quantities, visual quality, performance or schedule
+are guaranteed. All technical decisions must be confirmed in the actual Godot 4.7.2
+project and tested on target Android hardware.
+
+================================================================================
+END OF DOCUMENT
+ELARUNE: THE WORLDWEAVE — SINGLE-PLAYER CREATIVE BIBLE v2.0
+================================================================================

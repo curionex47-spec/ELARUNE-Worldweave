@@ -1,0 +1,20 @@
+{
+  "name": "himesh-polyhaven-assets",
+  "version": "1.1.1",
+  "description": "Poly Haven connector for the ELARUNE: THE WORLDWEAVE Godot project. Official api.polyhaven.com search, metadata, download options and confirmed, size-capped downloads into assets/external/polyhaven/ with MD5 verification and provenance recording. CC0 assets; the live API requires a 'Powered by Poly Haven' credit.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://polyhaven.com/our-api",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"],
+  "mcp": {
+    "himesh-polyhaven": {
+      "type": "local",
+      "command": ["node", "{plugin:root}/server.js"],
+      "env": {
+        "POLYHAVEN_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+      },
+      "enabled": true
+    }
+  }
+}

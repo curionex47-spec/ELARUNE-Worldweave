@@ -1,0 +1,358 @@
+================================================================================
+HIMESH & LARA — ANDROIDHARNESS HOST-INTEGRATION VERIFICATION (FINAL)
+Three asset connectors + standalone skills plugin · live tool evidence
+================================================================================
+
+Report date : 2026-12-10 21:01 IST
+Agent       : DeepSeek V4.1 Flash 1017
+Status      : Host-integration verification COMPLETE.
+              Game files: UNMODIFIED. Production Step 1: NOT STARTED.
+              Downloads performed: NONE (safeguard deliberately exercised).
+
+Method note
+  Every claim below comes from a live AndroidHarness tool result — an actual MCP
+  tool call, an actual skill_view load, or an actual filesystem/process read.
+  Plugin installation status was used as context only, never as proof.
+
+================================================================================
+VERDICT AT A GLANCE — the seven requested items
+================================================================================
+
+  1. THREE MCP SERVERS LAUNCHED ......................... PASS (3/3, +1 unrelated)
+  2. TOOL COUNTS 5 / 6 / 5 = 16 ......................... PASS (16/16 exact)
+  3. FOUR FULL SKILLS DISCOVERABLE ...................... PASS (4/4, content loaded)
+  4. FULL SKILLS NOT OVERRIDDEN ......................... PASS (no shadowing possible)
+  5. READ-ONLY SMOKE TESTS .............................. PASS (3/3 live responses)
+  6. DOWNLOAD SAFEGUARD REFUSES ......................... PASS (3/3 refused, 0 bytes)
+  7. SERVERS WRITE TO CORRECT PROJECT DIR ............... FAIL — see §7
+                                                          (works only with explicit
+                                                           project_root argument)
+
+  The one real defect is item 7. It is a host/launch defect, not a connector
+  logic defect: the connectors' own path logic is correct and was proven correct
+  when handed an explicit root.
+
+================================================================================
+1. MCP SERVER LAUNCH — PASS
+================================================================================
+
+Live process table (ps -eo pid,args), not the plugin list:
+
+  pid  16068  node .../packages/be99b9ba-1485-426c-9599-f4a5115dc365/server.js
+  pid  16079  node .../packages/9571803e-15c7-41d8-bb85-5e7f3f87e563/server.js
+  pid  16090  node .../packages/5bcb0511-546c-4656-8bdd-fade872d17db/server.js
+  pid  16099  node .../packages/78b01d1c-81dc-4c14-b9e5-74ede33b2e3d/server.js
+
+  Package -> plugin mapping, read from each package's own plugin.json:
+
+  9571803e  himesh-ambientcg-assets    v1.0.0   mcp id: himesh-ambientcg
+  5bcb0511  himesh-kenney-assets      v1.0.0   mcp id: himesh-kenney
+  78b01d1c  himesh-polyhaven-assets   v1.0.0   mcp id: himesh-polyhaven
+  be99b9ba  cloudflare-flux-imagegen  v1.0.2   mcp id: cloudflare-flux   (out of scope)
+
+  3 of 3 required connector servers are running. A fourth MCP server
+  (Cloudflare FLUX image generation) is also running; it is a separate plugin,
+  is not one of the three asset connectors, and is EXCLUDED from the 16-tool
+  count and from every verdict above.
+
+  Launch was additionally proven functionally: each connector answered a real
+  tool call with real provider data (§5). A process could exist without a
+  working stdio transport; these three demonstrably serve.
+
+================================================================================
+2. TOOL INVENTORY — 16 TOOLS TOTAL — PASS
+================================================================================
+
+Cross-checked twice, from two independent sources that agree exactly:
+  (a) the host's live tool registry exposed to this session, and
+  (b) the tool definitions in each package's server.js source
+      (grep: name: '(polyhaven|ambientcg|kenney)_[a-z_]+' -> exactly 16 matches).
+
+  POLY HAVEN — 5 tools                                    server.js lines
+    polyhaven_search_assets                                     367
+    polyhaven_get_asset                                         382
+    polyhaven_get_download_options                              391
+    polyhaven_download_asset                                    404
+    polyhaven_list_categories                                   424
+
+  ambientCG — 6 tools
+    ambientcg_search_assets                                     349
+    ambientcg_get_asset                                         365
+    ambientcg_get_download_options                              374
+    ambientcg_download_asset                                    387
+    ambientcg_list_categories                                   405
+    ambientcg_list_collections                                  410
+
+  KENNEY — 5 tools
+    kenney_search_packs                                         302
+    kenney_get_pack_details                                     313
+    kenney_get_download_link                                    329
+    kenney_download_pack                                        338
+    kenney_record_license                                       360
+
+  5 + 6 + 5 = 16  REQUIRED COUNT 16  MATCH.
+
+  No unexpected connector tool was found and no required tool is missing.
+
+================================================================================
+3. FOUR FULL SKILLS DISCOVERABLE — PASS
+================================================================================
+
+All four were loaded with skill_view under the ANDROIDHARNESS-QUALIFIED name.
+Each returned real SKILL.md body content, so discovery means "loadable", not
+merely "listed".
+
+  himesh-asset-library-skills:polyhaven-assets        PASS  9,942 B
+  himesh-asset-library-skills:ambientcg-assets       PASS 10,795 B
+  himesh-asset-library-skills:kenney-assets          PASS  9,740 B
+  himesh-asset-library-skills:asset-library-workflow PASS 12,286 B
+
+  All four resolve from one package:
+    /data/data/com.androidharness.app/files/plugins/packages/
+    e82d4d12-7bef-4c09-adac-a780e823dad4/skills/<name>/SKILL.md
+
+  Content spot-checks confirming the right document loaded (not a stub):
+    polyhaven-assets        -> 5-tool table, MD5 verification, "Powered by Poly Haven"
+    ambientcg-assets        -> 6-tool table, include semantics, map-channel rules
+    kenney-assets           -> robots.txt limitation, manual handoff, price confirmation
+    asset-library-workflow  -> 13-section pipeline, status ladder, §12 missing-connector fallback
+
+  Note: a bare-name lookup (skill_view "ambientcg-assets") is NOT resolvable and
+  returns "Skill not found", listing only qualified ids. This is the behaviour
+  that makes §4 safe.
+
+================================================================================
+4. FULL SKILLS NOT OVERRIDDEN BY CONNECTOR-BUNDLED SHORTS — PASS
+================================================================================
+
+Two mechanisms could have caused an override. Both were tested and neither occurs.
+
+  (a) NAME COLLISION AT INVOCATION — ruled out.
+      skill_view(name="ambientcg-assets")  -> "Skill 'ambientcg-assets' not found"
+      The registry does not accept bare skill names at all; it requires the
+      plugin:skill form. A short bundled skill therefore cannot capture an
+      invocation intended for a full skill — the two namespaces never meet.
+
+  (b) SAME-FOLDER COLLISION — ruled out.
+      The full and the short variants live in different plugin packages with
+      different skill ids, so both can be registered and loaded side by side:
+
+      FULL  (himesh-asset-library-skills, e82d4d12)
+        ambientcg-assets     10,795 B
+        asset-library-workflow 12,286 B
+        kenney-assets         9,740 B
+        polyhaven-assets      9,942 B
+
+      SHORT (connector-bundled, distinct packages)
+        ambientcg-assets      3,657 B   (9571803e, himesh-ambientcg-assets)
+        kenney-assets         3,397 B   (5bcb0511, himesh-kenney-assets)
+        polyhaven-assets      3,055 B   (78b01d1c, himesh-polyhaven-assets)
+        asset-library-workflow   ---    (no short variant exists)
+
+      Loaded both variants of kenney-assets and diffed them by hand. They are
+      genuinely different documents: the 3,397 B short skill is the connector's
+      operational summary; the 9,740 B full skill adds the workflow, guard-rail
+      matrix, licence handling and art-direction rules. Neither shadows the
+      other; the full set is roughly 2.9x the short set by size.
+
+  CONCLUSION: The full skills are authoritative and are what this agent loads.
+  The short connector-bundled skills remain as their own separate, qualified
+  entries and do not compete. No renaming or removal is required.
+
+================================================================================
+5. READ-ONLY SMOKE TESTS — PASS
+================================================================================
+
+  (a) ambientCG wood search — ambientcg_search_assets {q:"wood", type:"material"}
+      -> total_results 298, returned 5: Wood099, Wood098, Wood097, Wood096,
+         Wood095, each with real CC0 licence line and a canonical
+         ambientcg.com/view?id=... source page.
+      -> query_url echoed is a genuine api/v3 endpoint; pagination link present.
+
+  (b) Poly Haven texture categories — polyhaven_list_categories {type:"textures"}
+      -> count 55 categories, including bark, cobblestone, fabric, metal,
+         plaster, raw wood, rock, roofing, sand, sandstone, snow, terrain,
+         tiles, wall, wood and 6 "collection:" entries.
+
+  (c) Kenney catalogue handoff — kenney_search_packs {query, category:"3D"}
+      -> status "catalogue_discovery_only", results [] (correct, not an error).
+      -> returns the official catalogue URL, licence URL and robots URL, plus a
+         4-step manual procedure and the explicit limitation statement that
+         kenney.nl/robots.txt disallows /assets/, /downloads/ and /files/.
+      -> Confirms the connector is an honest handoff and scraped nothing.
+
+  All three are read-only and wrote no files.
+
+================================================================================
+6. DOWNLOAD SAFEGUARD — PASS (all three connectors refuse; nothing downloaded)
+================================================================================
+
+  6a. THE SPECIFIED TEST — call a download tool without confirmation:
+
+    ambientcg_download_asset
+      destination: materials/_safeguard_probe/DELETE_ME_not_downloaded.zip
+      confirm_download: false
+      -> ok:false
+         "download not confirmed: pass confirm_download=true after the owner
+          approved this specific file"
+
+  6b. SAME GUARD ON THE OTHER TWO CONNECTORS (completeness):
+
+    polyhaven_download_asset  confirm_download:false
+      -> ok:false  "download not confirmed: pass confirm_download=true after the
+                    owner has approved this specific file"
+
+    kenney_download_pack      confirm_download:false, owner_confirmed_free:false
+      -> ok:false  "download not confirmed: pass confirm_download=true after the
+                    owner approved this specific free pack"
+
+  6c. CONTAINMENT GUARD (extra, still byte-free). The handler order in
+      ambientcg server.js is: confirm_download -> provider metadata ->
+      projectRoot -> resolveDestination containment -> downloadFile.
+      Because containment is checked strictly before any fetch, a traversal
+      destination is a safe probe of the path logic:
+
+      destination "../../_escape_probe_must_not_download.zip", confirm:true
+      -> ok:false  "destination escapes the allowed folder (path traversal
+                    rejected)"
+
+  6d. PROOF THAT NOTHING LANDED:
+      find for *escape_probe* / *MUST_NOT_EXIST* / DELETE_ME*  -> no matches.
+      assets/external/ still contains exactly the 3 pre-existing files:
+        polyhaven/textures/yellow_plaster_02/yellow_plaster_02_Diffuse_1k.jpg
+        ambientcg/materials/Wood099/Wood099_1K-JPG.zip
+        (+ the 3 manifest.json files)
+      No new file, no new directory, no new manifest entry from this run.
+
+  All three connectors gate on an exact `=== true` check, so a false, a missing
+  or a truthy-but-not-true value cannot slip through.
+
+================================================================================
+7. PROJECT-DIRECTORY TARGETING — FAIL (automatic resolution is broken)
+================================================================================
+
+  This is the single defect found. It is reported plainly because it will block
+  every future write-side call unless one of the fixes below is applied.
+
+  7a. WHAT IS WRONG
+      The three servers are spawned with a working directory of
+        /data/data/com.androidharness.app/files
+      which is NOT the Godot project, and they receive no workspace variable.
+
+      /proc/<pid>/environ for all three connector servers contains only:
+        HARNESS_GIT_CONFIG=...
+        HARNESS_SCRATCH=...
+      There is NO HARNESS_WORKSPACE, NO HARNESS_PROJECT_ROOT, and no
+      AMBIENTCG_PROJECT_ROOT / POLYHAVEN_PROJECT_ROOT / KENNEY_PROJECT_ROOT.
+
+      The shell environment does not carry HARNESS_WORKSPACE either, so this is
+      a harness-wide spawn gap, not an MCP-only or connector-only bug.
+
+  7b. WHY IT BREAKS
+      All three servers resolve the root with the same candidate ladder
+      (e.g. polyhaven server.js:81-98):
+
+        explicit project_root
+        -> <PROVIDER>_PROJECT_ROOT
+        -> HARNESS_WORKSPACE
+        -> HARNESS_PROJECT_ROOT
+        -> process.cwd()
+        -> __dirname
+
+      Every one of those is unavailable or wrong here: the env vars are unset,
+      cwd is the app-private files dir, and __dirname is the plugin package dir.
+      findRootFrom() walks up at most 12 levels looking for project.godot and
+      finds none on any of those paths.
+
+  7c. EMPIRICAL PROOF (not inference)
+      ambientcg_download_asset with confirm:true and NO project_root:
+        -> "Could not locate the Godot project root (no project.godot found).
+            Set AMBIENTCG_PROJECT_ROOT to the absolute project path, or pass
+            project_root explicitly."
+
+      So today, an ordinary download call from the agent would fail before
+      writing anything. It fails safe (no partial file, no stray directory),
+      which is the right failure mode — but it is still a failure.
+
+  7d. THE CONNECTORS' OWN LOGIC IS CORRECT
+      Repeating the same call with an explicit
+        project_root: /storage/emulated/0/documents/HimeshLara_Offline3D_Godot
+      gets past root resolution and reaches the containment check
+        -> "destination escapes the allowed folder (path traversal rejected)"
+
+      That proves the resolved root was the real Godot project and that the
+      destination policy was evaluating against it. Target selection is sound
+      when the root is supplied; only the automatic discovery is broken.
+
+  7e. CONFIRMED CORRECT PROJECT
+      project.godot at the workspace root declares
+        config/name="HimeshLara_Offline3D_Godot"
+        config/features=PackedStringArray("4.7","Mobile")
+        renderer/rendering_method="mobile", Jolt Physics
+      and the historical manifests record local_path values that are properly
+      project-relative, e.g. assets/external/polyhaven/textures/... — so the
+      writes lands inside the project whenever the root is known.
+
+  7f. FIX OPTIONS (any one closes the gap; none applied in this run)
+      1. Host-side, preferred: inject HARNESS_WORKSPACE into the MCP spawn env.
+         This is the gap the harness left, and it fixes all three servers and
+         any future connector at once with no per-plugin edits.
+      2. Plugin-side: add an env block to each plugin.json mcp section, e.g.
+           "env": { "POLYHAVEN_PROJECT_ROOT":
+                    "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot" }
+         (mirror with AMBIENTCG_PROJECT_ROOT and KENNEY_PROJECT_ROOT).
+         Works today; hardcodes the path per project.
+      3. Call-site: every write tool call passes project_root explicitly.
+         Zero setup, but relies on agent discipline on every call.
+
+      Option 1 is recommended. Option 2 is the safe interim if the host cannot
+      be changed.
+
+================================================================================
+NOT VERIFIED IN THIS RUN (deliberately out of scope)
+================================================================================
+
+  - An end-to-end successful download with real bytes on disk. Excluded by the
+    instruction not to download anything. The refusal path was tested instead.
+  - Poly Haven MD5 verification against the provider hash on a fresh download.
+    Prior manifest records show hash_verified:true with matching md5_expected
+    and md5_actual, but those predate this run and were not re-performed.
+  - Kenney download_pack against a genuine owner-supplied kenney.nl link,
+    including the HTML/paywall rejection and All-in-1 refusal paths.
+  - The 100 MiB per-file / 250 MiB per-run caps under real transfer.
+  - Whether the host can be configured to pass HARNESS_WORKSPACE at all; the
+    capability was observed missing, not tested as unfixable.
+  - Godot import of any asset (nothing was imported; import_status is "pending"
+    on every manifest record).
+
+================================================================================
+SECONDARY OBSERVATIONS (not integration failures)
+================================================================================
+
+  - Manifest records have accumulated duplicates from repeated integration
+    probes: ambientCG 5 entries, Poly Haven 6, Kenney 5 — all for the same
+    product ("connector integration test"), with identical SHA-256/MD5 values.
+    This is expected from re-runs, but the manifests should be de-duplicated
+    once before they are used as a shipping audit trail. Not cleaned here,
+    because cleanup was outside the read-only scope of this verification.
+  - The Kenney manifest holds 5 "Probe pack (no download)" records with
+    local_path:null — consistent with handoff behaviour, no files implied.
+  - "Powered by Poly Haven" is a live-API credit requirement recorded in the
+    manifest attribution field; it still needs to reach the game's credits
+    screen before release.
+
+================================================================================
+FINAL STATEMENT
+================================================================================
+
+  Six of seven requested items PASS under live-tool evidence. One item FAILS:
+  the servers cannot discover the Godot project root automatically, because the
+  host does not pass HARNESS_WORKSPACE into their spawn environment. They fail
+  safely and they target correctly the moment a root is supplied.
+
+  No game file, scene, script, resource, project.godot or manifest was modified.
+  No asset was downloaded. Production Step 1 was not started.
+
+================================================================================
+END OF REPORT
+================================================================================

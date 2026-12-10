@@ -1,0 +1,574 @@
+{
+  "generated": "2026-12-10T15:08:30.309Z",
+  "project": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot",
+  "node": "v26.4.0",
+  "suites": {
+    "mcp_protocol_and_live": {
+      "at": "2026-12-10T15:08:29.853Z",
+      "root": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot",
+      "results": [
+        {
+          "provider": "polyhaven",
+          "step": "initialize handshake",
+          "ok": true,
+          "detail": "2024-11-05",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "tools/list exposes 5 provider-prefixed tools",
+          "ok": true,
+          "detail": "polyhaven_search_assets, polyhaven_get_asset, polyhaven_get_download_options, polyhaven_download_asset, polyhaven_list_categories",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "search (live API)",
+          "ok": true,
+          "detail": "3 hits, first=yellow_plaster_02",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "metadata lookup",
+          "ok": true,
+          "detail": "Yellow Plaster 02",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "download options",
+          "ok": true,
+          "detail": "96 variants",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "path-traversal guard rejects ../../..",
+          "ok": true,
+          "detail": "destination escapes the allowed folder (path traversal rejected)",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "missing confirm_download rejected",
+          "ok": true,
+          "detail": "download not confirmed: pass confirm_download=true after the owner has approved this specific file",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "confirmed download to assets/external/polyhaven",
+          "ok": true,
+          "detail": "647343 B, md5 verified=true, assets/external/polyhaven/textures/yellow_plaster_02/yellow_plaster_02_Diffuse_1k.jpg",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "MD5 hash verified against API",
+          "ok": true,
+          "detail": "633b0c9fb1c6511fb20444278c9a4666",
+          "blocked": false
+        },
+        {
+          "provider": "polyhaven",
+          "step": "provenance manifest written",
+          "ok": true,
+          "detail": "assets/external/polyhaven/manifest.json",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "initialize handshake",
+          "ok": true,
+          "detail": "2024-11-05",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "tools/list exposes 6 provider-prefixed tools",
+          "ok": true,
+          "detail": "ambientcg_search_assets, ambientcg_get_asset, ambientcg_get_download_options, ambientcg_download_asset, ambientcg_list_categories, ambientcg_list_collections",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "search (live API)",
+          "ok": true,
+          "detail": "3 hits, total=334, first=Wood099",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "metadata lookup",
+          "ok": true,
+          "detail": "Wood 099",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "download options",
+          "ok": true,
+          "detail": "8 variants",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "path-traversal guard rejects ../",
+          "ok": true,
+          "detail": "destination escapes the allowed folder (path traversal rejected)",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "confirmed download to assets/external/ambientcg",
+          "ok": true,
+          "detail": "2906408 B, assets/external/ambientcg/materials/Wood099/Wood099_1K-JPG.zip",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "sha256 recorded (API publishes no hash)",
+          "ok": true,
+          "detail": "0079225aac7c93679f1a263a79f1d698c15069cea6e5898a262a489083eb7558",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "categories endpoint",
+          "ok": true,
+          "detail": "224 categories",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "collections endpoint",
+          "ok": true,
+          "detail": "15 total",
+          "blocked": false
+        },
+        {
+          "provider": "ambientcg",
+          "step": "provenance manifest written",
+          "ok": true,
+          "detail": "assets/external/ambientcg/manifest.json",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "initialize handshake",
+          "ok": true,
+          "detail": "2024-11-05",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "tools/list exposes 5 provider-prefixed tools",
+          "ok": true,
+          "detail": "kenney_search_packs, kenney_get_pack_details, kenney_get_download_link, kenney_download_pack, kenney_record_license",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "catalogue discovery returns official URL",
+          "ok": true,
+          "detail": "https://kenney.nl/assets",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "pack details handoff (honest, unfetched)",
+          "ok": true,
+          "detail": "Kenney publishes no public API, and kenney.nl/robots.txt dis",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "download-link tool refuses to scrape",
+          "ok": true,
+          "detail": "manual handoff",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "missing owner_confirmed_free rejected",
+          "ok": true,
+          "detail": "owner_confirmed_free must be true: the owner must confirm on the official page that this individual pack is free and licensed for this project. This connector cannot verify price automatically.",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "non-kenney host rejected",
+          "ok": true,
+          "detail": "host not allowed: example.com. Allowed: kenney.nl, www.kenney.nl",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "paid All-in-1 bundle refused",
+          "ok": true,
+          "detail": "refused: the paid All-in-1 bundle is never downloaded automatically. Use an individual free pack, or obtain owner authorisation.",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "licence/provenance record written",
+          "ok": true,
+          "detail": "assets/external/kenney/manifest.json",
+          "blocked": false
+        },
+        {
+          "provider": "kenney",
+          "step": "actual pack download",
+          "ok": false,
+          "detail": "BLOCKED BY POLICY — no official link can be obtained without fetching /assets/, which kenney.nl/robots.txt disallows. Manual official-link handoff required.",
+          "blocked": true
+        }
+      ]
+    },
+    "hardening": {
+      "at": "2026-12-10T15:06:36.471Z",
+      "sandbox": "/data/user/0/com.androidharness.app/files/.harness-scratch/asset-guard-tests-1796915192849",
+      "node": "v26.4.0",
+      "results": [
+        {
+          "section": "url",
+          "name": "allowed host",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "accepted",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "http scheme rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "only https URLs are allowed (got http:)",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "embedded credentials rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "URLs with embedded credentials are rejected",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "unapproved host rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "host not allowed: evil.example.com. Allowed: dl.polyhaven.org, polyhav",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "look-alike host rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "host not allowed: dl.polyhaven.org.evil.com. Allowed: dl.polyhaven.org",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "malformed URL rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "malformed URL: not a url",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "ambientCG CDN rejected as an initial URL",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "initial host list stays strict",
+          "blocked": false
+        },
+        {
+          "section": "url",
+          "name": "ambientCG CDN allowed as a redirect target",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "verified 302 target",
+          "blocked": false
+        },
+        {
+          "section": "redirect",
+          "name": "allowed same-host redirect followed",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "chain length 1",
+          "blocked": false
+        },
+        {
+          "section": "redirect",
+          "name": "redirect to unapproved host rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "second request never made",
+          "blocked": false
+        },
+        {
+          "section": "redirect",
+          "name": "redirect loop detected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "A -> B -> A",
+          "blocked": false
+        },
+        {
+          "section": "redirect",
+          "name": "excessive redirects rejected (limit 3)",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "5-hop chain",
+          "blocked": false
+        },
+        {
+          "section": "redirect",
+          "name": "redirect without Location rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "no header",
+          "blocked": false
+        },
+        {
+          "section": "content",
+          "name": "HTML error page rejected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "text/html",
+          "blocked": false
+        },
+        {
+          "section": "content",
+          "name": "ZIP bytes rejected where JPEG expected",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "magic-byte check",
+          "blocked": false
+        },
+        {
+          "section": "content",
+          "name": "valid JPEG accepted and written",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "signature + atomic rename",
+          "blocked": false
+        },
+        {
+          "section": "limits",
+          "name": "max_bytes above 100 MiB rejected (not clamped)",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "200 MiB request",
+          "blocked": false
+        },
+        {
+          "section": "limits",
+          "name": "streamed overflow rejected without Content-Length",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "bytes counted while streaming",
+          "blocked": false
+        },
+        {
+          "section": "limits",
+          "name": "no .part files left behind after failures",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "found 0",
+          "blocked": false
+        },
+        {
+          "section": "limits",
+          "name": "malformed Content-Length ignored, stream still enforced",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "header \"not-a-number\"",
+          "blocked": false
+        },
+        {
+          "section": "content",
+          "name": "provider hash mismatch discards file",
+          "ok": true,
+          "kind": "MOCK",
+          "detail": "expected MD5 wrong",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "polyhaven: ../../ traversal rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "ambientcg: ../../ traversal rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "kenney: ../../ traversal rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "absolute destination rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "/etc/passwd",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "empty destination rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "valid relative path resolves inside provider folder",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "textures/a/b.jpg",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "symlink escape rejected",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "link -> outside dir",
+          "blocked": false
+        },
+        {
+          "section": "containment",
+          "name": "existing destination refused without overwrite",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "manifest",
+          "name": "8 concurrent manifest writes all preserved",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "serialised + atomic rename",
+          "blocked": false
+        },
+        {
+          "section": "manifest",
+          "name": "corrupt manifest preserved, not overwritten",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "",
+          "blocked": false
+        },
+        {
+          "section": "manifest",
+          "name": "concurrent downloads leave no partial files",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "leftovers=0",
+          "blocked": false
+        },
+        {
+          "section": "root",
+          "name": "explicit project_root resolves to the real project",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot",
+          "blocked": false
+        },
+        {
+          "section": "root",
+          "name": "root found by walking up from a subdirectory",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "plugin launch context",
+          "blocked": false
+        },
+        {
+          "section": "root",
+          "name": "ambientCG finds sandbox root by marker",
+          "ok": true,
+          "kind": "LOCAL",
+          "detail": "project.godot marker",
+          "blocked": false
+        },
+        {
+          "section": "protocol",
+          "name": "malformed JSON -> -32700",
+          "ok": true,
+          "kind": "PROC",
+          "detail": "parse error",
+          "blocked": false
+        },
+        {
+          "section": "protocol",
+          "name": "unknown method -> -32601",
+          "ok": true,
+          "kind": "PROC",
+          "detail": "method not found",
+          "blocked": false
+        },
+        {
+          "section": "protocol",
+          "name": "unknown tool -> -32602",
+          "ok": true,
+          "kind": "PROC",
+          "detail": "invalid params",
+          "blocked": false
+        },
+        {
+          "section": "protocol",
+          "name": "server stays responsive after errors",
+          "ok": true,
+          "kind": "PROC",
+          "detail": "tools/list answered",
+          "blocked": false
+        }
+      ]
+    }
+  },
+  "totals": {
+    "mcp": {
+      "total": 31,
+      "passed": 30,
+      "failed": 0,
+      "blocked": 1
+    },
+    "hardening": {
+      "total": 39,
+      "passed": 39,
+      "failed": 0,
+      "blocked": 0
+    },
+    "hardening_kinds": {
+      "MOCK": 20,
+      "LOCAL": 15,
+      "PROC": 4
+    },
+    "all": {
+      "total": 70,
+      "passed": 69,
+      "failed": 0,
+      "blocked": 1
+    }
+  }
+}

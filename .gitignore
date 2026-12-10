@@ -1,0 +1,43 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Android export artifacts
+/export/
+/build/
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Gradle / Android build intermediates
+.gradle/
+/local.properties
+
+# Signing material and credentials — never commit these
+*.keystore
+*.jks
+*.p12
+*.pem
+export_credentials.cfg
+export_presets.cfg
+.env
+.env.*
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.androidharness_*
+
+# Agent runtime scratch, screenshots and background logs — never tracked
+.harness/
+
+# Python bytecode from the plugin packaging scripts
+__pycache__/
+*.pyc
+
+# Third-party provider archives: provenance lives in assets/external/*/manifest.json.
+# The archives themselves are not redistributed through Git.
+assets/external/**/*.zip

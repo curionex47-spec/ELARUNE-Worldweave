@@ -1,0 +1,10 @@
+{
+  "name": "himesh-external-asset-skills",
+  "version": "1.0.1",
+  "description": "Standalone skill pack for the ELARUNE: THE WORLDWEAVE Godot project covering two additional third-party asset sources: Quaternius stylised 3D model packs (honest owner-assisted handoff, per-pack licence gate) and the Sonniss #GameAudioGDC 2026 audio bundle (bundle index, EULA v2.0 restrictions, no-download provenance recording). Contains no MCP server: the quaternius_* and sonniss_* tools exist only when the separate himesh-quaternius-assets and himesh-sonniss-audio connector plugins are installed, enabled and approved.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://quaternius.com/",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"]
+}

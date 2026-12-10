@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-10T19:57:42.372568Z",
+  "validated": [
+    {
+      "bundle": "himesh-polyhaven-assets",
+      "problems": [],
+      "name": "himesh-polyhaven-assets",
+      "version": "1.1.1",
+      "format": "AndroidHarness",
+      "has_mcp": true,
+      "skills": [
+        "skills/polyhaven-assets/SKILL.md"
+      ]
+    },
+    {
+      "bundle": "himesh-ambientcg-assets",
+      "problems": [],
+      "name": "himesh-ambientcg-assets",
+      "version": "1.1.1",
+      "format": "AndroidHarness",
+      "has_mcp": true,
+      "skills": [
+        "skills/ambientcg-assets/SKILL.md"
+      ]
+    },
+    {
+      "bundle": "himesh-kenney-assets",
+      "problems": [],
+      "name": "himesh-kenney-assets",
+      "version": "1.1.1",
+      "format": "AndroidHarness",
+      "has_mcp": true,
+      "skills": [
+        "skills/kenney-assets/SKILL.md"
+      ]
+    },
+    {
+      "bundle": "himesh-asset-library-skills",
+      "problems": [],
+      "name": "himesh-asset-library-skills",
+      "version": "1.0.1",
+      "format": "AndroidHarness",
+      "has_mcp": false,
+      "skills": [
+        "skills/ambientcg-assets/SKILL.md",
+        "skills/asset-library-workflow/SKILL.md",
+        "skills/kenney-assets/SKILL.md",
+        "skills/polyhaven-assets/SKILL.md"
+      ]
+    }
+  ],
+  "packaged": [
+    {
+      "bundle": "himesh-polyhaven-assets",
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-polyhaven-assets.zip",
+      "bytes": 14186,
+      "sha256": "9caeeae2395d73b352db1c1e96c6e1d70d031345b646188da6f144a642e93205",
+      "entries": 5,
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "server.js",
+        "skills/polyhaven-assets/SKILL.md"
+      ],
+      "problems": []
+    },
+    {
+      "bundle": "himesh-ambientcg-assets",
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-ambientcg-assets.zip",
+      "bytes": 14348,
+      "sha256": "d87f53434b994d03279ac31f8a94b246f845a31e05ea639418de64890489238f",
+      "entries": 5,
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "server.js",
+        "skills/ambientcg-assets/SKILL.md"
+      ],
+      "problems": []
+    },
+    {
+      "bundle": "himesh-kenney-assets",
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-kenney-assets.zip",
+      "bytes": 14521,
+      "sha256": "601b5837a46642dee955a4c315816481958cc0a6e088f1a39c38fdeaac56eba6",
+      "entries": 5,
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "server.js",
+        "skills/kenney-assets/SKILL.md"
+      ],
+      "problems": []
+    },
+    {
+      "bundle": "himesh-asset-library-skills",
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-asset-library-skills.zip",
+      "bytes": 24374,
+      "sha256": "8266057a6e82bcdb37b8fef5419fdb3ddb286b1bd6b44cab1154a895753c2305",
+      "entries": 8,
+      "file_list": [
+        "CHANGELOG.md",
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "skills/ambientcg-assets/SKILL.md",
+        "skills/asset-library-workflow/SKILL.md",
+        "skills/kenney-assets/SKILL.md",
+        "skills/polyhaven-assets/SKILL.md"
+      ],
+      "problems": []
+    }
+  ]
+}

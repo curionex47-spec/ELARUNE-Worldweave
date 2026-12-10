@@ -1,0 +1,20 @@
+{
+  "name": "himesh-ambientcg-assets",
+  "version": "1.1.1",
+  "description": "ambientCG connector for the ELARUNE: THE WORLDWEAVE Godot project. Official ambientCG.com/api/v3 search, metadata, categories, collections, download options and confirmed, size-capped downloads into assets/external/ambientcg/ with SHA-256 provenance recording.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://docs.ambientcg.com/api/v3/",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"],
+  "mcp": {
+    "himesh-ambientcg": {
+      "type": "local",
+      "command": ["node", "{plugin:root}/server.js"],
+      "env": {
+        "AMBIENTCG_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+      },
+      "enabled": true
+    }
+  }
+}

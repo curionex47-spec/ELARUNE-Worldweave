@@ -1,0 +1,20 @@
+{
+  "name": "himesh-kenney-assets",
+  "version": "1.1.1",
+  "description": "Kenney official-catalogue connector for the ELARUNE: THE WORLDWEAVE Godot project. Kenney publishes no public API and its robots.txt disallows automated access to /assets/, so this plugin provides official catalogue URLs, honest manual official-link handoff, licence/provenance recording and a guarded downloader that only accepts explicit kenney.nl URLs the owner obtained in a browser.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://kenney.nl/assets",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"],
+  "mcp": {
+    "himesh-kenney": {
+      "type": "local",
+      "command": ["node", "{plugin:root}/server.js"],
+      "env": {
+        "KENNEY_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+      },
+      "enabled": true
+    }
+  }
+}

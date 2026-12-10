@@ -1,0 +1,20 @@
+{
+  "name": "himesh-quaternius-assets",
+  "version": "1.0.1",
+  "description": "Quaternius official-catalogue connector for the ELARUNE: THE WORLDWEAVE Godot project. Quaternius has no documented public API, so this connector is an honest owner-assisted handoff: it presents the known official pack pages, validates pack-page hosts as quaternius.com, records owner-confirmed per-pack licence and free-tier facts, and records manually placed packs with locally calculated checksums. It makes no network requests and downloads nothing.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://quaternius.com/",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"],
+  "mcp": {
+    "himesh-quaternius": {
+      "type": "local",
+      "command": ["node", "{plugin:root}/server.js"],
+      "env": {
+        "QUATERNIUS_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+      },
+      "enabled": true
+    }
+  }
+}

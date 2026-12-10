@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "provider": "quaternius",
+  "note": "Append-only provenance for Quaternius packs. A folder existing on disk is NOT proof of a Godot import or of scene integration. Every SHA-256 in this file is LOCALLY calculated; Quaternius publishes no per-file hash, so no digest here is provider-verified. There is no library-wide licence: each entry records its own per-pack licence (CC0 or QAL).",
+  "standalone_redistribution_prohibited": true,
+  "redistribution_note": "QAL forbids reselling or redistributing the assets themselves as standalone assets or packs. Project policy forbids redistributing source assets in any case. Shipping them incorporated in the finished game is permitted.",
+  "entries": []
+}

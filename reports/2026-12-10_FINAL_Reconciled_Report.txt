@@ -1,0 +1,338 @@
+================================================================================
+HIMESH & LARA — FINAL RECONCILED REPORT
+Asset connectors hardening + standalone skills plugin · VERIFICATION PASS
+================================================================================
+
+Report date : 2026-12-10
+Agent       : DeepSeek V4.1 Flash 1017
+Status      : Pre-installation verification complete. Connectors NOT rebuilt.
+Production  : UNTOUCHED — Step 1 NOT started.
+
+This report supersedes:
+  reports/2026-12-10_Hardening_and_Skills_Plugin.txt   (corrected: tool count 15 -> 16)
+  installation/CONNECTOR_TEST_REPORT.md                (marked PRE-HARDENING, superseded)
+
+================================================================================
+RECONCILIATION SUMMARY — the seven requested items
+================================================================================
+
+ 1. TOOL COUNT            CORRECTED to 16 (was 15). Verified from live tools/list.
+ 2. DUPLICATE SKILLS      Resolved by namespacing; evidence documented; no rename needed.
+ 3. TEST CLASSIFICATION   CORRECTED to 20 MOCK + 15 LOCAL + 4 PROC = 39 (was 14 LOCAL).
+ 4. STALE REPORT          Marked SUPERSEDED, history preserved.
+ 5. FOUR ZIPS             Re-verified: root plugin.json, integrity, parity, SHA-256, file lists.
+ 6. SKILLS PLUGIN         Standalone confirmed: 4 valid skills, no MCP block, no approval.
+ 7. SECURITY              All fixes preserved; hardening suite re-run 39/39.
+
+ No connector source was rebuilt or redesigned in this pass.
+
+================================================================================
+1. EXACT CURRENT TOOL COUNT — 16
+================================================================================
+
+Verified by spawning each real server and reading its `tools/list` response
+(not from documentation, not from memory):
+
+ POLY HAVEN — 5 tools
+   polyhaven_search_assets
+   polyhaven_get_asset
+   polyhaven_get_download_options
+   polyhaven_download_asset
+   polyhaven_list_categories
+
+ AMBIENTCG — 6 tools
+   ambientcg_search_assets
+   ambientcg_get_asset
+   ambientcg_get_download_options
+   ambientcg_download_asset
+   ambientcg_list_categories
+   ambientcg_list_collections
+
+ KENNEY — 5 tools
+   kenney_search_packs
+   kenney_get_pack_details
+   kenney_get_download_link
+   kenney_download_pack
+   kenney_record_license
+
+ TOTAL = 5 + 6 + 5 = 16 CONNECTOR TOOLS
+
+ The earlier "15" was an arithmetic slip in prose only; no server, manifest or
+ test ever depended on that number. Corrected in:
+   - installation/INSTALLATION_GUIDE.md  (explicit total added)
+   - reports/(latest) ...this report
+   - reports/2026-12-10_Hardening_and_Skills_Plugin.txt (archived copy corrected)
+
+ NOT a tool-count statement: "collections endpoint — 15 collections" in the
+ superseded test report refers to ambientCG collection records, not tools.
+
+================================================================================
+2. SKILL COUNT AND NAMES
+================================================================================
+
+ Unique skill LEAF NAMES  : 4
+   polyhaven-assets
+   ambientcg-assets
+   kenney-assets
+   asset-library-workflow
+
+ Registered skill ENTRIES : 7 (3 in connector bundles + 4 in the skills bundle)
+
+ Resolution after install (namespace = plugin manifest `name`):
+
+   himesh-polyhaven-assets      : polyhaven-assets
+   himesh-ambientcg-assets      : ambientcg-assets
+   himesh-kenney-assets         : kenney-assets
+   himesh-asset-library-skills  : polyhaven-assets, ambientcg-assets,
+                                  kenney-assets, asset-library-workflow
+
+ Duplicate leaf names therefore coexist under distinct namespaces.
+ The four full skills remain available and are NOT overridden.
+
+ Evidence (measured on this device, not assumed):
+   - 1,015 SKILL.md files installed, with many repeated folder names across
+     packages (2d-games, 3d-games, 3d-metal-material, ...).
+   - Live catalogue contains duplicate leaf names under different namespaces:
+       godot:godot-export          + gamedev:godot-export
+       disciplines:physics-tuning  + gamedev:physics-tuning
+       disciplines:game-ai         + gamedev:game-ai
+       genres:platformer           + gamedev:platformer
+   - Namespace = manifest name, independent of internal path:
+       godot                          -> skills/godot/godot-gdscript
+       gamedev                        -> router
+       disciplines                    -> skills/disciplines/create-game-assets
+       genres                         -> skills/genres/platformer
+       agentic-bundle-indie-game-dev  -> skills
+       skills                         -> agent-skills/3d/3d-cloth-material
+
+ Caveat recorded: two installed packages are both named `skills`; two plugins
+ sharing the SAME manifest name would share a namespace and could collide.
+ All four plugins here have unique names.
+
+ NOT VERIFIED: host-side listing after installation. Nothing is installed.
+
+================================================================================
+3. CORRECTED TEST TOTALS AND CLASSIFICATIONS
+================================================================================
+
+ MCP protocol + live providers (test-mcp.js)
+   total 31 · passed 30 · failed 0 · blocked 1
+
+ Hardening guards (test-hardening.js)
+   total 39 · passed 39 · failed 0 · blocked 0
+   MOCK  20   (injected fetchImpl, no network)
+   LOCAL 15   (real filesystem, sandboxed)      <- corrected from 14
+   PROC   4   (real server process over stdio)
+   SUM   39   matches the 39 checks run
+
+   By section: url 8, redirect 5, content 4, limits 4, containment 8,
+               manifest 3, root 3, protocol 4  (= 39)
+
+ GRAND TOTAL: 70 checks · 69 passed · 0 failed · 1 blocked by upstream policy
+
+ The earlier "LOCAL 14" did not sum to 39. Counts were re-derived from the `kind`
+ field of every record in test-results-hardening.json. NO TEST RESULT WAS
+ ALTERED — only the summary arithmetic.
+
+ Blocked item (unchanged, by policy):
+   Kenney successful pack download — impossible without fetching /assets/,
+   which kenney.nl/robots.txt disallows for User-agent: *.
+
+ Both suites were re-run during this pass to confirm nothing drifted.
+
+================================================================================
+4. FINAL FOUR ZIP DELIVERABLES
+================================================================================
+
+ Directory: tooling/androidharness-plugins/exports/
+
+ 1) himesh-polyhaven-assets.zip
+    bytes   14,009      entries 5
+    sha256  983e312b06a953979fed01922181af13f39e00e0a5a98237726271cd15441f6f
+    files   README.md · instructions.md · plugin.json · server.js ·
+            skills/polyhaven-assets/SKILL.md
+
+ 2) himesh-ambientcg-assets.zip
+    bytes   14,233      entries 5
+    sha256  ea7c4f4cd439f14c446cd656d7599d804a60df33cba252f5a3324bf295a0ab24
+    files   README.md · instructions.md · plugin.json · server.js ·
+            skills/ambientcg-assets/SKILL.md
+
+ 3) himesh-kenney-assets.zip
+    bytes   14,392      entries 5
+    sha256  ccde72bcf60026d7c525b993c3e98483a5c203fba5d7fdd7f209f17e81fbdade
+    files   README.md · instructions.md · plugin.json · server.js ·
+            skills/kenney-assets/SKILL.md
+
+ 4) himesh-asset-library-skills.zip
+    bytes   23,721      entries 8
+    sha256  cf3bccc1b1d7eac6974db0871e9cbbff4432e2f7f7260b5cdaccfb860db75da5
+    files   CHANGELOG.md · README.md · instructions.md · plugin.json ·
+            skills/ambientcg-assets/SKILL.md ·
+            skills/asset-library-workflow/SKILL.md ·
+            skills/kenney-assets/SKILL.md ·
+            skills/polyhaven-assets/SKILL.md
+
+ Verification performed by package.py on every archive:
+   [x] plugin.json at the ARCHIVE ROOT (no parent-folder nesting)
+   [x] zipfile.testzip() integrity OK
+   [x] exact file-set parity with the source folder (no extra, no missing)
+   [x] byte-for-byte parity (SHA-256 per entry compared against source)
+   [x] manifest schema: no unknown fields, name matches folder, format
+       AndroidHarness, instructions file present, skills resolve, frontmatter
+       valid on every SKILL.md, mcp command array and server file present
+   [x] no secrets, no binaries, no downloaded third-party assets
+   TOTAL PROBLEMS: 0
+
+ The four hashes are unchanged from the previous packaging run because no bundle
+ content was modified in this pass — only documentation outside the bundles.
+
+================================================================================
+5. SKILLS PLUGIN STANDALONE VERIFICATION
+================================================================================
+
+ himesh-asset-library-skills
+
+   [x] Independent bundle with plugin.json at the ZIP root
+   [x] manifest keys: name, version, description, format, author, homepage,
+       instructions, skills  — no unknown fields
+   [x] has NO `mcp` property (verified programmatically) -> registers no server,
+       exposes no tools, triggers NO MCP command approval
+   [x] `skills: ["skills"]` resolves to exactly 4 skill directories
+   [x] all 4 SKILL.md files have valid YAML frontmatter (name + description)
+   [x] contains no API keys, tokens, binaries or third-party assets
+   [x] loads and is useful WITHOUT any connector installed
+   [x] does NOT override the connector skills (separate namespace) and does not
+       get overridden by them (separate namespace)
+
+ Skill sizes (substance check):
+   polyhaven-assets/SKILL.md          1,415 words · 213 lines · 14 sections
+   ambientcg-assets/SKILL.md          1,486 words · 233 lines · 16 sections
+   kenney-assets/SKILL.md             1,288 words · 207 lines · 13 sections
+   asset-library-workflow/SKILL.md    1,894 words · 250 lines · 14 sections
+   TOTAL                              6,083 words · 903 lines · 57 sections
+
+ Each states explicitly that connector tools exist only when the separate
+ connector plugin is installed, enabled and approved — and describes the manual
+ fallback when it is not.
+
+================================================================================
+6. SECURITY, LICENCE AND KENNEY WORKFLOW — PRESERVED
+================================================================================
+
+ All hardening from the previous pass remains in the shipped servers and was
+ re-verified by source inspection and by re-running the suite (39/39):
+
+   [x] Manual redirect handling; every Location validated BEFORE the next request
+   [x] Rejects non-https, embedded credentials, unapproved hosts, missing
+       Location, redirect loops, >3 hops; cancels redirect bodies
+   [x] ambientCG two-tier allow-list: CDN allowed only as a redirect target
+   [x] realpath containment, symlink escape rejection, TOCTOU parent re-check
+       immediately before rename
+   [x] 100 MiB per-file cap rejected-not-clamped; 250 MiB per-run cap
+   [x] Streamed byte enforcement; malformed Content-Length ignored
+   [x] Exclusive random temp files; atomic rename; no partials left behind
+   [x] Content-signature validation (JPEG/PNG/ZIP/GLB/OGG/RIFF)
+   [x] HTML/JSON error pages refused
+   [x] Serialised manifest writes + atomic commit; corrupt manifest preserved,
+       never overwritten
+   [x] Hash verified BEFORE rename
+   [x] Checksum honesty: checksum_type=locally_calculated_sha256,
+       provider_published_hash=null, hash_verified=false where no provider hash
+   [x] Kenney manual official-link handoff: no scraping, no invented URLs,
+       owner_confirmed_free + price_confirmation required, All-in-1 refused,
+       non-kenney hosts rejected
+   [x] Licence obligations documented: Poly Haven "Powered by Poly Haven" API
+       credit; ambientCG CC0; Kenney CC0 with per-pack notice
+   [x] Offline runtime rule: connectors are development-time only
+
+ Documentation corrections in this pass:
+   - installation/CONNECTOR_TEST_REPORT.md  -> SUPERSEDED banner added
+   - installation/CONNECTOR_HARDENING_REPORT.md -> classification 14 -> 15 LOCAL,
+     with explicit reconciliation note
+   - installation/INSTALLATION_GUIDE.md -> explicit "16 tools" total added
+   - installation/SKILLS_PLUGIN_REPORT.md -> new section 10: duplicate-skill
+     namespacing evidence and resolution
+   - reports/2026-12-10_Hardening_and_Skills_Plugin.txt (archived) -> 15 -> 16
+
+================================================================================
+7. UNRESOLVED LIMITATIONS (honest)
+================================================================================
+
+ 1. NO AndroidHarness host integration test. No plugin is installed. Servers
+    were exercised by `node`, not launched by the plugin runtime. Tool
+    availability, MCP command approval and skill discovery are UNVERIFIED in
+    the host and must not be claimed as working.
+ 2. Kenney successful pack download is untested. Obtaining an official link
+    requires fetching /assets/, disallowed by robots.txt. Guard behaviour is
+    proven by rejection tests only. Status: manual official-link handoff.
+ 3. Skill namespace behaviour is proven at schema/catalogue level only, not
+    observed after installing these four plugins.
+ 4. Per-run 250 MiB cap is per server process; restarting resets it.
+ 5. Redirect limit of 3 hops is a deliberate policy choice, not a provider rule.
+ 6. ambientCG/ Kenney archives are never auto-extracted; extraction remains a
+    separate supervised step (documented, not implemented as a tool).
+ 7. Provider APIs may change. A change surfaces as a fail-closed rejection, not
+    a silent wrong result.
+ 8. Two installed packages already share the manifest name `skills`; this does
+    not affect these four plugins (unique names) but is a known hazard for
+    future ones.
+
+================================================================================
+8. OWNER INSTALLATION STEPS (not performed by the agent)
+================================================================================
+
+ For EACH of the four bundles:
+   1. Settings -> Coding -> Plugins -> Add/Discover
+   2. Choose the ZIP from tooling/androidharness-plugins/exports/
+   3. Install at PROJECT scope (not global)
+   4. Review the bundle contents before approving
+   5. Enable the plugin
+
+ Then, for the THREE CONNECTORS ONLY, approve the exact local MCP server:
+   himesh-polyhaven  -> node {plugin:root}/server.js
+   himesh-ambientcg  -> node {plugin:root}/server.js
+   himesh-kenney     -> node {plugin:root}/server.js
+
+   The SKILLS plugin requests NO approval: it declares no mcp block.
+
+ Installation alone does not prove a server is enabled or approved.
+
+ FRESH-RUN VERIFICATION after installing (this is the only way to confirm host
+ integration):
+   [ ] exactly 5 polyhaven_* tools are visible
+   [ ] exactly 6 ambientcg_* tools are visible
+   [ ] exactly 5 kenney_* tools are visible
+   [ ] 16 tools total
+   [ ] 4 skills are discoverable: polyhaven-assets, ambientcg-assets,
+       kenney-assets, asset-library-workflow
+   [ ] a skill's tool names match what the host actually exposes
+   [ ] a download without confirm_download is refused (proves the guard is live)
+
+ Kenney use afterwards: browse https://kenney.nl/assets, confirm price/licence
+ on the individual pack page, copy the official download link, then supply it
+ with confirm_download + owner_confirmed_free + price_confirmation.
+
+================================================================================
+9. GODOT PRODUCTION — UNTOUCHED
+================================================================================
+
+ project.godot : UNMODIFIED — 608 bytes, mtime 2026-12-10 16:46:46 (+0530),
+                 identical to the bootstrap baseline.
+
+ No game scenes, scripts, gameplay systems, autoloads, resources, world content,
+ rendering settings or addons were created or modified. No asset was imported
+ into the game tree. No Godot editor settings were changed.
+
+ Only pre-production tooling was touched:
+   tooling/androidharness-plugins/**   (plugins, tests, packaging, docs)
+   reports/**                          (reports)
+   assets/external/**                  (two small test downloads + manifests)
+
+ The old Three.js/Fable project was not accessed or modified.
+
+ PRODUCTION STEP 1 HAS NOT STARTED.
+
+================================================================================
+END OF REPORT
+================================================================================

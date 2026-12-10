@@ -1,0 +1,20 @@
+{
+  "name": "himesh-sonniss-audio",
+  "version": "1.0.1",
+  "description": "Sonniss #GameAudioGDC 2026 bundle index and provenance connector for the ELARUNE: THE WORLDWEAVE Godot project. Deliberately NOT a large-file downloader: it returns the five official part URLs and landing page, summarises EULA v2.0 (effective 27 August 2026) including the express AI-training prohibition, and records manually downloaded archives and safely extracted audio with locally calculated checksums. It never downloads, never uploads audio and never browses arbitrary paths.",
+  "format": "AndroidHarness",
+  "author": "ELARUNE: THE WORLDWEAVE project",
+  "homepage": "https://gdc.sonniss.com/",
+  "instructions": ["instructions.md"],
+  "skills": ["skills"],
+  "mcp": {
+    "himesh-sonniss": {
+      "type": "local",
+      "command": ["node", "{plugin:root}/server.js"],
+      "env": {
+        "SONNISS_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+      },
+      "enabled": true
+    }
+  }
+}

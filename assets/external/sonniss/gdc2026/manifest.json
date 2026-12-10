@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "provider": "sonniss",
+  "product": "gdc2026",
+  "bundle": "#GameAudioGDC 2026",
+  "eula_version": "2.0",
+  "eula_effective": "2026-08-27",
+  "eula_url": "https://sonniss.com/gdc-bundle-license/",
+  "ai_training_prohibited": true,
+  "standalone_redistribution_prohibited": true,
+  "note": "Append-only provenance for the Sonniss #GameAudioGDC 2026 bundle. Archives are downloaded by the owner in a browser; no connector downloads them. A local archive is NOT proof of extraction, Godot import or scene integration. Every SHA-256 here is LOCALLY calculated and never provider-verified.",
+  "policy_note": "EULA v2.0 expressly prohibits using these sound effects to train, develop or enhance AI technologies, including sound-generation systems. Never upload audio to an AI service. Never redistribute the effects as sound effects or commit them to a public repository.",
+  "entries": []
+}

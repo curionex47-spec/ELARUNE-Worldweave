@@ -1,0 +1,380 @@
+================================================================================
+HIMESH & LARA — BOOTSTRAP STAGE 2 READINESS REPORT
+================================================================================
+
+Report date : 2026-12-10 17:22
+Agent       : DeepSeek V4.1 Flash 1017 (autonomous technical director)
+Scope       : Pre-Step-1 bootstrap only. Write proof, Git init, export-readiness
+              inspection, tooling inventory, minimal handoff docs.
+Status      : COMPLETE. Production Step 1 NOT started.
+
+================================================================================
+1. EXACT PROJECT ROOT
+================================================================================
+
+  /storage/emulated/0/documents/HimeshLara_Offline3D_Godot
+
+Also resolves as /storage/emulated/0/Documents/HimeshLara_Offline3D_Godot.
+Both spellings are the same directory (device 237, same inode); Android's FUSE
+layer is case-insensitive. No second project folder was created.
+
+Directory inode of the project root: 237:292021
+Parent Documents folder inode:        237:41031  (NOT the project root)
+
+project.godot: 608 bytes, 29 lines, mtime 2026-12-10 16:46:46 (+0530) —
+unchanged throughout Stage 2.
+
+================================================================================
+2. SHARED-FOLDER ACCESS EVIDENCE
+================================================================================
+
+  - Mount: /dev/fuse on /storage/emulated type fuse (rw,lazytime,nosuid,nodev,
+    noexec,noatime,user_id=0,group_id=0,allow_other)
+  - Path is on the emulated external volume, NOT app-private storage
+    (/data/data/... or /data/user/0/...). Confirmed shared device storage.
+  - .godot/editor/ contains editor session artifacts written by the Godot Editor
+    app: editor_layout.cfg (1304 B), project_metadata.cfg (41 B),
+    filesystem_cache10 (252 B), script_editor_cache.cfg (0 B), all timestamped
+    16:46-16:47. The editor and this agent operate on the same bytes.
+
+  CORRECTION TO THE STAGE 1 AUDIT (important):
+  The Stage 1 report argued that files owned by u0_a303 while the agent runs as
+  u0_a256 proved cross-app shared access. That reasoning was WRONG. Android FUSE
+  presents a synthetic owner for every file in this folder — including files this
+  agent created (e.g. .git was created by UID 10256 yet still reports u0_a303).
+  Ownership is therefore NOT evidence of shared access. The conclusion (shared
+  device storage) still holds, on the two grounds above: the mount type and the
+  editor's own session artifacts.
+
+================================================================================
+3. ACTUAL WRITE-TEST RESULT
+================================================================================
+
+  File      : .androidharness_write_test.tmp  (project root)
+  Marker    : temporary workspace write test 2026-12-10 17:11:26
+  Write exit: 0
+  Bytes     : 51
+  SHA-256   : bc0209cba5f917b325b77876293a4d63dc1afa2f21bf32a9616d0f823cdfe2be
+  Read-back : RESULT=MATCH (byte-exact against the declared marker)
+  Location  : -rw-rw---- u0_a303 media_rw 51 Dec 10 17:11
+  Deletion  : rm_exit=0, RESULT=CONFIRMED_GONE
+  project.godot during test: untouched (mtime 16:46:46, 608 bytes)
+
+  RESULT: WRITE ACCESS PROVEN BY ACTUAL WRITE, not merely indicated.
+
+  Final directory listing after cleanup:
+  .editorconfig .gitattributes .gitignore .godot .nomedia icon.svg
+  icon.svg.import project.godot reports
+
+  No root, Shizuku or permission bypass was used or attempted.
+
+================================================================================
+4. GIT INITIALIZATION RESULT
+================================================================================
+
+  git --version          : 2.56.0
+  Pre-existing repo      : none. .git absent in the project, in every parent up
+                           to /storage, and at /storage/.git (chain checked).
+  Init command           : git init -b main  ->  exit 0
+  Repository root        : /storage/emulated/0/documents/HimeshLara_Offline3D_Godot
+  Matches project root   : YES — exact string equality via git rev-parse
+                           --show-toplevel
+  Branch                 : main
+  Commits                : none ("No commits yet on main")
+  Remote                 : none. Nothing pushed. No GitHub repo created.
+
+  No commit was made. This was deliberate: committing would require inventing an
+  author identity, which is forbidden.
+
+================================================================================
+5. .GITIGNORE FINDINGS AND MODIFICATIONS
+================================================================================
+
+  Pre-existing .gitignore (preserved verbatim, not replaced):
+      # Godot 4+ specific ignores
+      .godot/
+      /android/
+
+  .gitattributes (unchanged, inspected only):
+      # Normalize EOL for all files that Git considers text files.
+      * text=auto eol=lf
+
+  Added block (append-only; existing rules kept):
+      /export/  /build/  *.apk  *.aab  *.apks  *.idsig
+      .gradle/  /local.properties
+      *.keystore  *.jks  *.p12  *.pem
+      export_credentials.cfg  export_presets.cfg  .env  .env.*
+      .DS_Store  Thumbs.db  *.log  *.tmp  .androidharness_*
+
+  Rationale per category:
+    - .godot/ already excluded -> editor caches, imported cache, and
+      .godot/export_credentials.cfg (Godot's confidential export options) are
+      kept out of version control.
+    - Export artifacts / APKs / AABs / Gradle intermediates are build output.
+    - Signing material and credential files must never be tracked.
+    - export_presets.cfg is ignored because it can contain keystore path, alias,
+      user and password in plaintext. Trade-off noted: if reproducible export
+      settings are wanted in Git later, commit a SANITIZED copy under
+      documentation/ rather than the live preset file.
+    - OS/editor cruft and this harness's own temp files.
+
+  NOT ignored on purpose: *.import files. In Godot 4 they carry import settings
+  and resource UIDs and are conventionally committed; ignoring them causes
+  reimport churn and uid drift.
+
+================================================================================
+6. GIT AUTHOR IDENTITY
+================================================================================
+
+  Configured: YES, but as a generic harness default:
+      user.name  = "Android Harness"
+      user.email = "harness@android.local"
+
+  This is NOT the owner's identity and was not invented for this project.
+  OWNER ACTION RECOMMENDED before the first commit:
+
+      git config user.name  "Himesh ..."
+      git config user.email "..."
+
+  Until then, any commit would be attributed to the harness placeholder.
+
+================================================================================
+7. GODOT EDITOR VERSION AND RENDERER
+================================================================================
+
+  Version : 4.7.2 (per owner; feature tag in project.godot is "4.7")
+  Commit  : ed1daf0bf (reported by owner from the project manager)
+  Edition : Standard Android Editor
+  Renderer: mobile  (renderer/rendering_method="mobile")
+  Physics : Jolt Physics (3d/physics_engine)
+  Stretch : canvas_items / expand
+  Project : HimeshLara_Offline3D_Godot, config_version=5
+
+  NOTE: The version was NOT independently verified from the shell. There is no
+  godot binary on PATH and Android package visibility is filtered for this
+  identity (pm list packages -3 exposes only com.androidharness.app), so the
+  editor's own version cannot be queried from here. Report above is owner-
+  supplied plus project.godot's declared features.
+
+================================================================================
+8. ANDROID EXPORT-TEMPLATE STATUS
+================================================================================
+
+  STATUS: UNVERIFIED — REQUIRES OWNER CHECK IN GODOT EDITOR.
+
+  Required check: Editor -> Manage Export Templates (Godot 4.7 menu), confirm
+  "4.7.2.stable" is listed as installed.
+
+  Why shell verification was impossible:
+    1. Export templates live inside the editor app's own data directory. Probing
+       /storage/emulated/0/Android/data/org.godotengine.editor.v4/files returns
+       "Permission denied" — Android blocks one app from reading another app's
+       external data dir. The Android/data root itself is also unreadable
+       (Permission denied).
+    2. Package visibility filtering hides other apps: pm list packages -3 shows
+       only com.androidharness.app; the 243-package full list contains no
+       'godot' entry. Editor installation state is therefore not enumerable.
+    3. No godot executable on PATH and no export_templates folder in the harness
+       Linux prefix (that location would be irrelevant regardless).
+
+  DO NOT infer template installation from the existence of .godot/. The .godot
+  folder is a cache of imported project resources and exists for a project that
+  has never been exported. .godot/export_credentials.cfg is absent, which is
+  consistent with export never having been configured.
+
+  If installation is required, the precise official procedure for this version:
+    - In the editor: Editor -> Manage Export Templates -> Download and Install
+      for version 4.7.2.stable.
+    - Offline/manual alternative: download the official
+      Godot_v4.7.2-stable_export_templates.tpz from the official Godot releases
+      page, then install it through Editor -> Manage Export Templates ->
+      "Install from File". Do NOT place a mismatched-version template; Godot
+      rejects it at export time.
+
+  Three things commonly confused — keep them distinct:
+    * Export templates: prebuilt engine binaries needed to produce an APK.
+    * Asset Library: art/audio/font packages. Unrelated to exporting.
+    * Gradle Android Build Template (/android/): build source tree, needed only
+      for custom Android plugins or gradle-level changes — NOT for a plain export.
+
+  No JDK, Android SDK, NDK, Gradle, GABE or separate Godot CLI binary was
+  installed. Per instruction, none is added unless a verified requirement is
+  discovered; the ordinary Android Editor export workflow relies on the matching
+  prebuilt templates.
+
+================================================================================
+9. GODOT CLI / HEADLESS VALIDATION AVAILABILITY
+================================================================================
+
+  UNAVAILABLE. No 'godot' or 'godot4' executable on PATH; none found in
+  reachable storage. Consequences, preserved honestly for the whole project:
+
+    - No headless import pass.
+    - No headless scene/script parse validation.
+    - No command-line export.
+    - No automated GDScript test runner from this shell.
+
+  Any "the project builds / the script parses" claim cannot be machine-verified
+  from here. Verification must come from the owner's editor session or a device
+  run, and must be reported as owner-verified rather than agent-verified.
+
+================================================================================
+10. TOOLING AND CAPABILITY INVENTORY
+================================================================================
+
+  Shell              : available; app UID 10256 (u0_a256); Normal tier.
+                       Shizuku unavailable (explicit fallback notice on every
+                       call); no direct root. Not required for file work.
+  Python             : 3.14.6
+  Node.js            : v26.4.0
+  npm                : 12.2.0
+  Git                : 2.56.0 (repo initialized on main)
+  GitHub CLI (gh)    : 2.102.0 — authenticated to github.com
+                       scopes: 'repo'; MISSING 'read:org' (gh auth refresh
+                       would be needed for org operations). Token values were
+                       never printed or stored.
+  Persistent project
+  access             : YES — verified by actual write, read-back and delete.
+                       The same path is opened by the Godot Editor.
+  Browser / search   : available (in-app browser + web search/fetch)
+  Subagents          : available — read-only exploration by default
+  Skills             : installed and loadable (namespaced):
+                         godot:godot-export, godot:godot-gdscript,
+                         godot:godot-nodes-scenes, godot:godot-3d-essentials,
+                         godot:godot-shaders, godot:godot-physics,
+                         godot:godot-animation, godot:godot-audio,
+                         godot:godot-ui-control, godot:godot-resources,
+                         godot:godot-signals-groups, godot:godot-tilemap,
+                         godot:godot-2d-movement,
+                         godot:godot-gdscript-headless-testing,
+                         godot:godot-multiplayer, godot:godot-csharp,
+                         plus gamedev:/genres:/disciplines: game-design layers
+                         (game-ai, game-feel, level-design, procedural-gen,
+                         save-systems, camera-systems, audio-design, physics-
+                         tuning, performance-optimization, input-systems,
+                         game-ui-ux, shader-programming, create-game-assets)
+                       android:android-build, android:android-crash,
+                       android:android-compose
+                       Verified loadable today: godot:godot-export (read for
+                       template-path guidance that informed section 8).
+
+  No large skill bundle was installed. No untrusted install script was run.
+  No third-party Godot binary or native extension was downloaded.
+
+================================================================================
+11. COMPATIBLE GODOT SKILL RECOMMENDATIONS (CURATED)
+================================================================================
+
+  These are already-installed, loadable skills — not an installation dump. All
+  are engine-native Godot 4.7 material and match this project's GDScript-first,
+  Mobile-renderer baseline.
+
+  PRIMARY (load when the matching task starts)
+    godot:godot-gdscript       GDScript 2.0: static typing, @export, @onready,
+                               await. Start here — write path is GDScript.
+    godot:godot-nodes-scenes   Scene tree, reusable .tscn, instantiate(),
+                               autoloads, broken res:// path checks.
+    godot:godot-3d-essentials  Camera3D, lights, WorldEnvironment, materials,
+                               transforms — the 3D foundation this project needs.
+    godot:godot-physics        Body/Area types, collision layers, RayCast, Jolt
+                               specifics.
+    godot:godot-signals-groups Signals, typed connections, event buses.
+
+  STRONG SECONDARY
+    godot:godot-resources      Data-driven design with custom Resources.
+    godot:godot-animation      AnimationPlayer, AnimationTree, tweens.
+    godot:godot-shaders        .gdshader syntax, canvas/spatial pipeline.
+    godot:godot-ui-control     Control-node menus and HUDs, focus, themes.
+    godot:godot-audio          AudioStreamPlayer/bus wiring.
+    godot:godot-2d-movement    Only if a 2D layer (HUD minigame) appears.
+
+  POST-MVP / CONDITIONAL
+    godot:godot-multiplayer    Not applicable — the product must run offline.
+    godot:godot-csharp         Not applicable unless C# is requested; it changes
+                               export requirements (needs .NET templates).
+    godot:godot-export         Export presets, template installation, CLI export.
+                               Blocked on a template check; can advise the owner
+                               on preset layout meanwhile.
+    godot:godot-gdscript-headless-testing
+                               Cannot run without a godot binary. Defer until a
+                               CLI is available; do not claim tests ran.
+
+  Design-layer skills (engine-neutral, useful alongside): game-ai, game-feel,
+  level-design, camera-systems, game-ui-ux, performance-optimization,
+  procedural-gen, save-systems. Note these reference other engines' APIs too —
+  use the Godot-specific skill for API detail.
+
+================================================================================
+12. OWNER-ONLY ACTIONS STILL REQUIRED
+================================================================================
+
+  1. Export templates: open Godot Editor -> Editor -> Manage Export Templates
+     and confirm 4.7.2.stable is installed (shell cannot see this).
+  2. Git author identity: set a real user.name / user.email before the first
+     commit; the current value is the harness placeholder.
+  3. Android signing (later, only when producing a release APK): a keystore,
+     created by the owner, kept OUTSIDE Git.
+  4. Optional: gh auth refresh to add 'read:org' if organization repos are ever
+     needed. Not required now.
+  5. Optional: keep the Godot editor open on this project so imports and UID
+     caches stay coherent; the agent cannot run the editor headlessly.
+
+  No account, signing or device action was attempted without authorisation.
+
+================================================================================
+13. FILES CREATED OR MODIFIED THIS RUN
+================================================================================
+
+  CREATED
+    .gitignore additions ................ appended safe ignore block (modified)
+    .git/ ............................... Git repository, branch main, no commits
+    documentation/BOOTSTRAP_STATUS.md ... 4,509 bytes
+    documentation/DEVELOPMENT_RULES.md .. 3,542 bytes
+    documentation/ASSET_LICENSE_POLICY.md 2,992 bytes
+    reports/(latest) 2026-12-10_Bootstrap_Stage2_Readiness.txt  (this report)
+
+  MODIFIED
+    .gitignore .......................... appended only; original rules preserved
+
+  RENAMED (report rotation, per standing instruction)
+    reports/(latest) 2026-12-10_HimeshLara_Connection_Audit.md
+      -> reports/2026-12-10_HimeshLara_Connection_Audit.md   ("(latest)"
+         prefix removed; this file is now the archived prior report)
+
+  DELETED
+    .androidharness_write_test.tmp ...... temporary write-test file only,
+                                          removed and confirmed gone
+
+  NOT MODIFIED
+    project.godot (mtime unchanged 16:46:46), icon.svg, icon.svg.import,
+    .gitattributes, .editorconfig, .nomedia, .godot/ (no manual edits)
+
+  No commit was made. No remote was added. Nothing was pushed.
+  No package, JDK, SDK, NDK, Gradle or Godot CLI was installed.
+
+================================================================================
+14. CONFIRMATION
+================================================================================
+
+  PRODUCTION STEP 1 HAS NOT STARTED.
+
+  No game scenes, scripts, assets, gameplay systems or world content were
+  created. The old Three.js / Fable project was not accessed, inspected or
+  modified. No second project folder was created.
+
+  Bootstrap Stage 2 objectives achieved:
+    [x] Workspace reconfirmed at the exact project root
+    [x] Write access proven by a real, reversible write/read/delete test
+    [x] Git initialized on main at the project root, no commit
+    [x] .gitignore safely extended, original rules preserved
+    [x] Export-template status inspected honestly -> owner GUI check required
+    [x] Tooling inventoried; Godot CLI absence recorded, not papered over
+    [x] Minimal handoff documentation created
+    [ ] Export templates confirmed installed  (owner action)
+    [ ] First commit                          (owner identity first)
+
+  Awaiting explicit authorisation to begin production Step 1.
+
+================================================================================
+END OF REPORT
+================================================================================

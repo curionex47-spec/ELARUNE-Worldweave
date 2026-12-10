@@ -1,0 +1,421 @@
+================================================================================
+HIMESH & LARA — QUATERNIUS + SONNISS ASSET SOURCE INTEGRATION
+BUILD, TEST AND PACKAGE REPORT
+================================================================================
+
+Report date : 2026-12-10
+Agent       : DeepSeek V4.1 Flash 1017
+Project     : /storage/emulated/0/documents/HimeshLara_Offline3D_Godot
+Environment : Node 26.4.0 · Godot 4.7.2 (mobile renderer) · AndroidHarness
+
+STATUS: three new bundles built, validated and packaged. NOT installed, NOT approved
+        and NOT verified in a host Code run.
+
+  Downloads performed : NONE (Q: no pack; Sonniss: no archive)
+  Extraction          : NONE
+  Godot import        : NONE
+  Gameplay / scenes   : NONE created
+  Production Step 1   : NOT STARTED
+  project.godot       : unchanged (7d9f27d639bacd4cc0cc657e3739ce0d1507fba95a19010763960fb537950156)
+
+================================================================================
+1. WHAT WAS BUILT
+================================================================================
+
+  A. himesh-quaternius-assets   connector · 5 MCP tools · MCP id himesh-quaternius
+  B. himesh-sonniss-audio       connector · 6 MCP tools · MCP id himesh-sonniss
+  C. himesh-external-asset-skills  skill-only · NO mcp block · 2 skills
+
+  All three: self-contained Node stdio servers using built-ins only, no npm
+  dependencies, no bundled binaries, newline-delimited JSON-RPC 2.0, stdout for
+  protocol and stderr for diagnostics.
+
+  Neither connector contains ANY network code. Verified statically (section J)
+  and by design: no fetch, no http/https/net/dns/tls require, no downloader.
+
+================================================================================
+2. EXACT FILE TREE
+================================================================================
+
+  tooling/androidharness-plugins/himesh-quaternius-assets/
+        2,530 B  README.md
+        4,063 B  instructions.md
+          964 B  plugin.json
+       32,005 B  server.js
+        4,348 B  skills/quaternius-assets/SKILL.md
+
+  tooling/androidharness-plugins/himesh-sonniss-audio/
+        2,826 B  README.md
+        4,170 B  instructions.md
+          985 B  plugin.json
+       31,792 B  server.js
+        4,104 B  skills/sonniss-audio/SKILL.md
+
+  tooling/androidharness-plugins/himesh-external-asset-skills/
+        1,931 B  README.md
+        3,152 B  instructions.md
+          774 B  plugin.json          (no "mcp" property)
+        9,383 B  skills/quaternius-assets/SKILL.md
+       10,195 B  skills/sonniss-audio/SKILL.md
+
+  Supporting tooling added (not part of any bundle, not packaged):
+        tooling/androidharness-plugins/package_external.py
+        tooling/androidharness-plugins/test-external.js
+
+  New provenance scaffolding in the project:
+        assets/external/quaternius/manifest.json
+        assets/external/sonniss/gdc2026/manifest.json
+
+================================================================================
+3. MCP DECLARATIONS — provider env inside the server block
+================================================================================
+
+  himesh-quaternius-assets/plugin.json
+    "mcp": {
+      "himesh-quaternius": {
+        "type": "local",
+        "command": ["node", "{plugin:root}/server.js"],
+        "env": { "QUATERNIUS_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot" },
+        "enabled": true
+      }
+    }
+
+  himesh-sonniss-audio/plugin.json
+    "mcp": {
+      "himesh-sonniss": {
+        "type": "local",
+        "command": ["node", "{plugin:root}/server.js"],
+        "env": { "SONNISS_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot" },
+        "enabled": true
+      }
+    }
+
+  himesh-external-asset-skills/plugin.json
+    — no "mcp" property at all. "skills": ["skills"], "instructions": ["instructions.md"].
+
+  No top-level "env" anywhere. Verified twice: by package_external.py env_checks()
+  (top-level env is rejected; the MCP server key set is checked against
+  {type, command, args, env, enabled, url, headers}) and by the official
+  harness.schema.json, where mcp -> additionalProperties declares `env` and the
+  declaration itself is additionalProperties:false.
+
+================================================================================
+4. EXACT TOOL INVENTORY AND ARGUMENT SCHEMAS
+================================================================================
+
+QUATERNIUS — 5 tools
+--------------------------------------------------------------------------
+quaternius_list_recommended_packs  { category? }
+    category : string (world | nature | farming | creatures | architecture)
+
+quaternius_get_pack_details        { page_url, title?, licence?, tier?, formats?, notes? }
+    page_url : string  REQUIRED, https, host must be quaternius.com / www.quaternius.com
+
+quaternius_get_download_handoff    { page_url }        page_url REQUIRED
+
+quaternius_record_pack             { page_url, pack_name, licence,
+                                     owner_confirmed_licence, owner_confirmed_free_tier,
+                                     tier_confirmation, licence_file_name?,
+                                     licence_file_path?, local_path?, formats?,
+                                     intended_use?, stage?, godot_import_evidence?,
+                                     scene_reference?, project_root? }
+    REQUIRED: page_url, pack_name, licence, owner_confirmed_licence,
+              owner_confirmed_free_tier, tier_confirmation
+    Both confirmation booleans must be exactly true.
+
+quaternius_record_manual_import    { page_url, pack_name, destination, confirm_import,
+                                     licence?, intended_use?, project_root? }
+    REQUIRED: page_url, pack_name, destination, confirm_import (exactly true)
+
+SONNISS — 6 tools
+--------------------------------------------------------------------------
+sonniss_list_gdc2026_parts         { include_storage_guidance? }
+
+sonniss_get_license_summary        { }        (no arguments)
+
+sonniss_get_tracklist_reference    { }        (no arguments)
+
+sonniss_record_downloaded_part     { part_number, local_archive_path, confirm_recorded,
+                                     expected_bytes?, expected_sha256?, source_url?,
+                                     project_root? }
+    REQUIRED: part_number (integer 1..5), local_archive_path, confirm_recorded (exactly true)
+
+sonniss_record_extracted_audio     { part_number, filename, local_path, confirm_recorded,
+                                     supplier?, category?, intended_use?, stage?,
+                                     godot_import_evidence?, scene_reference?, project_root? }
+    REQUIRED: part_number (integer 1..5), filename, local_path, confirm_recorded (exactly true)
+
+sonniss_list_local_assets          { include_files?, limit?, project_root? }
+    limit : integer 1..500 (default 200)
+
+  New connector tools total: 5 + 6 = 11.
+  Every tool has name + description + object inputSchema (asserted in test A).
+
+================================================================================
+5. EXACT SKILLS, NAMES AND SIZE
+================================================================================
+
+  Connector-bundled (concise, one each):
+    himesh-quaternius-assets : quaternius-assets   92 lines   520 words   4,348 B
+    himesh-sonniss-audio     : sonniss-audio       86 lines   510 words   4,104 B
+
+  Standalone skill-only plugin (detailed):
+    himesh-external-asset-skills : quaternius-assets  230 lines  1,282 words   9,383 B
+    himesh-external-asset-skills : sonniss-audio      246 lines  1,345 words  10,195 B
+
+  Fully qualified names:
+    himesh-quaternius-assets:quaternius-assets
+    himesh-sonniss-audio:sonniss-audio
+    himesh-external-asset-skills:quaternius-assets
+    himesh-external-asset-skills:sonniss-audio
+
+  All four have valid YAML frontmatter with a unique `name` and a `description`.
+  Frontmatter validity is checked by package.py skill_frontmatter_ok() and again
+  in test K.
+
+================================================================================
+6. FINAL ZIPs — sizes and SHA-256
+================================================================================
+
+  c0beffda40f93b399a00c1988c62ba5eb94fb31b6757ade927bed0d2811bef72
+      himesh-quaternius-assets.zip        15,459 B   5 entries
+
+  75b3491c8fd765164b0671b046d04c699f96c773a224956fb0b261d3562a9ae0
+      himesh-sonniss-audio.zip            15,882 B   5 entries
+
+  02efda88c5746b9feb997c1ac7cc33cc3ed256acdb6abc4df3e0c58afd0df0c5
+      himesh-external-asset-skills.zip    11,814 B   5 entries
+
+  Archive contents (plugin.json at ROOT in all three):
+    himesh-quaternius-assets.zip
+      plugin.json · instructions.md · README.md · server.js · skills/quaternius-assets/SKILL.md
+    himesh-sonniss-audio.zip
+      plugin.json · instructions.md · README.md · server.js · skills/sonniss-audio/SKILL.md
+    himesh-external-asset-skills.zip
+      plugin.json · instructions.md · README.md
+      · skills/quaternius-assets/SKILL.md · skills/sonniss-audio/SKILL.md
+
+  Integrity: `unzip -t` OK for all three.
+  Parity: byte-for-byte source ↔ archive comparison passed for all three.
+  Root check: exactly one root-level plugin.json in each archive.
+
+================================================================================
+7. TEST CLASSIFICATIONS AND RESULTS — 65 / 65 PASS
+================================================================================
+
+  Harness: tooling/androidharness-plugins/test-external.js
+  Method : spawns the real server.js over stdio against a throwaway sandbox
+           project root (creates its own project.godot) with the provider env var
+           set. Never touches the real project, never downloads.
+
+  A. Protocol (real local server process)                   6/6
+     initialize returns serverInfo + protocolVersion; tools/list returns 5 and 6
+     tools; every tool has name + description + object inputSchema.
+
+  B. Quaternius URL allow-list, no scraping                 8/8
+     Rejected: evil.example.com · quaternius.com.evil.example (lookalike) ·
+     http:// · credentials-in-URL.  Accepted official page returns
+     fetched=false, manual_verification_required, reason states no scraping.
+     Handoff returns direct_file_url=null. 5 packs + licence reminder.
+
+  C. Quaternius confirmation gate                           5/5
+     Refused without owner_confirmed_licence; refused with
+     owner_confirmed_free_tier=false; refused without an exact licence string.
+     Fully confirmed record accepted; manifest carries schema_version 1,
+     hash_verified=false, both confirmations true.
+
+  D. Path containment                                       7/7
+     ../ traversal rejected (both connectors) · absolute path rejected ·
+     confirm flags enforced · symlink escape rejected (destination itself and
+     entries inside) · part_number 9 rejected.
+
+  E. Corrupt / wrong-schema manifest                        3/3
+     Invalid JSON refused and the good manifest restored intact (entries
+     preserved). schema_version 99 refused. No silent overwrite.
+
+  F. Concurrency (manifest lock)                            2/2
+     5 concurrent record_pack calls → 5/5 distinct entries present, JSON still
+     valid, no lost update.
+
+  G. Sonniss parts / licence / track list                   7/7
+     Exactly five official part URLs, byte-exact · mirror deferred to the
+     official landing page, no mirror URL invented · no_download_note present ·
+     EULA v2.0 effective 2026-08-27 · ai_training_prohibited=true and an
+     explicit AI restriction string · standalone_redistribution_prohibited ·
+     tracklist_url=null (not fabricated) + landing page given.
+
+  H. Sonniss recording + ZIP validation                    13/13
+     HTML page saved as .zip refused (PK signature check) · real ZIP recorded ·
+     locally calculated SHA-256 matches the bytes written · hash_verified stays
+     false · mismatched expected_bytes refused · extracted audio recorded with
+     ai_training_prohibited + redistribution flag + eula_version ·
+     metadata_inferred=false · filename/disk mismatch refused · non-audio
+     extension refused · guessed supplier refused · list_local_assets leaks no
+     absolute path or traversal.
+
+  I. Env-based root resolution                              3/3
+     Both servers ran with cwd = /data/data/com.androidharness.app/files and NO
+     project_root argument, and still wrote into the sandbox root → resolution
+     came from QUATERNIUS_PROJECT_ROOT / SONNISS_PROJECT_ROOT. Banner on stderr
+     only. Negative control (isolated copy, no env): fails safely with
+     "Could not locate the Godot project root".
+
+  J. Static no-network / no-download                        4/4
+     No fetch(, no require('https'|'http'|'net'|'dns'|'tls'), no
+     http.request/https.request, no downloadFile, no createWriteStream, no
+     response piping — in either server.
+
+  K. Skill-only bundle                                      7/7
+     No mcp block · skills declared · exactly two skills · valid frontmatter on
+     both · 1,282 and 1,345 words (not stubs).
+
+  TOTAL: 65 checks, 65 PASS, 0 FAIL.
+  Machine-readable results: .harness-scratch/ext-test-results.json
+
+================================================================================
+8. LICENSING AND SAFEGUARDS
+================================================================================
+
+QUATERNIUS
+  · No documented public API; connector makes no network request at all.
+  · Per-pack licence only. Packs may be CC0 or QAL. No library-wide licence.
+  · Recording refuses unless owner_confirmed_licence === true AND
+    owner_confirmed_free_tier === true AND an exact licence string AND a
+    tier_confirmation are supplied.
+  · Free-subset vs paid Source-kit / Patreon distinction is surfaced on every
+    recommended pack and in the licence reminder.
+  · QAL: use/modify/incorporate into commercial products without attribution is
+    allowed; reselling or redistributing the assets as standalone assets or packs
+    is forbidden. Every record carries standalone_redistribution_prohibited:true.
+  · Every digest is locally calculated; hash_verified is always false with a
+    checksum_note. Never described as provider-verified.
+  · Stage gate: godot_imported requires godot_import_evidence;
+    integrated_in_game requires scene_reference.
+  · No claim that Quaternius created or endorses the game.
+
+SONNISS
+  · No downloader. 7.47GB+ bundle, five parts. The 100 MiB per-file and 250 MiB
+    per-process caps stand and are not bypassed.
+  · EULA v2.0, effective 27 August 2026, verified directly at
+    https://sonniss.com/gdc-bundle-license/ (not assumed from the brief).
+  · Grants: worldwide, non-exclusive, royalty-free; unlimited projects for life;
+    commercial use; modification; no attribution; synchronisation in games,
+    film, TV, video, podcasts, apps, interactive projects; finished projects may
+    be sold; team members may share files; seeding official Sonniss torrents.
+  · Prohibited: selling the effects "as they come"; distributing or sub-licensing
+    them AS sound effects in any library/pack/template/SDK; claiming authorship
+    of the original recording; training/developing/enhancing AI.
+  · AI TRAINING PROHIBITED — enforced as policy: no audio uploaded to any AI
+    service, no embeddings from sound, no AI recognition. Filenames and ordinary
+    metadata only. Every audio record carries ai_training_prohibited:true and
+    standalone_redistribution_prohibited:true with eula_version preserved.
+  · Supplier/category must come from the official track list; guessed values
+    ("unknown") are rejected and metadata_inferred is always false.
+  · Archives are checked for a real PK ZIP signature before recording.
+  · Never commit archives or WAVs to a public repository.
+
+SHARED
+  · Append-only manifests with explicit schema_version, atomic temp-file +
+    fsync + rename under a promise lock.
+  · Corrupt or wrong-schema manifests are refused, never overwritten.
+  · realpath containment; traversal, absolute paths and symlink escapes rejected.
+  · Explicit confirmation required on every write.
+  · Locally calculated SHA-256 only.
+
+================================================================================
+9. LIMITATIONS — stated plainly
+================================================================================
+
+  QUATERNIUS
+    Manual official handoff only. There is no API, and this connector will never
+    fetch a pack. A human must open the page, read the licence and price, and use
+    the site's Download control. Any expectation of automated retrieval is
+    unsupported.
+
+  SONNISS
+    Manual multi-gigabyte download only. The owner must download the 7.47GB+
+    bundle parts in a browser from https://gdc.sonniss.com/. No MCP tool
+    downloads an archive. The official Google Drive mirror and official torrent
+    are linked from that page; this integration does not know or store their
+    URLs and will not invent them.
+    The official track list is a Google Sheets document linked from the bundle
+    page. It was NOT visible in the page extract used for verification, so it is
+    deliberately NOT hardcoded: tracklist_url is null and the tool points to the
+    landing page instead.
+    The five primary part URLs were supplied by the brief and are returned
+    verbatim; they were not fetched or HEAD-probed during this build (doing so
+    would risk a large transfer), so their live availability is unconfirmed.
+
+  GENERAL
+    · No asset was downloaded, extracted, imported or integrated.
+    · No Godot import was performed; import_status remains unwritten.
+    · Host integration is NOT claimed (see §11).
+
+================================================================================
+10. OWNER INSTALLATION PLAN (documented only — not performed)
+================================================================================
+
+  1. Settings → Coding → Plugins → Add, one ZIP at a time, at PROJECT scope:
+       tooling/androidharness-plugins/exports/himesh-quaternius-assets.zip
+       tooling/androidharness-plugins/exports/himesh-sonniss-audio.zip
+       tooling/androidharness-plugins/exports/himesh-external-asset-skills.zip
+     Confirm version 1.0.0 in each review screen.
+  2. Approve ONLY the exact local command `node {plugin:root}/server.js` for each
+     of the two connectors, if AndroidHarness asks.
+  3. The skill-only plugin requests NO MCP approval.
+  4. Start a fresh Code run and confirm:
+       - 5 quaternius_* tools and 6 sonniss_* tools are visible (11 new),
+       - himesh-external-asset-skills:quaternius-assets and
+         himesh-external-asset-skills:sonniss-audio are discoverable,
+       - the two MCP processes show QUATERNIUS_PROJECT_ROOT and
+         SONNISS_PROJECT_ROOT in /proc/<pid>/environ.
+  5. Leave the existing four plugins and their project-root configuration
+     untouched.
+
+  Nothing was installed or approved on the owner's behalf in this pass.
+
+================================================================================
+11. HOST INTEGRATION — NOT VERIFIED
+================================================================================
+
+  These bundles are NOT installed. They are therefore NOT visible to the
+  AndroidHarness host, their tools are NOT attached to any run, and their skills
+  are NOT discoverable yet.
+
+  No claim of host integration is made. Verification requires the owner install
+  (§10) followed by a fresh Code run, using the same evidence standard as the
+  previous connector pass: live tool calls, skill_view loads and
+  /proc/<pid>/environ inspection.
+
+================================================================================
+12. CONFIRMATION — WHAT DID NOT CHANGE
+================================================================================
+
+  EXISTING FOUR PLUGINS — untouched (source trees not edited; archives
+  bit-identical to the baseline captured before this pass):
+
+    86fe0bc92c1aa024da1ca028fdb0895228275d2a0de1e2cfdc17612244b35f58  himesh-polyhaven-assets.zip
+    e6899c5badf1b59e0ce562b99b5617bf7e3b920436dbe4f566faa514c3bc355a  himesh-ambientcg-assets.zip
+    6500c85597f2f85be64898f1016b51c88fc9da8c09a96ee6c924f52b28090ae0  himesh-kenney-assets.zip
+    cf3bccc1b1d7eac6974db0871e9cbbff4432e2f7f7260b5cdaccfb860db75da5  himesh-asset-library-skills.zip
+
+  EXISTING ASSET MANIFESTS — byte-identical:
+    2677a9080aecee808058122f87c8bfdf9b70347852844fd663f88b8a5159e538  ambientcg/manifest.json
+    6877325834bb5d485f2d6d3971e0b82e5adc262ebb8b7e667deee6a4f3cc29b6  kenney/manifest.json
+    0380cdacf351d5e2f7ce64ba243cec4f1c7eb07f05aafdb44e523e640eb8a916  polyhaven/manifest.json
+
+  PROJECT SETTINGS — byte-identical:
+    7d9f27d639bacd4cc0cc657e3739ce0d1507fba95a19010763960fb537950156  project.godot
+
+  GAMEPLAY / PRODUCTION — none started:
+    · no .tscn, .gd, .tres or .cs file exists in the project (verified by find);
+    · no scene, script, gameplay, world content or import was created;
+    · Production Step 1 not started.
+
+  NOTHING DOWNLOADED: no Quaternius pack, no Sonniss part, no archive of any kind.
+  NOTHING EXTRACTED: no archive was opened for extraction.
+  NOTHING IMPORTED: no Godot import was run.
+
+================================================================================
+END OF REPORT
+================================================================================

@@ -1,0 +1,277 @@
+================================================================================
+HIMESH & LARA — THREE ASSET CONNECTOR PLUGINS: BUILD & TEST REPORT
+================================================================================
+
+Report date : 2026-12-10
+Agent       : DeepSeek V4.1 Flash 1017 (autonomous technical director)
+Scope       : Pre-production asset connectors only. Production Step 1 NOT started.
+Status      : 3 bundles built, 3 servers tested live, 29/30 checks passed,
+              1 check blocked by upstream policy. Installation awaits owner.
+
+================================================================================
+1. DELIVERABLE ZIP PATHS (exact)
+================================================================================
+
+  /storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-polyhaven-assets.zip
+    bytes=12401  sha256=868b3dca29b8ebeeb0155db8a5d5e43f54803264e95ba4ad384f8b53477740f9
+
+  /storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-ambientcg-assets.zip
+    bytes=12482  sha256=0019ee78afbde31f54f7dc694d579f16fc1f03be11e85fdd4caed5a52f0f2c6c
+
+  /storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-kenney-assets.zip
+    bytes=12565  sha256=0cc322f1d255c77f12d111395742dacc5b6928580e6ae6ccdd5cb63bafd0a4fb
+
+  Every ZIP verified with zipfile.testzip() -> OK.
+  Every ZIP has plugin.json at its ROOT (not nested in a folder):
+    polyhaven : ['README.md','instructions.md','plugin.json','server.js','skills/polyhaven-assets/SKILL.md']
+    ambientcg : ['README.md','instructions.md','plugin.json','server.js','skills/ambientcg-assets/SKILL.md']
+    kenney    : ['README.md','instructions.md','plugin.json','server.js','skills/kenney-assets/SKILL.md']
+
+  Three separate bundles. Nothing shared. Each installs independently.
+
+================================================================================
+2. HOST SCHEMA COMPLIANCE
+================================================================================
+
+  The AndroidHarness plugin schema was read from INSTALLED plugins on this device
+  (app-private plugin store), not assumed. Authoritative reference manifest:
+
+    /data/data/com.androidharness.app/files/plugins/packages/
+      be99b9ba-1485-426c-9599-f4a5115dc365/plugin.json   (cloudflare-flux-imagegen)
+
+  Allowed top-level keys observed across installed manifests:
+    author, description, format, homepage, instructions, mcp, name, notes,
+    skills, version
+
+  Each of the three manifests uses only:
+    name, version, description, format, author, homepage, instructions,
+    skills, mcp
+
+  Validation result: unknown fields = NONE (all three schema-valid).
+  format = "AndroidHarness" in all three.
+  MCP block form (verified against the real example):
+    "mcp": { "<server>": { "type": "local",
+                           "command": ["node","{plugin:root}/server.js"],
+                           "enabled": true } }
+  All three referenced server.js files exist in their bundles.
+
+================================================================================
+3. TEST RESULTS TABLE (required format)
+================================================================================
+
+  Provider  | Bundle | Installed | MCP running | Search | Metadata | Download | License | Remaining limitation
+  ----------+--------+-----------+-------------+--------+----------+----------+---------+---------------------
+  Poly Haven| Yes    | NO        | Yes (probe) | Pass   | Pass     | PASS     | Yes     | Not installed; API credit required
+  ambientCG | Yes    | NO        | Yes (probe) | Pass   | Pass     | PASS     | Yes     | Not installed; no API-published hash
+  Kenney    | Yes    | NO        | Yes (probe) | Pass*  | Pass*    | BLOCKED  | Yes     | No API; robots.txt forbids /assets/
+
+  "Installed" = NO for all three. Installation, enabling and MCP server approval
+  are owner actions in AndroidHarness and were NOT performed by the agent.
+  "MCP running" = the real server process was spawned and completed the JSON-RPC
+  handshake; it was not launched by the host application.
+
+  Totals: 29 passed, 0 failed, 1 blocked by policy (30 checks).
+
+  * Kenney "search" and "metadata" pass in the sense that the tools behave
+    correctly and honestly: they return official catalogue URLs and
+    manual-verification records. They do not return scraped result sets,
+    because scraping would violate kenney.nl/robots.txt.
+
+================================================================================
+4. PROTOCOL CONFORMANCE (all three servers)
+================================================================================
+
+  - initialize -> protocolVersion "2024-11-05", capabilities.tools,
+    serverInfo.name matches the plugin id.
+  - notifications/initialized accepted with no response.
+  - tools/list -> provider-prefixed tools only: 5 / 6 / 5.
+  - tools/call -> content[0].type="text" with JSON; isError=true on failure.
+  - Unknown method -> -32601; malformed JSON -> -32700.
+  - stdout carries JSON-RPC only; all diagnostics on stderr (verified: the probe
+    reported zero non-JSON lines on stdout).
+  - Transport: newline-delimited JSON over stdio. No SDK, no npm dependencies.
+
+================================================================================
+5. LIVE DOWNLOAD EVIDENCE
+================================================================================
+
+  POLY HAVEN  (real file written)
+    API search       : 3 hits for "wood" in textures
+    asset            : yellow_plaster_02 ("Yellow Plaster 02")
+    variants offered : 96
+    downloaded       : assets/external/polyhaven/textures/yellow_plaster_02/
+                       yellow_plaster_02_Diffuse_1k.jpg
+    bytes            : 647,343
+    md5 expected     : 633b0c9fb1c6511fb20444278c9a4666  (from API)
+    md5 actual       : 633b0c9fb1c6511fb20444278c9a4666
+    hash verified    : TRUE (compared against the provider-published hash)
+
+  AMBIENTCG  (real file written)
+    API search       : 3 of 334 matches for "wood"
+    asset            : Wood099 ("Wood 099")
+    variants offered : 8
+    downloaded       : assets/external/ambientcg/materials/Wood099/
+                       Wood099_1K-JPG.zip
+    bytes            : 2,906,408
+    sha256           : 0079225aac7c93679f1a263a79f1d698c15069cea6e5898a262a489083eb7558
+    hash verified    : FALSE — ambientCG publishes no per-file hash; SHA-256
+                       recorded for provenance and the manifest says so.
+    also verified    : /categories (224 entries), /collections (15 entries)
+
+  KENNEY  (no file downloaded)
+    BLOCKED BY POLICY. See section 6.
+
+  Guard tests that also passed:
+    - ../ and ../../../ destinations rejected (path traversal guard)
+    - download without confirm_download=true rejected
+    - non-kenney host rejected (example.com)
+    - paid All-in-1 bundle refused by name and URL
+    - destination already exists -> refused without overwrite=true
+
+  Manifests written (real files):
+    assets/external/polyhaven/manifest.json
+    assets/external/ambientcg/manifest.json
+    assets/external/kenney/manifest.json
+
+================================================================================
+6. THE KENNEY LIMITATION — STATED PLAINLY
+================================================================================
+
+  Kenney publishes NO public API. This was verified rather than assumed.
+
+  https://kenney.nl/robots.txt (fetched 2026-12-10) contains:
+
+      User-agent: GPTBot        Disallow: /
+      User-agent: ChatGPT-User  Disallow: /
+      User-agent: ClaudeBot     Disallow: /
+      User-agent: CCBot         Disallow: /
+      User-agent: PerplexityBot Disallow: /
+      User-agent: *             Disallow: /assets/
+                                Disallow: /downloads/
+                                Disallow: /files/
+
+  Therefore the plugin does NOT crawl, scrape or parse the catalogue. Any tool
+  that "searches Kenney" by fetching pages would break published terms.
+
+  What was built instead (the spec's sanctioned fallback):
+    - kenney_search_packs      -> returns official catalogue URL + browsing hint
+    - kenney_get_pack_details  -> records owner-observed facts, fetched=false
+    - kenney_get_download_link -> explains manual handoff, never constructs a URL
+    - kenney_download_pack     -> downloads ONLY from an explicit kenney.nl URL
+                                  the owner copied from a browser; all guards active
+    - kenney_record_license    -> licence/provenance record without downloading
+
+  HONEST STATUS: catalogue discovery = connected; download capability =
+  "manual official-link handoff required". The downloader is implemented and its
+  guards are proven by rejection tests, but it was NOT exercised against a real
+  Kenney URL, because obtaining one automatically is disallowed.
+
+================================================================================
+7. DESIGN DECISIONS WORTH RECORDING
+================================================================================
+
+  No dependencies. The plugin manager does not install server dependencies, so
+  every server uses only Node built-ins + global fetch (Node 18+; tested 26.4.0).
+  No npm install, no lifecycle scripts, no bundled binaries.
+
+  Destination containment. Each server resolves <project>/assets/external/
+  <provider>/, creates it, then validates the requested path with path.resolve +
+  a realpath check against that folder. Absolute paths, ../ traversal and symlink
+  escapes are rejected. Project root is discovered by walking up to project.godot,
+  overridable with POLYHAVEN_/AMBIENTCG_/KENNEY_PROJECT_ROOT.
+
+  Download mechanics. 100 MiB per-file cap (a larger max_bytes is refused, not
+  clamped), 250 MiB per-run cap, .part temp file, atomic rename, HTML/JSON
+  error-page detection, no overwrite without a flag, no unbounded retries.
+
+  Android quirk discovered (important for future tooling): on this platform
+  process.execPath is /apex/com.android.runtime/bin/linker64, NOT node. Spawning
+  process.execPath yields an immediate EPIPE. The probe resolves the real binary
+  via process.argv0. Any future Node-spawning tool must do the same.
+
+  Host tool naming. MCP tools are exposed as mcp__<server>__<tool>, so the
+  provider prefixes (polyhaven_/ambientcg_/kenney_) keep names unique and the
+  three servers never collide.
+
+================================================================================
+8. FILES CREATED
+================================================================================
+
+  Bundles (source of truth, keep in version control)
+    tooling/androidharness-plugins/himesh-polyhaven-assets/{plugin.json,
+      instructions.md, server.js, README.md, skills/polyhaven-assets/SKILL.md}
+    tooling/androidharness-plugins/himesh-ambientcg-assets/{plugin.json,
+      instructions.md, server.js, README.md, skills/ambientcg-assets/SKILL.md}
+    tooling/androidharness-plugins/himesh-kenney-assets/{plugin.json,
+      instructions.md, server.js, README.md, skills/kenney-assets/SKILL.md}
+
+  Install bundles
+    tooling/androidharness-plugins/exports/*.zip               (3 files)
+
+  Documentation
+    tooling/androidharness-plugins/installation/INSTALLATION_GUIDE.md
+    tooling/androidharness-plugins/installation/CONNECTOR_TEST_REPORT.md
+    tooling/androidharness-plugins/installation/SECURITY_AND_LICENSE_POLICY.md
+    tooling/androidharness-plugins/installation/ASSET_MANIFEST_SCHEMA.md
+
+  Test harness
+    tooling/androidharness-plugins/test-mcp.js        (live probe, node test-mcp.js all)
+    tooling/androidharness-plugins/test-results.json  (machine-readable results)
+
+  Test artifacts inside the project (small, deliberate, listed for transparency)
+    assets/external/polyhaven/textures/yellow_plaster_02/yellow_plaster_02_Diffuse_1k.jpg
+    assets/external/polyhaven/manifest.json
+    assets/external/ambientcg/materials/Wood099/Wood099_1K-JPG.zip
+    assets/external/ambientcg/manifest.json
+    assets/external/kenney/manifest.json
+
+  NOT modified: project.godot, icon.svg, .godot/, .gitignore, .gitattributes,
+  documentation/*. No game scenes, no gameplay code, no Godot addons/.
+
+================================================================================
+9. REMAINING OWNER ACTIONS
+================================================================================
+
+  1. Install each bundle at PROJECT scope:
+       Settings -> Coding -> Plugins -> Add/Discover
+       -> choose tooling/androidharness-plugins/exports/<bundle>.zip
+       -> review contents -> enable
+       -> approve the exact command: node {plugin:root}/server.js
+     Approve nothing else. Repeat per plugin; approvals are per plugin.
+
+  2. Then ask the agent to verify the tools in a fresh Code run (mcp__himesh-*
+     tools should appear).
+
+  3. Kenney: when a free pack is wanted, browse https://kenney.nl/assets, copy
+     the official download link, and supply it with confirm_download=true.
+
+  No other approval is required. No account, key or payment is involved for any
+  of the three providers.
+
+================================================================================
+10. CONFIRMATION
+================================================================================
+
+  PRODUCTION STEP 1 HAS NOT STARTED.
+
+  No game scenes, scripts, gameplay systems or world content were created. The
+  old Three.js/Fable project was not accessed. No plugin was installed into
+  AndroidHarness. No packages were installed. No commit was made.
+
+  Requirements met:
+    [x] Three independent bundles, each with plugin.json, instructions, skill,
+        self-contained server and README
+    [x] Manifests validated against the real installed-plugin schema
+    [x] Official APIs only (Poly Haven, ambientCG v3); no invented endpoints
+    [x] Kenney handled honestly — no invented API, robots.txt respected
+    [x] No server dependencies; Node built-ins + fetch only
+    [x] Restricted destinations inside this project
+    [x] Licence/provenance manifest per provider + documented schema
+    [x] Search, metadata and one small real download tested per provider
+        (Kenney download blocked by policy and reported as such)
+    [x] Three separate ZIPs, plugin.json at root, integrity verified
+    [ ] Installed and enabled in AndroidHarness   (owner action)
+
+================================================================================
+END OF REPORT
+================================================================================

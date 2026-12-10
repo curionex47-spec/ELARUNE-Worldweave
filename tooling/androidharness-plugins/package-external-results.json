@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-10T19:57:54.772988Z",
+  "bundles": [
+    {
+      "bundle": "himesh-quaternius-assets",
+      "name": "himesh-quaternius-assets",
+      "version": "1.0.1",
+      "has_mcp": true,
+      "skills": [
+        "skills/quaternius-assets/SKILL.md"
+      ],
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-quaternius-assets.zip",
+      "bytes": 15498,
+      "entries": 5,
+      "sha256": "6fd7411632dacf171df8fda06ff268ca2e7bce71759fb4617b9d925023e5fa44",
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "server.js",
+        "skills/quaternius-assets/SKILL.md"
+      ],
+      "problems": []
+    },
+    {
+      "bundle": "himesh-sonniss-audio",
+      "name": "himesh-sonniss-audio",
+      "version": "1.0.1",
+      "has_mcp": true,
+      "skills": [
+        "skills/sonniss-audio/SKILL.md"
+      ],
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-sonniss-audio.zip",
+      "bytes": 15918,
+      "entries": 5,
+      "sha256": "4d2f32ad20da63426eea13b28c628e03cdf7bcd11993444d65619323cb230901",
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "server.js",
+        "skills/sonniss-audio/SKILL.md"
+      ],
+      "problems": []
+    },
+    {
+      "bundle": "himesh-external-asset-skills",
+      "name": "himesh-external-asset-skills",
+      "version": "1.0.1",
+      "has_mcp": false,
+      "skills": [
+        "skills/quaternius-assets/SKILL.md",
+        "skills/sonniss-audio/SKILL.md"
+      ],
+      "zip": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot/tooling/androidharness-plugins/exports/himesh-external-asset-skills.zip",
+      "bytes": 11868,
+      "entries": 5,
+      "sha256": "59991f95648dd6913ded68dff4212612583e08f15f0f57da394a307fb63250d6",
+      "file_list": [
+        "README.md",
+        "instructions.md",
+        "plugin.json",
+        "skills/quaternius-assets/SKILL.md",
+        "skills/sonniss-audio/SKILL.md"
+      ],
+      "problems": []
+    }
+  ]
+}

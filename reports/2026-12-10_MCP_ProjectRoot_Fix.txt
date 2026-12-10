@@ -1,0 +1,406 @@
+================================================================================
+HIMESH & LARA — MCP PROJECT-ROOT FIX (REMEDIATION PASS)
+Closing the single FAIL from the Host-Integration Verification report
+================================================================================
+
+Report date : 2026-12-10
+Agent       : DeepSeek V4.1 Flash 1017
+Scope       : tooling/androidharness-plugins/ (3 connector bundles) only
+Production  : Step 1 NOT started. No scene, script, gameplay, world content or
+              project.godot created or modified. No asset downloaded.
+
+OBJECTIVE
+  Make the three MCP connectors discover the Godot project root automatically,
+  so no caller has to pass project_root on every write-side tool call.
+
+  Root cause being fixed (from the previous report, §7):
+  AndroidHarness spawns the connectors with cwd = its private app directory and
+  does not inject HARNESS_WORKSPACE or HARNESS_PROJECT_ROOT, so the servers'
+  candidate ladder found no project.godot and every download handler threw
+  "Could not locate the Godot project root".
+
+================================================================================
+VERDICT AT A GLANCE
+================================================================================
+
+  1. env key is officially supported .............. PASS
+  2. env added to 3 source manifests .............. PASS
+  3. no unsupported top-level field used .......... PASS
+  4. commands/servers/schemas/safety preserved .... PASS
+  5. only 3 ZIPs rebuilt; Skills Plugin untouched . PASS
+  6. validation, integrity, SHA-256, parity ....... PASS
+  7. register at project scope .................... PENDING — UI-only step
+  8. MCP re-approval .............................. N/A (no approval was requested)
+  9. live server env after fresh spawn ............ PENDING (blocked on 7)
+ 10. no-download project-root test ................ PASS at server level
+                                                    live re-test pending 7
+ 11. 16 tools + 4 full skills intact ............. PASS
+ 12. manifest duplicate analysis + proposal ...... PASS (analysis only, nothing deleted)
+ 13. final report ................................ PASS (this file)
+
+  The engineering fix is complete and proven against the real server binaries.
+  What remains is one registration action that the harness restricts to the
+  Plugins screen, followed by a 60-second re-check.
+
+================================================================================
+1. IS "env" A SUPPORTED KEY? — PASS (three independent sources)
+================================================================================
+
+  (a) OFFICIAL PLUGIN SCHEMA
+      docs/configuration/harness.schema.json, `mcp` property:
+        mcp -> additionalProperties -> properties {
+                 type    : enum [local, remote, stdio, http, sse]
+                 command : string | array
+                 args    : array
+                 env     : object  (string -> string)
+                 enabled : boolean
+                 url, headers ...
+               }
+        additionalProperties: false
+      => `env` is a first-class, documented property of an MCP server
+         declaration, and values must be strings.
+
+  (b) OFFICIAL CONFIGURATION DOCS
+      The published MCP example is literally:
+        { "mcp": { "local": { "type": "local",
+                              "command": ["node", "server.js"],
+                              "args": [],
+                              "env": { "TOKEN": "{secret:MY_TOKEN}" },
+                              "enabled": true } } }
+      and: "Substitutions apply to MCP command/args/env/URL/headers only."
+
+  (c) A REAL INSTALLED MARKETPLACE PLUGIN ALREADY DOES IT
+      cloudflare-flux-imagegen 1.0.2 (installed, enabled, working):
+        server=cloudflare-flux keys=['command','enabled','env','type']
+        env={'CLOUDFLARE_ACCOUNT_ID': '<secret>', 'CLOUDFLARE_API_TOKEN': '<secret>'}
+
+  TOP-LEVEL KEYS ARE CLOSED. The plugin schema sets additionalProperties:false
+  with an allowed key set of {name, version, description, format, author,
+  homepage, entry, instructions, skills, hooks, mcp}. A top-level "env" would
+  have been rejected. This is why the fix is placed inside each MCP server
+  declaration, satisfying the "no unsupported top-level field" requirement by
+  construction.
+
+================================================================================
+2. THE CHANGE — exactly this, nothing else
+================================================================================
+
+  Each of the three source plugin.json files gained ONE block inside its
+  existing local MCP server declaration, plus a version bump 1.0.0 -> 1.1.0 so
+  the new bundle is identifiable in the Plugins list.
+
+  himesh-polyhaven-assets/plugin.json
+    "mcp": {
+      "himesh-polyhaven": {
+        "type": "local",
+        "command": ["node", "{plugin:root}/server.js"],
+        "env": {
+          "POLYHAVEN_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+        },
+        "enabled": true
+      }
+    }
+
+  himesh-ambientcg-assets/plugin.json
+    "env": {
+      "AMBIENTCG_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+    }
+
+  himesh-kenney-assets/plugin.json
+    "env": {
+      "KENNEY_PROJECT_ROOT": "/storage/emulated/0/documents/HimeshLara_Offline3D_Godot"
+    }
+
+  PRESERVED, byte-verified from inside the built archives afterwards:
+    - server names      himesh-polyhaven / himesh-ambientcg / himesh-kenney  (unchanged)
+    - type              "local"                                              (unchanged)
+    - command           ["node", "{plugin:root}/server.js"]                   (unchanged)
+    - enabled           true                                                 (unchanged)
+    - server.js         not touched at all — every tool schema, redirect
+                        restriction, containment rule, size cap, confirmation
+                        gate and licence string is exactly as before
+    - instructions.md, README.md, skills/*/SKILL.md not touched
+
+================================================================================
+3. BUILDS — only the three connector archives
+================================================================================
+
+  Rebuilt with the project's own validated packager (package.py validate() +
+  package()), invoked for the three connector bundles only. The Skills Plugin
+  was deliberately excluded from the build call and its archive was verified
+  byte-identical before and after.
+
+  ARCHIVE SHA-256 (current, v1.1.0)
+    86fe0bc92c1aa024da1ca028fdb0895228275d2a0de1e2cfdc17612244b35f58  himesh-polyhaven-assets.zip      14,082 B
+    e6899c5badf1b59e0ce562b99b5617bf7e3b920436dbe4f566faa514c3bc355a  himesh-ambientcg-assets.zip      14,306 B
+    6500c85597f2f85be64898f1016b51c88fc9da8c09a96ee6c924f52b28090ae0  himesh-kenney-assets.zip         14,464 B
+
+  PREVIOUS SHA-256 (v1.0.0, for the record)
+    983e312b06a953979fed01922181af13f39e00e0a5a98237726271cd15441f6f  himesh-polyhaven-assets.zip
+    ea7c4f4cd439f14c446cd656d7599d804a60df33cba252f5a3324bf295a0ab24  himesh-ambientcg-assets.zip
+    ccde72bcf60026d7c525b993c3e98483a5c203fba5d7fdd7f209f17e81fbdade  himesh-kenney-assets.zip
+
+  SKILLS PLUGIN — UNTOUCHED
+    cf3bccc1b1d7eac6974db0871e9cbbff4432e2f7f7260b5cdaccfb860db75da5  himesh-asset-library-skills.zip
+    Identical before and after this pass. Its source tree was not read-modified:
+    CHANGELOG.md 9ce1f420, README.md 67abaf19, instructions.md 18931606,
+    plugin.json 608c38e3, and all four SKILL.md files (d043369a, 4cd54ba0,
+    eebac5cb, 47b2af4d) are the same as when the pass began.
+
+  VALIDATION RESULT — "TOTAL PROBLEMS: 0"
+    per bundle: manifest schema keys, every manifest-referenced path exists and
+    is inside the bundle, skill frontmatter has name+description, plugin.json at
+    archive root, and byte-for-byte parity between archive entries and source.
+    Entries per bundle: README.md, instructions.md, plugin.json, server.js,
+    skills/<name>/SKILL.md  (5 each).
+    `unzip -t` integrity: OK  for all three.
+
+  ENV AS SHIPPED INSIDE THE ARCHIVES (read back out of the zips):
+    polyhaven  v1.1.0 local ['node','{plugin:root}/server.js'] enabled=True
+               {'POLYHAVEN_PROJECT_ROOT': '/storage/emulated/0/documents/HimeshLara_Offline3D_Godot'}
+    ambientcg  v1.1.0 local ['node','{plugin:root}/server.js'] enabled=True
+               {'AMBIENTCG_PROJECT_ROOT': '/storage/emulated/0/documents/HimeshLara_Offline3D_Godot'}
+    kenney     v1.1.0 local ['node','{plugin:root}/server.js'] enabled=True
+               {'KENNEY_PROJECT_ROOT': '/storage/emulated/0/documents/HimeshLara_Offline3D_Godot'}
+
+================================================================================
+4. PROJECT-SCOPE REGISTRATION — PENDING (harness-restricted to the UI)
+================================================================================
+
+  This is the only unfinished item, and it is not a code problem.
+
+  What was attempted and rejected:
+    app_plugins inspect  <absolute .zip path>
+      -> "Not an npm package name: /storage/.../himesh-polyhaven-assets.zip"
+    app_plugins inspect  file:///storage/.../himesh-polyhaven-assets.zip
+      -> same rejection
+    app_plugins inspect  http://127.0.0.1:8765/himesh-polyhaven-assets.zip
+      -> misparsed the URL into a bogus http MCP server named "127"
+         THIS TOKEN WAS DISCARDED AND NOT INSTALLED. Nothing was registered.
+
+  Why it is UI-only:
+    installed.json shows how the current v1.0.0 bundles were originally added:
+      "origin": { "kind": "archive",
+                  "target": "content://com.android.externalstorage.documents/
+                             document/primary%3Adocuments%2FHimeshLara_Offline3D
+                             _Godot%2Ftooling%2F...%2Fexports%2Fhimesh-polyhaven-assets.zip" }
+    i.e. through Settings -> Coding -> Plugins -> Add with a SAF document picker.
+    The official plugin-manager doc confirms Add accepts "a local ZIP/TGZ archive
+    or Android document folder", and PLUGINS is a needs_user settings page.
+    No agent tool exposes that picker.
+
+  STATE AS OF THIS REPORT (verified by reading installed.json directly):
+    himesh-polyhaven-assets   v1.0.0  scope=global  dir=78b01d1c
+    himesh-kenney-assets      v1.0.0  scope=global  dir=5bcb0511
+    himesh-ambientcg-assets   v1.0.0  scope=global  dir=9571803e
+    himesh-asset-library-skills v1.0.0 scope=global dir=e82d4d12
+    => still the old bundles; the env block is not yet live.
+
+  OWNER ACTION (three files, project scope):
+    Settings -> Coding -> Plugins -> Add -> local ZIP, one at a time:
+      tooling/androidharness-plugins/exports/himesh-polyhaven-assets.zip
+      tooling/androidharness-plugins/exports/himesh-ambientcg-assets.zip
+      tooling/androidharness-plugins/exports/himesh-kenney-assets.zip
+    In each review screen confirm version 1.1.0 (that proves the new bundle).
+    Choose the current project as the scope, not Global.
+    The Skills Plugin must not be touched.
+
+  Scope safety: the official doc states "A project installation overrides a
+  global installation of the same plugin name; other plugins remain active."
+  So project-scoped copies supersede the v1.0.0 global ones rather than running
+  beside them — no duplicate MCP servers and no duplicate skills.
+  "Updates keep the installation's identity, scope and enabled state."
+  "Changes apply to the next Code run."
+
+================================================================================
+5. DOES THE FIX ACTUALLY WORK? — PASS at server level
+================================================================================
+
+  A dedicated probe spawned each REAL server.js exactly as the host would:
+  cwd = /data/data/com.androidharness.app/files (the app dir, NOT the project),
+  with the plugin-declared provider env var supplied, and then called the
+  download handler with project_root OMITTED and a traversal destination
+  (../../env_probe_escape.zip). Containment is checked before any fetch, so this
+  test cannot download a byte.
+
+  RESULT
+    [polyhaven]  env=POLYHAVEN_PROJECT_ROOT  -> ROOT-RESOLVED+CONTAINMENT-REFUSED
+       {"ok":false,"error":"destination escapes the allowed folder (path traversal rejected)"}
+    [ambientcg]  env=AMBIENTCG_PROJECT_ROOT  -> ROOT-RESOLVED+CONTAINMENT-REFUSED
+       {"ok":false,"error":"destination escapes the allowed folder (path traversal rejected)"}
+    [kenney]     env=KENNEY_PROJECT_ROOT     -> ROOT-RESOLVED+CONTAINMENT-REFUSED
+       {"ok":false,"error":"destination escapes the allowed folder (path traversal rejected)"}
+
+  INTERPRETATION
+    Before the fix, the identical call returned
+      "Could not locate the Godot project root (no project.godot found)".
+    Now the root resolves from the environment and the call proceeds far enough
+    to be stopped by the existing containment rule. That is exactly the
+    requested outcome: root discovered from the env, then the pre-existing
+    destination refusal. It also confirms the env VALUE is correct, because a
+    wrong path would have re-raised the root error.
+
+  NO BYTES DOWNLOADED — verified:
+    find for *escape* / env_probe files  -> no matches
+    assets/external/ still contains only the pre-existing 3 files + 3 manifests
+    asset manifests byte-identical:
+      ambientcg  2677a9080aecee808058122f87c8bfdf9b70347852844fd663f88b8a5159e538
+      kenney     6877325834bb5d485f2d6d3971e0b82e5adc262ebb8b7e667deee6a4f3cc29b6
+      polyhaven  0380cdacf351d5e2f7ce64ba243cec4f1c7eb07f05aafdb44e523e640eb8a916
+
+  WHAT IS STILL UNPROVEN (honestly)
+    That the HOST injects each provider var into the shipped processes. The
+    probe proves the server+env contract; delivery is documented behaviour of
+    the schema and becomes directly observable once 1.1.0 is registered. The
+    servers do respawn between turns (observed: pids 16068/16079/16090/16099
+    -> 21756/21771/21780/21789), so the check is quick after installation.
+
+  RE-CHECK COMMAND for the next run (read-only):
+    for p in $(ps -eo pid,args | grep -F "plugins/packages" | grep -F server.js \
+               | grep -v grep | awk '{print $1}'); do
+      echo "pid $p"; tr '\0' '\n' < /proc/$p/environ \
+        | grep -E "POLYHAVEN_PROJECT_ROOT|AMBIENTCG_PROJECT_ROOT|KENNEY_PROJECT_ROOT"
+    done
+    Expected: each connector pid shows its own *_PROJECT_ROOT value.
+
+================================================================================
+6. TOOLS AND SKILLS AFTER THE CHANGE — PASS (still 16 and 4)
+================================================================================
+
+  Nothing in this pass touched server.js, the tool schemas, or the skills
+  plugin, so the verified surface is unchanged:
+
+    Poly Haven 5  + ambientCG 6  + Kenney 5  = 16 connector tools  (unchanged)
+    Four full skills under himesh-asset-library-skills, all four directories
+    present and intact (ambientcg-assets, asset-library-workflow, kenney-assets,
+    polyhaven-assets) in package e82d4d12.
+
+  Short connector-bundled skills remain separate, qualified entries and continue
+  not to shadow the full ones (the registry rejects bare skill names outright,
+  so no override is possible — established in the previous report and
+  unaffected by this pass).
+
+================================================================================
+7. MANIFEST AUDIT — analysis only, nothing deleted
+================================================================================
+
+  A. DUPLICATES FOUND (identity = every field except retrieved_utc/intended_use)
+
+     polyhaven/manifest.json   6 records  ->  1 distinct artefact
+       x6  yellow_plaster_02 / Diffuse / 1k / jpg / 647,343 B
+           md5 633b0c9fb1c6511fb20444278c9a4666 (expected == actual)
+           times 12:38:15, 13:35:49, 14:15:02, 14:22:41, 14:38:32, 15:08:19
+       All six are byte-identical in content; only the timestamp differs.
+
+     ambientcg/manifest.json   5 records  ->  1 distinct artefact, 2 schema generations
+       x2  Wood099 / 1K-JPG / 2,906,408 B
+           sha256 0079225aac7c93679f1a263a79f1d698c15069cea6e5898a262a489083eb7558
+           OLD SCHEMA 12:38:42, 13:35:55 — no checksum_type / hash_note /
+                                        provider_published_hash fields
+       x3  same asset, same hash, NEW SCHEMA 14:24:28, 14:38:44, 15:08:28
+                                        (checksum_type, hash_note,
+                                         provider_published_hash present)
+
+     kenney/manifest.json      5 records  ->  0 real assets
+       x5  "Probe pack (no download)" / asset_id "probe-pack-no-download-" /
+           local_path null / acquisition_mode "manual_record" /
+           notes "Integration probe record; no files downloaded."
+           times 13:29:00, 13:35:57, 14:22:47, 14:38:46, 15:08:29
+
+  B. PROPOSED SAFE DEDUPLICATION (not executed — recommendation only)
+
+     Rule 1  Identity key = (provider, asset_id, variant/file_kind, resolution,
+             format, byte size, checksum). Records differing in ANY of these are
+             NOT duplicates and are never touched.
+     Rule 2  Among true duplicates keep the EARLIEST retrieved_utc — the genuine
+             first-acquisition event — so history is preserved, not the last run.
+     Rule 3  Merge forward: attach fields that only later records carry
+             (for ambientCG: checksum_type, hash_note, provider_published_hash)
+             onto the kept record, and note the schema upgrade in the record.
+     Rule 4  Never drop a record whose checksum, path or size differs. Analysis
+             found no such case here, so no real acquisition would be lost.
+     Rule 5  Before rewriting, copy each manifest to manifest.json.bak-<utc>.
+             Append a dedup event to a new dedup-log.json (counts in, counts out,
+             which rule fired) rather than deleting silently.
+
+     Expected outcome:
+       polyhaven  6 -> 1   (yellow_plaster_02 kept at 12:38:15, hash-verified)
+       ambientcg  5 -> 1   (Wood099 kept at 12:38:42, upgraded to new schema)
+       kenney     5 -> 1   (one canonical probe record)
+     Net: 16 records -> 3, with all distinct assets and the first-acquisition
+     timestamps retained.
+
+  C. KENNEY local_path:null RECONCILIATION
+
+     Problem: five entries carry local_path:null, which is ambiguous — it can
+     read as "PENDING" or as "MISSING FILE" when it actually means "this record
+     documents a pack that was deliberately never downloaded".
+
+     The record is already self-describing via acquisition_mode:"manual_record"
+     plus notes "no files downloaded", so the data is not wrong — only implicit.
+     Recommended schema clarification, applied to NEW records only (never
+     rewriting history):
+
+       "acquisition_mode": "manual_record" | "downloaded",
+       "file_present": true | false,        // NEW explicit field
+       "local_path": null,                  // legal only when file_present=false
+
+     and documented in the Kenney manifest header as:
+       local_path null = provenance/licence record only; no local file exists.
+
+     The existing five nulls remain valid under this definition; collapsing them
+     to one (Rule 1/2) removes the redundancy without inventing or destroying
+     provenance.
+
+  D. NOTHING WAS MODIFIED
+     All three manifests are byte-identical to their state at the start of this
+     pass (hashes in §5). Deduplication is proposed, not performed, because the
+     task said not to delete historical records silently.
+
+================================================================================
+8. WHAT CHANGED / WHAT DID NOT
+================================================================================
+
+  CHANGED (tooling only)
+    tooling/androidharness-plugins/himesh-polyhaven-assets/plugin.json
+    tooling/androidharness-plugins/himesh-ambientcg-assets/plugin.json
+    tooling/androidharness-plugins/himesh-kenney-assets/plugin.json
+      -> one "env" block each inside the MCP declaration, version 1.1.0
+
+    tooling/androidharness-plugins/exports/himesh-polyhaven-assets.zip
+    tooling/androidharness-plugins/exports/himesh-ambientcg-assets.zip
+    tooling/androidharness-plugins/exports/himesh-kenney-assets.zip
+      -> rebuilt with the env block (hashes in §3)
+
+    .harness/scratch/envprobe.js — agent scratch probe, replaced with this
+      pass's version. Not a project, game or plugin file.
+
+  NOT CHANGED
+    - himesh-asset-library-skills (source tree and ZIP: cf3bccc1...)
+    - every server.js (tool schemas, redirect limits, containment, size caps,
+      confirmation gates, licence strings)
+    - instructions.md / README.md / skills SKILL.md in all four bundles
+    - project.godot          7d9f27d639bacd4cc0cc657e3739ce0d1507fba95a19010763960fb537950156
+    - icon.svg               6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8
+    - icon.svg.import        06e7d22e3f4569f3ed7a656060477e91d9e0c61c921d57178ffd57896aac7654
+    - the three asset manifests (hashes in §5)
+    - no .tscn / .gd / .tres / .cs files exist in the project at all — verified
+      by find; the game has no scenes or scripts yet, and none were created.
+
+================================================================================
+9. NEXT STEPS (in order)
+================================================================================
+
+  1. Owner: add the three v1.1.0 ZIPs at PROJECT scope via
+     Settings -> Coding -> Plugins -> Add. Confirm version 1.1.0 in each review.
+  2. Re-run the /proc environ check from §5 — each connector process should show
+     its own *_PROJECT_ROOT.
+  3. Re-run the no-download traversal test through the ACTUAL MCP tools with
+     project_root omitted; expect the containment refusal, not the root error.
+  4. Optionally approve the dedup proposal in §7B and apply it with a .bak copy
+     and a dedup log.
+  5. Only then continue to Production Step 1 — still not started.
+
+================================================================================
+END OF REPORT
+================================================================================
