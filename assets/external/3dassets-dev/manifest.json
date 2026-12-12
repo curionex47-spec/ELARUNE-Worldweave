@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "provider": "3dassets-dev",
+  "generated_by": "ELARUNE Step 1 execution run 2026-12-12",
+  "provider_terms": "3DAssets.dev publishes all catalogue models as CC0 1.0 Universal; attribution not required.",
+  "entries": [
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "title": "Thatched Cottage (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28762/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-thatched-cottage-3921d162/medieval-mmo-starter-realm-thatched-cottage-3921d162.glb",
+      "recorded_at": "2026-12-11T22:16:25.518973+00:00",
+      "bytes": 116276,
+      "sha256": "2d1ed30eab7339ce06b8376521fa83f77d77d2d7ec372f9fc31fdda536a5eee8",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Wayfinder's Lodge exterior / village street cottage",
+      "stats": {
+        "triangles": 2308,
+        "vertices": 6125,
+        "materials": 6,
+        "textures": 0,
+        "animations": [
+          "open",
+          "close"
+        ],
+        "sizeMeters": [
+          6.22,
+          5.36,
+          5.075
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-town-well-2cdec208",
+      "title": "Town Well (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-town-well-2cdec208",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-town-well-2cdec208",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28737/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-town-well-2cdec208/medieval-mmo-starter-realm-town-well-2cdec208.glb",
+      "recorded_at": "2026-12-11T22:16:27.539709+00:00",
+      "bytes": 35388,
+      "sha256": "eb57c1dbefd3079d757d8f60201346dc99f176245f5d4eb8085a711571b6a787",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Village square well landmark",
+      "stats": {
+        "triangles": 660,
+        "vertices": 1645,
+        "materials": 6,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.7,
+          4.2,
+          2.63
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "title": "Cow Pen Fence (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28775/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-cow-pen-fence-3b78287e/medieval-mmo-starter-realm-cow-pen-fence-3b78287e.glb",
+      "recorded_at": "2026-12-11T22:16:29.412577+00:00",
+      "bytes": 12360,
+      "sha256": "200c63eea582ba338eb997360dc4b7aebe936daa5d66bdf2d78b3ff76f85c226",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Farm plot fencing and street boundaries",
+      "stats": {
+        "triangles": 204,
+        "vertices": 525,
+        "materials": 3,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          4.06,
+          1.25,
+          0.662
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "title": "Pine Tree (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28781/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-pine-tree-76a5817f/medieval-mmo-starter-realm-pine-tree-76a5817f.glb",
+      "recorded_at": "2026-12-11T22:16:31.334795+00:00",
+      "bytes": 7840,
+      "sha256": "5e4d50520ad299a86f3e1bd6f23b099adc73300559fae3d43b1910d37d64030a",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Forest edge conifers",
+      "stats": {
+        "triangles": 104,
+        "vertices": 278,
+        "materials": 3,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          3.237,
+          8.2,
+          3.321
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-apple-tree-ac43fca0",
+      "title": "Apple Tree (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-apple-tree-ac43fca0",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-apple-tree-ac43fca0",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28778/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-apple-tree-ac43fca0/medieval-mmo-starter-realm-apple-tree-ac43fca0.glb",
+      "recorded_at": "2026-12-11T22:16:33.246811+00:00",
+      "bytes": 24208,
+      "sha256": "cd9ece5dd5187880d867be1e7c350aa412d66bfbe9265263d2d7b107788c249e",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge orchard / farm shade tree",
+      "stats": {
+        "triangles": 413,
+        "vertices": 1136,
+        "materials": 4,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          3.714,
+          6.04,
+          3.705
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "lantern-watch-hanging-wall-lantern",
+      "title": "Lantern Watch Hanging Wall Lantern",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/lantern-watch-hanging-wall-lantern",
+      "download_url": "https://3dassets.dev/download/lantern-watch-hanging-wall-lantern",
+      "cdn_url": "https://cdn.3dassets.dev/assets/88/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/lantern-watch-hanging-wall-lantern/lantern-watch-hanging-wall-lantern.glb",
+      "recorded_at": "2026-12-11T22:16:35.408572+00:00",
+      "bytes": 103172,
+      "sha256": "bb462c91f0229bb74f9ca6c8f8a31a3e0bbef5862d78e31018cf7998ee21489f",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Weeping Shrine three-lantern puzzle and street lighting",
+      "stats": {
+        "triangles": 552,
+        "vertices": 1656,
+        "materials": 3,
+        "textures": 1,
+        "animations": [],
+        "sizeMeters": [
+          0.44,
+          0.8,
+          0.548
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization",
+          "EXT_texture_webp"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-cooks-kitchen-c0ea4421",
+      "title": "Cooks Kitchen (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-cooks-kitchen-c0ea4421",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-cooks-kitchen-c0ea4421",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28768/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-cooks-kitchen-c0ea4421/medieval-mmo-starter-realm-cooks-kitchen-c0ea4421.glb",
+      "recorded_at": "2026-12-11T22:16:37.520940+00:00",
+      "bytes": 103504,
+      "sha256": "ce1eb930f97591f720faae7835b0e51f1ca7c79dd92d089f4244298a42bda16d",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge kitchen interior",
+      "stats": {
+        "triangles": 2096,
+        "vertices": 5552,
+        "materials": 8,
+        "textures": 0,
+        "animations": [
+          "open",
+          "close"
+        ],
+        "sizeMeters": [
+          6.45,
+          6.76,
+          5.456
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "title": "Cobble Road Tile (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28726/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e/medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e.glb",
+      "recorded_at": "2026-12-11T22:16:39.476816+00:00",
+      "bytes": 22216,
+      "sha256": "77a0db823ddd22b0a5de3d0006525554bbfb23150ccffdd9b161f97b3b453dde",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Village street paving module",
+      "stats": {
+        "triangles": 488,
+        "vertices": 1084,
+        "materials": 2,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          4,
+          0.24,
+          4.142
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-bed-0e98fed9",
+      "title": "Bed (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-bed-0e98fed9",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-bed-0e98fed9",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28817/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-bed-0e98fed9/medieval-mmo-starter-realm-bed-0e98fed9.glb",
+      "recorded_at": "2026-12-11T22:16:41.403796+00:00",
+      "bytes": 19472,
+      "sha256": "72e9a86331c3ed5bb2a8195d2bc234e5f549ff8fd4a50d0db806ece8e6971d19",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge bedroom interior",
+      "stats": {
+        "triangles": 396,
+        "vertices": 1062,
+        "materials": 5,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          1.9,
+          1.22,
+          2.3
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-bookshelf-e3a549f0",
+      "title": "Bookshelf (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-bookshelf-e3a549f0",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-bookshelf-e3a549f0",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28816/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-bookshelf-e3a549f0/medieval-mmo-starter-realm-bookshelf-e3a549f0.glb",
+      "recorded_at": "2026-12-11T22:16:43.714396+00:00",
+      "bytes": 74356,
+      "sha256": "59fdbce98e7f6945b8e8de88caf67d02ab17fc72644094c586b0ccecf248acea",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge study / journal shelf",
+      "stats": {
+        "triangles": 1540,
+        "vertices": 4130,
+        "materials": 6,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          1.7,
+          2.24,
+          0.5
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-bench-788fbe4b",
+      "title": "Bench (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-bench-788fbe4b",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-bench-788fbe4b",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28810/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-bench-788fbe4b/medieval-mmo-starter-realm-bench-788fbe4b.glb",
+      "recorded_at": "2026-12-11T22:16:46.528928+00:00",
+      "bytes": 18212,
+      "sha256": "68b676c53325b2f7807e75e6519585aa11034766a274f65f3f8df11328df01b5",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge and square seating",
+      "stats": {
+        "triangles": 332,
+        "vertices": 889,
+        "materials": 2,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.1,
+          1.14,
+          0.56
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-chandelier-4150e55e",
+      "title": "Chandelier (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-chandelier-4150e55e",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-chandelier-4150e55e",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28825/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-chandelier-4150e55e/medieval-mmo-starter-realm-chandelier-4150e55e.glb",
+      "recorded_at": "2026-12-11T22:16:48.447877+00:00",
+      "bytes": 27236,
+      "sha256": "b71160d1279e57e6c8bc47bf4453660f9409500820257e7fc802876b42d6ae1d",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Lodge hearth room lighting",
+      "stats": {
+        "triangles": 516,
+        "vertices": 1332,
+        "materials": 3,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          1.49,
+          1.968,
+          1.369
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "title": "Bush (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-bush-a8f78fd2",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-bush-a8f78fd2",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28784/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-bush-a8f78fd2/medieval-mmo-starter-realm-bush-a8f78fd2.glb",
+      "recorded_at": "2026-12-11T22:16:50.362668+00:00",
+      "bytes": 10228,
+      "sha256": "3b830ab91c1cd2e51e8d592a9ed73cc945ecdd6e028cef6e4ee2e361fc2659f0",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Meadow and hedgerow shrub",
+      "stats": {
+        "triangles": 167,
+        "vertices": 452,
+        "materials": 2,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          1.95,
+          1.4,
+          1.674
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "title": "Boulder Large (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28785/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-boulder-large-d33fc947/medieval-mmo-starter-realm-boulder-large-d33fc947.glb",
+      "recorded_at": "2026-12-11T22:16:52.273093+00:00",
+      "bytes": 10556,
+      "sha256": "67cc5d65c66f4688960345e078bfef6afbc23fedd627e5fd0488abb895a687b3",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Riverbank and hillside stone",
+      "stats": {
+        "triangles": 168,
+        "vertices": 471,
+        "materials": 2,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.835,
+          1.7,
+          2.181
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "title": "Boulder Small (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28786/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-boulder-small-bcd61ff8/medieval-mmo-starter-realm-boulder-small-bcd61ff8.glb",
+      "recorded_at": "2026-12-11T22:16:54.212040+00:00",
+      "bytes": 5392,
+      "sha256": "e09da1294dbe81273a508cd1fe96f02f2217a85907de386cba531a4ea0dbe952",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Ground scatter stone",
+      "stats": {
+        "triangles": 66,
+        "vertices": 187,
+        "materials": 2,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          1.029,
+          0.7,
+          0.718
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8",
+      "title": "Altar With Candles (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28803/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8/medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8.glb",
+      "recorded_at": "2026-12-11T22:16:55.960800+00:00",
+      "bytes": 31100,
+      "sha256": "5ddde6ca4601fdd833b45fe7f59ac71eb50fec6f13910dd26ecc4270282fb5b9",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Weeping Shrine altar",
+      "stats": {
+        "triangles": 576,
+        "vertices": 1528,
+        "materials": 5,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.4,
+          2.19,
+          1.6
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "title": "Allotment Bed (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28772/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-allotment-bed-c64535ba/medieval-mmo-starter-realm-allotment-bed-c64535ba.glb",
+      "recorded_at": "2026-12-11T22:16:58.235454+00:00",
+      "bytes": 47916,
+      "sha256": "7273e5f9f90aeb560c768b8fcd6c7d88cc9e7a7781f0381465b76313905d5286",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Farm crop plot module",
+      "stats": {
+        "triangles": 880,
+        "vertices": 2490,
+        "materials": 3,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.62,
+          0.66,
+          1.72
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    },
+    {
+      "provider": "3dassets-dev",
+      "provider_name": "3DAssets.dev",
+      "asset_id": "medieval-mmo-starter-realm-campfire-with-spit-946ceb5c",
+      "title": "Campfire With Spit (Medieval MMO Starter Realm)",
+      "license": "CC0 1.0 Universal",
+      "license_slug": "cc0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "source_url": "https://3dassets.dev/assets/medieval-mmo-starter-realm-campfire-with-spit-946ceb5c",
+      "download_url": "https://3dassets.dev/download/medieval-mmo-starter-realm-campfire-with-spit-946ceb5c",
+      "cdn_url": "https://cdn.3dassets.dev/assets/28797/v1/model.glb",
+      "local_path": "assets/external/3dassets-dev/models/medieval-mmo-starter-realm-campfire-with-spit-946ceb5c/medieval-mmo-starter-realm-campfire-with-spit-946ceb5c.glb",
+      "recorded_at": "2026-12-11T22:17:00.157199+00:00",
+      "bytes": 36904,
+      "sha256": "2620a13a439b04246d22e039caa4e37835343da3ecc3c3fb38f31c33bf6c928d",
+      "hash_verified": false,
+      "provider_hash": null,
+      "provider_hash_note": "3DAssets.dev publishes no provider digest; SHA-256 is locally calculated",
+      "import_status": "downloaded",
+      "intended_use": "Woodland gathering / camp",
+      "stats": {
+        "triangles": 654,
+        "vertices": 1780,
+        "materials": 5,
+        "textures": 0,
+        "animations": [],
+        "sizeMeters": [
+          2.4,
+          1.526,
+          2.049
+        ],
+        "extensionsUsed": [
+          "KHR_mesh_quantization"
+        ]
+      },
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+    }
+  ]
+}
