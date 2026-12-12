@@ -43,7 +43,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-thatched-cottage-3921d162.glb",
+      "runtime_sha256": "dc2a32c7d18bb863183c5f62fa6bd538bfa35a80a01bca703070cd81ffbf18ff",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -81,7 +84,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-town-well-2cdec208.glb",
+      "runtime_sha256": "68ddeae06508bbdf71c15c27ac22914bb235166558c3e3d9b68ba11754998f20",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -119,7 +125,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-cow-pen-fence-3b78287e.glb",
+      "runtime_sha256": "cf33e64b276d1f5a2e27e447f346a3f597fbd126447fe3dad30f6d97f8757ec1",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -157,7 +166,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-pine-tree-76a5817f.glb",
+      "runtime_sha256": "408c10d2fc4f0dda81cb4139701253f88b6ce5890bb7a8e4260276a54d703e9e",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -195,7 +207,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-apple-tree-ac43fca0.glb",
+      "runtime_sha256": "830965a127d9856bdb90f3e043519a44e9c39a81bd2ffc35427926b106a2f002",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -234,7 +249,10 @@
           "EXT_texture_webp"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/lantern-watch-hanging-wall-lantern.glb",
+      "runtime_sha256": "3d702c4fb3c7b2bf783afe4786330044f35876078b9f78fa0aec882432f85b94",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -275,7 +293,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-cooks-kitchen-c0ea4421.glb",
+      "runtime_sha256": "52d58f25c7de5fbb0a954fe36d69565442408063ffa42508b35c411cbbf8a3f2",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -313,7 +334,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e.glb",
+      "runtime_sha256": "174470d8a224727b29148ad77634d87d51e26af0f3604124ff893e5967ef1970",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -351,7 +375,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-bed-0e98fed9.glb",
+      "runtime_sha256": "814a0bfb37b417d2f88b6479fc4fb7ec5636d2a197135d44b7671169fb2af4f2",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -389,7 +416,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-bookshelf-e3a549f0.glb",
+      "runtime_sha256": "5a41728f72877409799ebc1c40439ab8eb519939ab9bfb31a85ae08c2f0f4999",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -427,7 +457,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-bench-788fbe4b.glb",
+      "runtime_sha256": "24116795c05f1699b0c4e019eaac89a7f232c18514bdbc1d8da2e1ba509d0f9f",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -465,7 +498,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-chandelier-4150e55e.glb",
+      "runtime_sha256": "3178dfeb92474af5161913e61b2ee562dac2d9779126e0c8aefd50c25dca367d",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -503,7 +539,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-bush-a8f78fd2.glb",
+      "runtime_sha256": "5ceffd038bf641dc55d0c4e1e84a72a52abef247eb21adb019d0198137e9faa9",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -541,7 +580,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-boulder-large-d33fc947.glb",
+      "runtime_sha256": "ad7fffac1caa6682e3a920e9905a75be30a3821780b5af388a44e14af4ee95f8",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -579,7 +621,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-boulder-small-bcd61ff8.glb",
+      "runtime_sha256": "7ec019e0a420ae6846be703c12a39e7d0d8177bcf74e2dabaf71dfc09b612003",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -617,7 +662,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8.glb",
+      "runtime_sha256": "69342cb66c95f9ad198afbfc90cb7777a54e78a1b2e64452d66152fcfd845eb1",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -655,7 +703,10 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-allotment-bed-c64535ba.glb",
+      "runtime_sha256": "666d859c8b39248f83eceecc7f75c3728347a80df4cb1f7ef39cd4ea9fe5c0d8",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     },
     {
       "provider": "3dassets-dev",
@@ -693,7 +744,18 @@
           "KHR_mesh_quantization"
         ]
       },
-      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run."
+      "acquisition_note": "Fetched from the official cdn.3dassets.dev URL published by GET /api/v1/assets/{slug}. The connector download_3dassets_dev_glb rejects this catalogue's own CC0 slug (normalizeLicense('cc0-1.0') -> 'cc010'), so provenance was recorded by this run.",
+      "runtime_path": "assets/external/3dassets-dev/runtime/medieval-mmo-starter-realm-campfire-with-spit-946ceb5c.glb",
+      "runtime_sha256": "516613db65acd07278753750febc63462594b1f2128a838a27cdeebffd994a1d",
+      "runtime_note": "Dequantized derivative: KHR_mesh_quantization unpacked to core float attributes by tooling/dequantize_glb.py. Original preserved at local_path."
     }
-  ]
+  ],
+  "runtime_conversion": {
+    "tool": "tooling/dequantize_glb.py",
+    "reason": "17 of 18 source GLBs declared KHR_mesh_quantization in extensionsRequired; readers without the extension must refuse them, which is why only the non-quantized lantern loaded.",
+    "converted": 18,
+    "verified": "Decoded attributes compared element-wise against the originals: max deviation 2.98e-08 (float32 rounding), mesh/material/animation/node counts unchanged, no file declares the extension afterwards.",
+    "originals_preserved": true,
+    "recorded_at": "2026-12-12T08:12:03.734333+00:00"
+  }
 }

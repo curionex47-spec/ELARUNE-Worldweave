@@ -45,6 +45,16 @@ void fragment() {
 
 	vec3 col = mix(deep_color.rgb, shallow_color.rgb, clamp(current * 0.55 + 0.35, 0.0, 1.0));
 
+	// Foam where the water meets the bank.
+	float edge = min(min(uv.x, 1.0 - uv.x), 0.5) * 2.0;
+	float foam = 1.0 - smoothstep(0.0, foam_width, edge);
+	foam *= 0.65 + 0.35 * sin(uv.y * 40.0 - TIME * 1.6);
+
+	// Shallows: without a depth texture the bank is the only depth cue, so the
+	// water lightens and clears toward the shore instead of staying uniformly deep.
+	float bank = smoothstep(0.0, 0.40, edge);
+	col = mix(mix(shallow_color.rgb, foam_color.rgb, 0.18), col, bank);
+
 	// Fresnel sheen.
 	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float fres = pow(1.0 - facing, 3.0);
@@ -59,15 +69,11 @@ void fragment() {
 	float moon_band = exp(-pow((uv.x - moon_u) * 9.0, 2.0)) * moon_strength;
 	col = mix(col, moon_color.rgb, clamp(moon_band, 0.0, 0.85));
 
-	// Foam where the water meets the bank.
-	float edge = min(min(uv.x, 1.0 - uv.x), 0.5) * 2.0;
-	float foam = 1.0 - smoothstep(0.0, foam_width, edge);
-	foam *= 0.65 + 0.35 * sin(uv.y * 40.0 - TIME * 1.6);
 	col = mix(col, foam_color.rgb, clamp(foam, 0.0, 0.9));
 
 	ALBEDO = col;
-	ALPHA = clamp(opacity + foam * 0.18, 0.0, 1.0);
-	ROUGHNESS = 0.14;
+	ALPHA = clamp(opacity + foam * 0.18 - (1.0 - bank) * 0.06, 0.0, 1.0);
+	ROUGHNESS = mix(0.10, 0.26, 1.0 - bank);
 	METALLIC = 0.0;
 	SPECULAR = 0.65;
 }

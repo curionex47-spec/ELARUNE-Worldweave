@@ -31,6 +31,13 @@ var _step_accum: float = 0.0
 var _scan_timer: float = 0.0
 var _was_on_floor: bool = true
 
+## Last known good standing position. Set by Hearthvale after the spawn
+## raycast resolves; also updated whenever the Wayfarer is firmly on the floor.
+var spawn_point: Vector3 = Vector3.ZERO
+var _spawn_known: bool = false
+var _fall_recoveries: int = 0
+const FALL_LIMIT := -25.0
+
 
 func _ready() -> void:
 	collision_layer = 2
@@ -123,6 +130,7 @@ func _physics_process(delta: float) -> void:
 	_handle_footsteps(delta, horizontal)
 
 	_was_on_floor = is_on_floor()
+	_guard_against_falling()
 
 
 func _apply_gravity(delta: float) -> void:
@@ -133,6 +141,27 @@ func _apply_gravity(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 		if velocity.y < -32.0:
 			velocity.y = -32.0
+
+
+## Records the last known good standing position, used by the fall guard.
+func set_spawn_point(pos: Vector3) -> void:
+	spawn_point = pos
+	_spawn_known = true
+
+
+## Safety net: if the Wayfarer ever ends up below the world (a missed collider,
+## a stale checkpoint or a physics push), lift them back to the last good spot
+## instead of falling forever.
+func _guard_against_falling() -> void:
+	if not _spawn_known:
+		return
+	if global_position.y > FALL_LIMIT:
+		return
+	_fall_recoveries += 1
+	var yaw := body.rotation.y if body != null else 0.0
+	teleport(spawn_point + Vector3(0.0, 0.6, 0.0), yaw)
+	if _fall_recoveries <= 3:
+		GameState.request_toast("Lifted back to solid ground.", "info")
 
 
 func _read_move() -> Vector2:

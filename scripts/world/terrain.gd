@@ -269,12 +269,16 @@ func _build_collision() -> void:
 			var v10 := Vector3(x1, height_at(x1, z0), z0)
 			var v11 := Vector3(x1, height_at(x1, z1), z1)
 			var v01 := Vector3(x0, height_at(x0, z1), z1)
-			faces.append(v00)
-			faces.append(v11)
-			faces.append(v10)
+			# Godot's ConcavePolygonShape3D treats a face as solid when its
+			# vertices are COUNTER-CLOCKWISE seen from the front, so the ground
+			# must wind CCW viewed from above or the player falls straight
+			# through it. v00 -> v01 -> v11 is CCW from above (+Y normal).
 			faces.append(v00)
 			faces.append(v01)
 			faces.append(v11)
+			faces.append(v00)
+			faces.append(v11)
+			faces.append(v10)
 
 	var body := StaticBody3D.new()
 	body.name = "GroundBody"
