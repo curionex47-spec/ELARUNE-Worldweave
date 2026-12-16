@@ -287,7 +287,7 @@ func _build_collision() -> void:
 	add_child(body)
 	var shape := ConcavePolygonShape3D.new()
 	shape.set_faces(faces)
-	shape.backface_collision = false
+	shape.backface_collision = true  # Jolt ray queries miss single-sided concave faces from above (verified headless)
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	cs.name = "GroundShape"

@@ -562,7 +562,11 @@ func apply_snapshot(data: Dictionary) -> void:
 	flags = prog.get("flags", {}) if typeof(prog.get("flags", {})) == TYPE_DICTIONARY else {}
 	discovered = prog.get("discovered", {}) if typeof(prog.get("discovered", {})) == TYPE_DICTIONARY else {}
 	journal = prog.get("journal", []) if typeof(prog.get("journal", [])) == TYPE_ARRAY else []
+	# Canon migration (M1): pre-canon saves used root/lumen/hollow ids.
+	# Creative Bible canon is bloom/tide/ember/gale/stone/veil/echo.
+	var legacy_resonance := {"root": "bloom", "lumen": "veil", "hollow": "stone"}
 	starter_resonance = String(prog.get("starter_resonance", "echo"))
+	starter_resonance = String(legacy_resonance.get(starter_resonance, starter_resonance))
 
 	var w: Dictionary = data.get("world", {})
 	region = String(w.get("region", "hearthvale"))

@@ -547,21 +547,32 @@ func _checkpoint_is_sane(pos: Vector3) -> bool:
 ## Drops the Wayfarer onto the first solid surface below the spawn point, so a
 ## spawn can never start inside a hill or under the terrain mesh.
 func _snap_player_to_ground() -> void:
-	await get_tree().physics_frame
-	if player == null or not is_instance_valid(player):
-		return
-	var space := get_world_3d().direct_space_state
-	var from := player.global_position + Vector3(0.0, 6.0, 0.0)
-	var to := player.global_position + Vector3(0.0, -40.0, 0.0)
-	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
-	var exclude: Array[RID] = [player.get_rid()]
-	query.exclude = exclude
-	query.collide_with_bodies = true
-	var hit: Dictionary = space.intersect_ray(query)
+	# The concave ground shape may not be queryable on the very first physics
+	# frame after scene build (observed headless: empty ray at spawn), so retry
+	# for a few frames and finally fall back to the analytic terrain height.
+	var hit: Dictionary = {}
+	for attempt in 6:
+		await get_tree().physics_frame
+		if player == null or not is_instance_valid(player):
+			return
+		var space := get_world_3d().direct_space_state
+		var from := player.global_position + Vector3(0.0, 6.0, 0.0)
+		var to := player.global_position + Vector3(0.0, -40.0, 0.0)
+		var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+		var exclude: Array[RID] = [player.get_rid()]
+		query.exclude = exclude
+		query.collide_with_bodies = true
+		hit = space.intersect_ray(query)
+		if not hit.is_empty():
+			break
+	var point: Vector3
 	if hit.is_empty():
-		push_warning("[Hearthvale] spawn raycast found no ground below %s" % str(player.global_position))
-		return
-	var point: Vector3 = hit["position"]
+		push_warning("[Hearthvale] spawn raycast found no ground below %s; using terrain height" % str(player.global_position))
+		point = Vector3(player.global_position.x,
+			terrain.height_at(player.global_position.x, player.global_position.z),
+			player.global_position.z)
+	else:
+		point = hit["position"]
 	var landing := point + Vector3(0.0, 0.25, 0.0)
 	var yaw: float = player.body.rotation.y if player.body != null else 0.0
 	player.teleport(landing, yaw)
