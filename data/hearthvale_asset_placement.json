@@ -1,0 +1,693 @@
+{
+  "schema_version": 1,
+  "_comment": "Authored placement for imported CC0 GLB assets in Hearthvale. Coordinates are metres in the Hearthvale world space; y is height above the terrain surface. 'anchor' placements follow a runtime anchor exposed by hearthvale.gd. See assets/external/3dassets-dev/manifest.json for provenance. Interior placements (interior: true) dress the Wayfinder's Lodge and are the least certain until checked in-engine.",
+  "placements": [
+    {
+      "model": "medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "at": "world",
+      "x": -24.0,
+      "z": -7.5,
+      "y": 0.0,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "village.north_cottage_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "at": "world",
+      "x": 14.0,
+      "z": -7.5,
+      "y": 0.0,
+      "yaw": 8.0,
+      "scale": 0.95,
+      "collision": true,
+      "poi": "village.north_cottage_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-thatched-cottage-3921d162",
+      "at": "world",
+      "x": 30.0,
+      "z": -7.5,
+      "y": 0.0,
+      "yaw": -6.0,
+      "scale": 0.92,
+      "collision": true,
+      "poi": "village.north_cottage_3"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "world",
+      "x": -23.2,
+      "z": -5.2,
+      "y": 2.3,
+      "yaw": 180.0,
+      "scale": 1.0,
+      "light": 1.1,
+      "poi": "village.lamp_cottage_1"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "world",
+      "x": 14.8,
+      "z": -5.2,
+      "y": 2.3,
+      "yaw": 172.0,
+      "scale": 1.0,
+      "light": 1.1,
+      "poi": "village.lamp_cottage_2"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "world",
+      "x": 30.8,
+      "z": -5.2,
+      "y": 2.3,
+      "yaw": 198.0,
+      "scale": 1.0,
+      "light": 1.1,
+      "poi": "village.lamp_cottage_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": -21.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_1",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": -15.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_2",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": -9.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_3",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": -3.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_4",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": 3.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_5",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": 9.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_6",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": 15.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_7",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cobble-road-tile-9ec1d90e",
+      "at": "world",
+      "x": 21.0,
+      "z": 0.9,
+      "y": 0.02,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "poi": "street.cobble_8",
+      "ignore_guards": true
+    },
+    {
+      "model": "medieval-mmo-starter-realm-town-well-2cdec208",
+      "at": "world",
+      "x": -2.0,
+      "z": 5.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "mill.well"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "at": "world",
+      "x": -13.0,
+      "z": -25.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "farm.paddock_fence_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "at": "world",
+      "x": -9.0,
+      "z": -25.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "farm.paddock_fence_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cow-pen-fence-3b78287e",
+      "at": "world",
+      "x": -5.0,
+      "z": -25.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "farm.paddock_fence_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-apple-tree-ac43fca0",
+      "at": "world",
+      "x": -15.0,
+      "z": -7.0,
+      "y": 0.0,
+      "yaw": 30.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "lodge.orchard_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-apple-tree-ac43fca0",
+      "at": "world",
+      "x": -4.0,
+      "z": -20.0,
+      "y": 0.0,
+      "yaw": 76.0,
+      "scale": 0.9,
+      "collision": true,
+      "poi": "lodge.orchard_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": -58.0,
+      "z": 8.0,
+      "y": 0.0,
+      "yaw": 12.0,
+      "scale": 1.0,
+      "poi": "forest.edge_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": -52.0,
+      "z": 30.0,
+      "y": 0.0,
+      "yaw": 64.0,
+      "scale": 1.05,
+      "poi": "forest.edge_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": -40.0,
+      "z": 46.0,
+      "y": 0.0,
+      "yaw": 130.0,
+      "scale": 0.95,
+      "poi": "forest.edge_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": -20.0,
+      "z": 52.0,
+      "y": 0.0,
+      "yaw": 210.0,
+      "scale": 1.0,
+      "poi": "forest.edge_4"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": 4.0,
+      "z": 50.0,
+      "y": 0.0,
+      "yaw": 300.0,
+      "scale": 1.1,
+      "poi": "forest.edge_5"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": 30.0,
+      "z": 44.0,
+      "y": 0.0,
+      "yaw": 25.0,
+      "scale": 0.98,
+      "poi": "forest.edge_6"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": 48.0,
+      "z": 24.0,
+      "y": 0.0,
+      "yaw": 88.0,
+      "scale": 1.02,
+      "poi": "forest.edge_7"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-pine-tree-76a5817f",
+      "at": "world",
+      "x": 54.0,
+      "z": -6.0,
+      "y": 0.0,
+      "yaw": 155.0,
+      "scale": 0.96,
+      "poi": "forest.edge_8"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": -20.0,
+      "z": -8.0,
+      "y": 0.0,
+      "yaw": 20.0,
+      "scale": 1.0,
+      "poi": "meadow.shrub_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": -6.0,
+      "z": -6.0,
+      "y": 0.0,
+      "yaw": 75.0,
+      "scale": 0.9,
+      "poi": "meadow.shrub_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": 10.0,
+      "z": 4.0,
+      "y": 0.0,
+      "yaw": 140.0,
+      "scale": 1.1,
+      "poi": "meadow.shrub_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": 20.0,
+      "z": -2.0,
+      "y": 0.0,
+      "yaw": 200.0,
+      "scale": 1.0,
+      "poi": "meadow.shrub_4"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": -30.0,
+      "z": 2.0,
+      "y": 0.0,
+      "yaw": 260.0,
+      "scale": 0.95,
+      "poi": "meadow.shrub_5"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": 34.0,
+      "z": 6.0,
+      "y": 0.0,
+      "yaw": 310.0,
+      "scale": 1.05,
+      "poi": "meadow.shrub_6"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": -24.0,
+      "z": -26.0,
+      "y": 0.0,
+      "yaw": 15.0,
+      "scale": 1.0,
+      "poi": "meadow.shrub_7"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bush-a8f78fd2",
+      "at": "world",
+      "x": 8.0,
+      "z": -14.0,
+      "y": 0.0,
+      "yaw": 95.0,
+      "scale": 0.88,
+      "poi": "meadow.shrub_8"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "at": "world",
+      "x": -18.0,
+      "z": 6.0,
+      "y": 0.0,
+      "yaw": 40.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "river.stone_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "at": "world",
+      "x": 14.5,
+      "z": 9.5,
+      "y": 0.0,
+      "yaw": 120.0,
+      "scale": 0.9,
+      "collision": true,
+      "poi": "river.stone_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "at": "world",
+      "x": 30.0,
+      "z": 10.0,
+      "y": 0.0,
+      "yaw": 220.0,
+      "scale": 1.1,
+      "collision": true,
+      "poi": "river.stone_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-large-d33fc947",
+      "at": "world",
+      "x": -44.0,
+      "z": 26.0,
+      "y": 0.0,
+      "yaw": 300.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "hill.stone"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": 6.0,
+      "z": 6.0,
+      "y": 0.0,
+      "yaw": 10.0,
+      "scale": 1.0,
+      "poi": "ground.stone_1"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": -4.0,
+      "z": 4.0,
+      "y": 0.0,
+      "yaw": 60.0,
+      "scale": 0.9,
+      "poi": "ground.stone_2"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": 16.0,
+      "z": 2.0,
+      "y": 0.0,
+      "yaw": 110.0,
+      "scale": 1.1,
+      "poi": "ground.stone_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": -12.0,
+      "z": 6.0,
+      "y": 0.0,
+      "yaw": 170.0,
+      "scale": 1.0,
+      "poi": "ground.stone_4"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": 22.0,
+      "z": 10.0,
+      "y": 0.0,
+      "yaw": 230.0,
+      "scale": 0.85,
+      "poi": "ground.stone_5"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": -28.0,
+      "z": 6.0,
+      "y": 0.0,
+      "yaw": 280.0,
+      "scale": 1.05,
+      "poi": "ground.stone_6"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": 2.0,
+      "z": -8.0,
+      "y": 0.0,
+      "yaw": 330.0,
+      "scale": 0.95,
+      "poi": "ground.stone_7"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-boulder-small-bcd61ff8",
+      "at": "world",
+      "x": 26.0,
+      "z": -6.0,
+      "y": 0.0,
+      "yaw": 45.0,
+      "scale": 1.0,
+      "poi": "ground.stone_8"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-campfire-with-spit-946ceb5c",
+      "at": "world",
+      "x": -33.0,
+      "z": -28.0,
+      "y": 0.0,
+      "yaw": 25.0,
+      "scale": 1.0,
+      "collision": true,
+      "light": 1.8,
+      "poi": "woodland.campfire"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "anchor",
+      "anchor": "shrine_lanterns",
+      "index": 0,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 1.0,
+      "light": 1.4,
+      "poi": "_1"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "anchor",
+      "anchor": "shrine_lanterns",
+      "index": 1,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 1.0,
+      "light": 1.4,
+      "poi": "_2"
+    },
+    {
+      "model": "lantern-watch-hanging-wall-lantern",
+      "at": "anchor",
+      "anchor": "shrine_lanterns",
+      "index": 2,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 1.0,
+      "light": 1.4,
+      "poi": "_3"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-altar-with-candles-1cd4bbf8",
+      "at": "anchor",
+      "anchor": "shrine_center",
+      "offset": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "yaw": -45.0,
+      "scale": 1.0,
+      "collision": true,
+      "poi": "_4"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "at": "anchor",
+      "anchor": "farm_beds",
+      "index": 0,
+      "offset": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 0.85,
+      "poi": "_5"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "at": "anchor",
+      "anchor": "farm_beds",
+      "index": 1,
+      "offset": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 0.85,
+      "poi": "_6"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "at": "anchor",
+      "anchor": "farm_beds",
+      "index": 2,
+      "offset": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 0.85,
+      "poi": "_7"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-allotment-bed-c64535ba",
+      "at": "anchor",
+      "anchor": "farm_beds",
+      "index": 3,
+      "offset": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scale": 0.85,
+      "poi": "_8"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bed-0e98fed9",
+      "at": "world",
+      "x": -12.0,
+      "z": -13.0,
+      "y": 0.3,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "interior": true,
+      "poi": "lodge.interior_bed"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bookshelf-e3a549f0",
+      "at": "world",
+      "x": -7.4,
+      "z": -15.0,
+      "y": 0.3,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "interior": true,
+      "poi": "lodge.interior_shelf"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-bench-788fbe4b",
+      "at": "world",
+      "x": -12.4,
+      "z": -10.2,
+      "y": 0.3,
+      "yaw": 40.0,
+      "scale": 1.0,
+      "interior": true,
+      "poi": "lodge.interior_bench"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-cooks-kitchen-c0ea4421",
+      "at": "world",
+      "x": -3.6,
+      "z": -10.0,
+      "y": 0.3,
+      "yaw": -90.0,
+      "scale": 1.0,
+      "interior": true,
+      "poi": "lodge.interior_kitchen"
+    },
+    {
+      "model": "medieval-mmo-starter-realm-chandelier-4150e55e",
+      "at": "world",
+      "x": -8.0,
+      "z": -12.0,
+      "y": 2.7,
+      "yaw": 0.0,
+      "scale": 1.0,
+      "interior": true,
+      "light": 0.9,
+      "poi": "lodge.interior_chandelier"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "workstream": "provider-permissions",
+  "project": "ELARUNE: THE WORLDWEAVE",
+  "opened_utc": "2026-12-10T21:30:00Z",
+  "note": "Fail-closed register. Any operation not explicitly listed in granted_scope is DENIED. A request being prepared is not permission. Nothing in this file authorises a network call.",
+  "providers": [
+    {
+      "id": "quaternius",
+      "display_name": "Quaternius",
+      "contact_route": {
+        "type": "email",
+        "value": "laulhet@gmail.com",
+        "source": "official site footer, quaternius.com pack page",
+        "verified_utc": "2026-12-10T21:29:00Z"
+      },
+      "alternate_routes": [
+        "Discord invite linked from quaternius.com",
+        "Twitter @quaternius"
+      ],
+      "policy_checked_utc": "2026-12-10T21:20:00Z",
+      "policy_references": [
+        "https://quaternius.com/robots.txt (HTTP 404 — no robots directives)",
+        "https://quaternius.com/faq.html",
+        "https://quaternius.com/packs/cubeworldkit.html (Download opens a Google Drive folder)"
+      ],
+      "request_prepared": true,
+      "request_file": "quaternius/REQUEST.md",
+      "sent": false,
+      "status": "not_sent",
+      "granted_scope": [],
+      "denied_scope": [
+        "catalogue_crawl",
+        "google_drive_folder_enumeration",
+        "paid_or_patreon_tier_access"
+      ],
+      "decided_on": null,
+      "evidence_file": null,
+      "implemented": false,
+      "current_runtime_behaviour": "manual handoff only; no network requests"
+    },
+    {
+      "id": "kenney",
+      "display_name": "Kenney",
+      "contact_route": {
+        "type": "web_form",
+        "value": "https://kenney.nl/support#contact",
+        "source": "official support page (form action verified in page HTML)",
+        "verified_utc": "2026-12-10T21:29:00Z"
+      },
+      "alternate_routes": [],
+      "policy_checked_utc": "2026-12-10T21:20:00Z",
+      "policy_references": [
+        "https://kenney.nl/robots.txt (disallows /assets/, /downloads/, /files/ for all agents except redditbot)",
+        "https://kenney.nl/support (CC0 confirmation)"
+      ],
+      "request_prepared": true,
+      "request_file": "kenney/REQUEST.md",
+      "sent": false,
+      "status": "not_sent",
+      "granted_scope": [],
+      "denied_scope": [
+        "catalogue_crawl",
+        "automated_download_of_free_packs",
+        "paid_all_in_one_bundle"
+      ],
+      "decided_on": null,
+      "evidence_file": null,
+      "implemented": false,
+      "current_runtime_behaviour": "manual handoff only; no network requests"
+    },
+    {
+      "id": "sonniss",
+      "display_name": "Sonniss Ltd",
+      "contact_route": {
+        "type": "web_form",
+        "value": "https://sonniss.com/contact/",
+        "source": "official contact page (email address is Cloudflare-obfuscated; not guessed)",
+        "verified_utc": "2026-12-10T21:29:00Z"
+      },
+      "alternate_routes": [],
+      "policy_checked_utc": "2026-12-10T21:31:00Z",
+      "policy_references": [
+        "https://sonniss.com/terms/ (ToS v2.0, effective 2026-09-06 — express Art.4(3) DSM Directive TDM reservation)",
+        "https://sonniss.com/gdc-bundle-license/ (EULA v2.0, effective 2026-08-27)",
+        "https://sonniss.com/robots.txt (permissive for most paths; not the governing restriction)"
+      ],
+      "request_prepared": true,
+      "request_file": "sonniss/REQUEST.md",
+      "sent": false,
+      "status": "not_sent",
+      "granted_scope": [],
+      "denied_scope": [
+        "catalogue_crawl",
+        "automated_bundle_transfer",
+        "automated_torrent_retrieval",
+        "unofficial_mirror",
+        "ai_training_or_audio_analysis"
+      ],
+      "decided_on": null,
+      "evidence_file": null,
+      "implemented": false,
+      "current_runtime_behaviour": "manual download only; local recording and verification tools only"
+    }
+  ],
+  "global_rules": {
+    "fail_closed": true,
+    "no_network_without_written_permission": true,
+    "caps_unchanged_bytes": { "per_file": 104857600, "per_process": 262144000 },
+    "existing_mcp_ids_unchanged": true,
+    "installed_plugins_unchanged": 7
+  }
+}

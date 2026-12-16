@@ -1,0 +1,9 @@
+[
+  {"id": "hearthvale.lodge", "name": "Wayfinder's Lodge", "kind": "home", "note": "Empty for a season. The hearth still draws.", "xp": 10},
+  {"id": "hearthvale.street", "name": "Hearthvale Street", "kind": "settlement", "note": "Three houses, a well, and a bell that will not ring.", "xp": 10},
+  {"id": "hearthvale.farm", "name": "Lodge Plot", "kind": "farm", "note": "Four raised beds under the north wall.", "xp": 10},
+  {"id": "hearthvale.bridge", "name": "Millrace Footbridge", "kind": "crossing", "note": "Two planks left, and one of them is a rumour.", "xp": 15},
+  {"id": "hearthvale.shrine", "name": "Weeping Shrine", "kind": "ruin", "note": "Three lanterns, one stone guardian, and a door that listens.", "xp": 25},
+  {"id": "hearthvale.overlook", "name": "Wayfarer's Overlook", "kind": "vista", "note": "The whole valley, and the mountains holding still.", "xp": 20},
+  {"id": "hearthvale.mill", "name": "Old Millrace Wheel", "kind": "landmark", "note": "The wheel turns, but the water arrives out of order.", "xp": 15}
+]

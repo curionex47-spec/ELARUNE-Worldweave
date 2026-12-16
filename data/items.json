@@ -1,0 +1,92 @@
+[
+  {
+    "id": "wood",
+    "name": "Greenwood Branch",
+    "description": "Supple riverside wood. Snaps clean, bends before it breaks.",
+    "category": "material",
+    "max_stack": 99,
+    "icon_shape": "branch",
+    "icon_color": "#a9743f",
+    "value": 1
+  },
+  {
+    "id": "stone",
+    "name": "River Cobble",
+    "description": "Water-rounded stone from the Millrace bed.",
+    "category": "material",
+    "max_stack": 99,
+    "icon_shape": "cobble",
+    "icon_color": "#8b8f96",
+    "value": 1
+  },
+  {
+    "id": "herb",
+    "name": "Meadow Fern",
+    "description": "A soft green frond that smells of rain on warm bark.",
+    "category": "material",
+    "max_stack": 99,
+    "icon_shape": "leaf",
+    "icon_color": "#62924e",
+    "value": 2
+  },
+  {
+    "id": "reed_fibre",
+    "name": "Reed Fibre",
+    "description": "Twisted stem fibre. Ties a bundle and holds a wick.",
+    "category": "material",
+    "max_stack": 99,
+    "icon_shape": "fibre",
+    "icon_color": "#c3b071",
+    "value": 1
+  },
+  {
+    "id": "sap_resin",
+    "name": "Sap Resin",
+    "description": "Amber resin, still faintly warm. Burns slow and sweet.",
+    "category": "material",
+    "max_stack": 99,
+    "icon_shape": "drop",
+    "icon_color": "#d3903a",
+    "value": 3
+  },
+  {
+    "id": "sunroot_seed",
+    "name": "Sunroot Seed",
+    "description": "A flat golden pip. Wakes quickly in wet soil.",
+    "category": "seed",
+    "max_stack": 99,
+    "icon_shape": "seed",
+    "icon_color": "#e6c25c",
+    "value": 4
+  },
+  {
+    "id": "sunroot",
+    "name": "Sunroot",
+    "description": "Sweet, earthy, and better roasted. Hearthvale's favourite root.",
+    "category": "crop",
+    "max_stack": 99,
+    "icon_shape": "root",
+    "icon_color": "#d97f3c",
+    "value": 6
+  },
+  {
+    "id": "traveler_torch",
+    "name": "Traveler's Torch",
+    "description": "Reed wick, amber resin, greenwood haft. Sheds a brave little light.",
+    "category": "tool",
+    "max_stack": 5,
+    "icon_shape": "torch",
+    "icon_color": "#ffb44f",
+    "value": 12
+  },
+  {
+    "id": "bridge_planks",
+    "name": "Bridge Plank Bundle",
+    "description": "Six fitted planks, lashed and ready to lay across a gap.",
+    "category": "craft",
+    "max_stack": 10,
+    "icon_shape": "planks",
+    "icon_color": "#b58a52",
+    "value": 18
+  }
+]

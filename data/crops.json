@@ -1,0 +1,13 @@
+[
+  {
+    "id": "sunroot",
+    "name": "Sunroot",
+    "seed_item_id": "sunroot_seed",
+    "harvest_item_id": "sunroot",
+    "grow_minutes": 30.0,
+    "stages": 3,
+    "harvest_yield": 2,
+    "moisture_decay_per_minute": 0.7,
+    "stage_names": ["seeded", "sprouting", "leafing", "ready"]
+  }
+]
