@@ -17,3 +17,11 @@ Status: NOT APPROVED. Fix loop iteration 2.
   texture 1, PBR 2, style 3, import 4, readability 4, licence 5. <90 gate.
 Next: procedural PBR texture set (fabric weave, leather grain, skin subtle),
 face refinement, pose/animation QA in Godot, runtime LOD.
+## v2 redesign iteration
+Improved: 7-head proportions, fingers/thumb, fitted guards, embedded fabric/
+leather/hair/skin PBR textures, real UVs, refined face parts.
+Remaining MAJOR: face still primitive-assembled, clothing folds/seams minimal,
+hair locks stiff, materials bright. Rubric ~55/100. NOT APPROVED.
+Capability note: part-assembly procedural modelling has a quality ceiling;
+next step is licensed CC0 base-mesh research (e.g. MakeHuman/MPFB CC0) or
+Blender sculpt workflow, per directive section 5.
