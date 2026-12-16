@@ -1,0 +1,9 @@
+[
+  {"id": "bloom", "name": "Bloom", "domain": "Growth, Roots and Renewal"},
+  {"id": "tide", "name": "Tide", "domain": "Water, Currents and Change"},
+  {"id": "ember", "name": "Ember", "domain": "Warmth, Transformation and Craft"},
+  {"id": "gale", "name": "Gale", "domain": "Wind, Sound and Movement"},
+  {"id": "stone", "name": "Stone", "domain": "Foundation, Endurance and History"},
+  {"id": "veil", "name": "Veil", "domain": "Reflection, Dreams and Hidden Paths"},
+  {"id": "echo", "name": "Echo", "domain": "Sound, Memory and Pattern"}
+]
