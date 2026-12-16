@@ -252,3 +252,26 @@ Traceability: [B§n] = Bible section; [A§X] = Addendum section. Status for all:
 - CANON-071 Conflicts presented to owner, never silently resolved; owner approval for downloads/plugins/push/signing. [A§K]
 - CANON-072 Exactly one `(latest) ` report in `reports/`; historical reports preserved. [A§K]
 - CANON-073 Test reporting as PASS/FAIL/NOT RUN with device evidence for performance claims. [A§I, A§J; B§27, B§34]
+
+## Owner decisions
+- **C-01 RESOLVED 2026-12-17 (owner): Bible-first.** Presentation choice
+  including neutral, one shared rig with body-shape variants, pronouns
+  optional/selectable. Addendum mandatory male/female distinct models
+  superseded by owner ruling.
+- **C-02 RESOLVED 2026-12-17 (owner): Hybrid.** Field-journal identity is
+  the base (Bible §24) with regional accents; optional palette themes
+  available to everyone in settings, never tied to presentation/gender.
+- **C-03 RESOLVED 2026-12-17 (owner): Hybrid.** No grindable overall level;
+  milestone titles/ranks from story + restoration milestones, identity only,
+  never gating content. Skill paths + activity XP remain (Bible §15).
+- **C-04 RESOLVED 2026-12-17 (owner): Hybrid.** Six Bible skill paths
+  (Wayfinder, Gardener, Artisan, Naturalist, Delver, Warden); Resonance
+  mastery tracked separately per Resonance, not a skill path.
+- **C-05 RESOLVED 2026-12-17 (owner): Story unlocks, mastery deepens.**
+  Resonances + core abilities from chapters; mastery unlocks optional
+  refinements/recipes/passives only, never story-critical abilities.
+- **C-06 RESOLVED 2026-12-17 (owner): Merged gates.** M2 must pass both
+  benchmark visual quality and a complete playable region loop before
+  broad province production.
+- **C-07 RESOLVED 2026-12-17 (owner): Bible-first.** Third-person default
+  plus first-person toggle delivered in M2; controller FP-ready from M1.
