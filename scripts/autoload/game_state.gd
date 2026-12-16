@@ -82,19 +82,16 @@ func _install_input_actions() -> void:
 
 
 func _add_action(action: String, keys: Array) -> void:
-	if not InputMap.has_action(action):
-		InputMap.add_action(action, 0.2)
-		for k in keys:
-			var ev := InputEventKey.new()
-			ev.physical_keycode = int(k)
-			InputMap.action_add_event(action, ev)
-	# A controller stick and d-pad should also drive movement without setup.
-	if action in ["move_forward", "move_back", "move_left", "move_right"]:
-		_add_joy_axis_if_missing(action)
-
-
-func _add_joy_axis_if_missing(_action: String) -> void:
-	pass  # Gamepad is supported through the actions above; touch is first-class.
+	if InputMap.has_action(action):
+		return
+	InputMap.add_action(action, 0.2)
+	for k in keys:
+		var ev := InputEventKey.new()
+		# `k` is a KEY_* constant (a Key enum value). Passing the Variant straight
+		# through keeps the enum type intact; wrapping it in int() triggered
+		# INT_AS_ENUM_WITHOUT_CAST and stripped the very type the property wants.
+		ev.physical_keycode = k
+		InputMap.action_add_event(action, ev)
 
 
 # ------------------------------------------------------------------- profile ---
@@ -343,7 +340,9 @@ func abs_minutes() -> float:
 
 func clock_text() -> String:
 	var total := int(minute_of_day)
-	var h := (total / 60) % 24
+	# Whole hours are intended here, but floori(float/60) states it explicitly and
+	# avoids INTEGER_DIVISION truncating silently if the base ever changes.
+	var h := floori(float(total) / 60.0) % 24
 	var m := total % 60
 	var suffix := "am" if h < 12 else "pm"
 	var h12 := h % 12

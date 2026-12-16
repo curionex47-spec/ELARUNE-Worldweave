@@ -6,8 +6,6 @@ extends Node3D
 ## two birds — with one slowly drifting camera. No settlement population, no
 ## gameplay simulation, nothing expensive: it should feel alive, not busy.
 
-const SCENE := 4
-
 var _camera: Camera3D
 var _time: float = 0.0
 var _ui: CanvasLayer
@@ -55,7 +53,7 @@ func _build_diorama() -> void:
 	batch.box_at(lodge + Vector3(-2.2, 2.3, 2.95), Vector3(1.4, 1.1, 0.12), 0.0, c["window"], "glow_warm")
 	batch.box_at(lodge + Vector3(2.0, 2.3, 2.95), Vector3(1.4, 1.1, 0.12), 0.0, c["window"], "glow_warm")
 	batch.box_at(lodge + Vector3(0, 2.0, 4.4), Vector3(0.2, 2.4, 0.2), 0.0, c["timber_dark"], "wood")
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		batch.box_at(lodge + Vector3(sx * 2.2, 2.4, 3.9), Vector3(0.44, 0.5, 0.44), 0.0, c["brass"], "stone")
 		batch.box_at(lodge + Vector3(sx * 2.2, 2.38, 3.9), Vector3(0.3, 0.34, 0.3), 0.0, c["window"], "glow_warm")
 
@@ -111,10 +109,10 @@ func _build_environment() -> void:
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.07, 0.10, 0.18)
-	sky_mat.sky_horizon_color = Color(0.30, 0.30, 0.40)
-	sky_mat.ground_bottom_color = Color(0.03, 0.04, 0.06)
-	sky_mat.ground_horizon_color = Color(0.16, 0.16, 0.22)
+	sky_mat.sky_top_color = Color(0.13, 0.17, 0.32)
+	sky_mat.sky_horizon_color = Color(0.58, 0.46, 0.52)
+	sky_mat.ground_bottom_color = Color(0.06, 0.07, 0.11)
+	sky_mat.ground_horizon_color = Color(0.26, 0.22, 0.28)
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	env.sky = sky
@@ -123,7 +121,7 @@ func _build_environment() -> void:
 	env.ambient_light_energy = 0.85
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.16, 0.18, 0.26)
+	env.fog_light_color = Color(0.28, 0.26, 0.34)
 	env.fog_density = 0.010
 	env.fog_aerial_perspective = 0.3
 	env.glow_enabled = String(ThemeService.get_setting("quality")) != "low"
@@ -134,7 +132,7 @@ func _build_environment() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation = Vector3(deg_to_rad(-24.0), deg_to_rad(226.0), 0.0)
-	sun.light_color = Color(0.68, 0.76, 0.98)
+	sun.light_color = Color(0.92, 0.84, 0.88)
 	sun.light_energy = 0.55
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 45.0
@@ -212,7 +210,7 @@ func _build_ui() -> void:
 	_ui.add_child(root)
 
 	var scrim := ColorRect.new()
-	scrim.color = Color(0.03, 0.04, 0.06, 0.34)
+	scrim.color = Color(0.03, 0.04, 0.06, 0.22)
 	scrim.set_anchors_preset(Control.PRESET_LEFT_WIDE)
 	scrim.anchor_right = 0.46
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -428,7 +426,7 @@ func _make_overlay(title_text: String, keep: bool = false) -> Control:
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	_ui.add_child(root)
 	var bg := ColorRect.new()
-	bg.color = Color(0.03, 0.04, 0.06, 0.72)
+	bg.color = Color(0.03, 0.04, 0.06, 0.62)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(bg)
 	var center := CenterContainer.new()

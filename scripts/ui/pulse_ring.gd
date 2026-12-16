@@ -20,7 +20,6 @@ func _ready() -> void:
 func pulse(direction_world: Vector3, camera: Camera3D) -> void:
 	active = true
 	if camera != null:
-		var p := camera.global_position
 		var forward := -camera.global_transform.basis.z
 		var right := camera.global_transform.basis.x
 		var flat_f := Vector2(forward.x, forward.z).normalized()

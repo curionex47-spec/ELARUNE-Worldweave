@@ -41,6 +41,7 @@ func _ready() -> void:
 	_build_terrain()
 	_build_settlement()
 	_build_props()
+	_build_imported_assets()
 	_spawn_residents()
 	_spawn_wildlife()
 	_spawn_player()
@@ -91,7 +92,6 @@ func _build_settlement() -> void:
 	var static_root := Node3D.new()
 	static_root.name = "VillageStatic"
 	add_child(static_root)
-	var c := WorldMaterials.palette()
 
 	# --- the Wayfinder's Lodge (enterable) ---
 	var lodge_pos := Vector3(-8.0, terrain.height_at(-8.0, -12.0), -12.0)
@@ -111,7 +111,7 @@ func _build_settlement() -> void:
 
 	# --- street furniture ---
 	PropKit.well(batch, Vector3(1.5, terrain.height_at(1.5, -2.0), -2.0))
-	for lx in [-22.0, -11.0, 3.0, 15.0, 28.0]:
+	for lx: float in [-22.0, -11.0, 3.0, 15.0, 28.0]:
 		PropKit.lantern_post(batch, Vector3(lx, terrain.height_at(lx, 1.8), 1.8), 0.0)
 	PropKit.signpost(batch, Vector3(-2.0, terrain.height_at(-2.0, 1.6), 1.6), 0.0, 2)
 	PropKit.signpost(batch, Vector3(12.5, terrain.height_at(12.5, 9.0), 9.0), 0.0, 1)
@@ -201,8 +201,6 @@ func _make_prop(kind: String, pos: Vector3, yaw: float, extra: Dictionary = {}) 
 
 
 func _build_props() -> void:
-	var c := WorldMaterials.palette()
-
 	# Gathering: greenwood along the Millrace bank.
 	for i in 6:
 		var x := -30.0 + 11.0 * float(i)
@@ -294,6 +292,130 @@ func _build_props() -> void:
 	add_child(approach_root)
 	approach_batch.commit_visual(approach_root)
 	approach_batch.commit_body(approach_root)
+
+
+# --------------------------------------------------------- imported assets ---
+
+const ASSET_PLACEMENT_PATH := "res://data/hearthvale_asset_placement.json"
+
+var imported_root: Node3D
+var imported_report: Dictionary = {}
+
+
+## Places the licence-cleared CC0 GLB models authored in
+## data/hearthvale_asset_placement.json. Every placement is optional: a model
+## that is missing, unexported or fails to parse is skipped and the procedural
+## geometry from PropKit keeps standing in its place, so the slice still runs.
+func _build_imported_assets() -> void:
+	imported_root = Node3D.new()
+	imported_root.name = "ImportedAssets"
+	add_child(imported_root)
+
+	if not FileAccess.file_exists(ASSET_PLACEMENT_PATH):
+		push_warning("Hearthvale: %s is missing; imported assets skipped." % ASSET_PLACEMENT_PATH)
+		return
+	var file := FileAccess.open(ASSET_PLACEMENT_PATH, FileAccess.READ)
+	if file == null:
+		push_warning("Hearthvale: placement table could not be opened.")
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not (parsed is Dictionary):
+		push_warning("Hearthvale: placement table is not a JSON object.")
+		return
+	var placements: Variant = (parsed as Dictionary).get("placements", [])
+	if not (placements is Array):
+		return
+	var rows := placements as Array
+
+	AssetKit.begin(rows.size(), OS.is_debug_build())
+	var placed := 0
+	var skipped := 0
+	var seen_ids: Dictionary = {}
+	for index in rows.size():
+		var raw: Variant = rows[index]
+		if not (raw is Dictionary):
+			AssetKit.note_skip("invalid_transform", "row_%d" % index)
+			skipped += 1
+			continue
+		var entry := raw as Dictionary
+		var model := str(entry.get("model", ""))
+		var placement_id := str(entry.get("poi", "placement_%d" % index))
+		if model.is_empty() or seen_ids.has(placement_id):
+			AssetKit.note_skip("duplicate_or_invalid_id", placement_id, model)
+			skipped += 1
+			continue
+		seen_ids[placement_id] = true
+		var scale_mult := float(entry.get("scale", 1.0))
+		var yaw := float(entry.get("yaw", 0.0))
+		var interior := bool(entry.get("interior", false))
+		var ignore_guards := bool(entry.get("ignore_guards", false))
+		var pos := Vector3.ZERO
+
+		if str(entry.get("at", "world")) == "anchor":
+			var anchor_name := str(entry.get("anchor", ""))
+			if not anchors.has(anchor_name):
+				AssetKit.note_skip("bounds_or_terrain", placement_id, model)
+				skipped += 1
+				continue
+			var anchor_value: Variant = anchors[anchor_name]
+			if anchor_value is Array:
+				var list := anchor_value as Array
+				var idx := int(entry.get("index", 0))
+				if idx < 0 or idx >= list.size():
+					AssetKit.note_skip("bounds_or_terrain", placement_id, model)
+					skipped += 1
+					continue
+				var item: Variant = list[idx]
+				if not (item is Vector3):
+					AssetKit.note_skip("bounds_or_terrain", placement_id, model)
+					skipped += 1
+					continue
+				pos = item
+			elif anchor_value is Vector3:
+				pos = anchor_value
+			else:
+				AssetKit.note_skip("bounds_or_terrain", placement_id, model)
+				skipped += 1
+				continue
+			var offset: Variant = entry.get("offset", [0.0, 0.0, 0.0])
+			if offset is Array and (offset as Array).size() == 3:
+				var off := offset as Array
+				pos += Vector3(float(off[0]), float(off[1]), float(off[2]))
+		else:
+			var x := float(entry.get("x", 0.0))
+			var z := float(entry.get("z", 0.0))
+			var lift := float(entry.get("y", 0.0))
+			if not interior and not ignore_guards:
+				# Ground-level props must stay out of the Millrace.
+				if lift < 1.0 and absf(z - terrain.stream_center_z(x)) < 4.5:
+					AssetKit.note_skip("stream_guard", placement_id, model, Vector3(x, lift, z))
+					skipped += 1
+					continue
+				# Only solid props must stay clear of the walking path: paving,
+				# lanterns and ground cover belong on it.
+				if bool(entry.get("collision", false)) and terrain.path_weight(x, z) > 0.6:
+					AssetKit.note_skip("path_guard", placement_id, model, Vector3(x, lift, z))
+					skipped += 1
+					continue
+			pos = Vector3(x, terrain.height_at(x, z) + lift, z)
+
+		var node: Node3D = AssetKit.spawn(model, imported_root, pos, yaw, scale_mult, placement_id)
+		if node == null:
+			skipped += 1
+			continue
+		placed += 1
+		if bool(entry.get("collision", false)):
+			AssetKit.add_collision(node, model, scale_mult)
+		var light_energy := float(entry.get("light", 0.0))
+		if light_energy > 0.0:
+			AssetKit.add_light(node, light_energy)
+
+	imported_report = AssetKit.report()
+	imported_report["authored"] = rows.size()
+	imported_report["placed"] = placed
+	imported_report["skipped"] = skipped
+	print(AssetKit.summary())
 
 
 func _build_repaired_bridge(animate: bool) -> void:
@@ -397,13 +519,53 @@ func _spawn_player() -> void:
 	var yaw := 0.0
 	var cp := GameState.checkpoint_transform()
 	var cp_pos: Vector3 = cp["position"]
-	if cp_pos.length() > 1.0:
+	if cp_pos.length() > 1.0 and _checkpoint_is_sane(cp_pos):
 		spawn = cp_pos
 		yaw = float(cp["yaw"])
+	elif cp_pos.length() > 1.0:
+		push_warning("[Hearthvale] ignored an out-of-bounds checkpoint at %s" % str(cp_pos))
 	player.teleport(spawn, yaw)
+	player.set_spawn_point(spawn)
 	player.setup(GameState.appearance, bool(ThemeService.get_setting("first_person")))
 	player.interaction_source = self
 	player.moved.connect(_on_player_moved)
+	_snap_player_to_ground.call_deferred()
+
+
+## A checkpoint is only trusted if it is inside the valley and at a height the
+## terrain can actually support. A position saved mid-fall would otherwise be
+## restored forever, which is how the Wayfarer could start below the world.
+func _checkpoint_is_sane(pos: Vector3) -> bool:
+	if not pos.is_finite():
+		return false
+	if absf(pos.x) > 80.0 or absf(pos.z) > 80.0:
+		return false
+	var ground: float = terrain.height_at(pos.x, pos.z)
+	return pos.y >= ground - 0.6 and pos.y <= ground + 12.0
+
+
+## Drops the Wayfarer onto the first solid surface below the spawn point, so a
+## spawn can never start inside a hill or under the terrain mesh.
+func _snap_player_to_ground() -> void:
+	await get_tree().physics_frame
+	if player == null or not is_instance_valid(player):
+		return
+	var space := get_world_3d().direct_space_state
+	var from := player.global_position + Vector3(0.0, 6.0, 0.0)
+	var to := player.global_position + Vector3(0.0, -40.0, 0.0)
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	var exclude: Array[RID] = [player.get_rid()]
+	query.exclude = exclude
+	query.collide_with_bodies = true
+	var hit: Dictionary = space.intersect_ray(query)
+	if hit.is_empty():
+		push_warning("[Hearthvale] spawn raycast found no ground below %s" % str(player.global_position))
+		return
+	var point: Vector3 = hit["position"]
+	var landing := point + Vector3(0.0, 0.25, 0.0)
+	var yaw: float = player.body.rotation.y if player.body != null else 0.0
+	player.teleport(landing, yaw)
+	player.set_spawn_point(landing)
 
 
 func _on_player_moved(distance: float) -> void:

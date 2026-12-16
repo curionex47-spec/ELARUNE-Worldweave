@@ -33,7 +33,7 @@ static func lodge_enterable(batch: GeoBatch, origin: Vector3, yaw: float) -> Dic
 	batch.collider_box(at.call(Vector3(0, 0.3 + wall_h * 0.5, -d * 0.5)), Vector3(w + t, wall_h, t), yaw)
 
 	# Side walls.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		batch.box_at(at.call(Vector3(sx * w * 0.5, 0.3 + wall_h * 0.5, 0)), Vector3(t, wall_h, d + t), yaw, c["plaster"], "matte")
 		batch.collider_box(at.call(Vector3(sx * w * 0.5, 0.3 + wall_h * 0.5, 0)), Vector3(t, wall_h, d + t), yaw)
 		# A window opening on each side wall, read as a bright panel.
@@ -41,8 +41,8 @@ static func lodge_enterable(batch: GeoBatch, origin: Vector3, yaw: float) -> Dic
 
 	# Front wall in two segments, leaving a 1.7 m doorway at local x = 0.
 	var side_w := (w - 1.7) * 0.5
-	for sx2 in [-1.0, 1.0]:
-		var cx := sx2 * (1.7 * 0.5 + side_w * 0.5)
+	for sx2: float in [-1.0, 1.0]:
+		var cx: float = sx2 * (1.7 * 0.5 + side_w * 0.5)
 		batch.box_at(at.call(Vector3(cx, 0.3 + wall_h * 0.5, d * 0.5)), Vector3(side_w, wall_h, t), yaw, c["plaster"], "matte")
 		batch.collider_box(at.call(Vector3(cx, 0.3 + wall_h * 0.5, d * 0.5)), Vector3(side_w, wall_h, t), yaw)
 	# Lintel over the door.
@@ -50,8 +50,8 @@ static func lodge_enterable(batch: GeoBatch, origin: Vector3, yaw: float) -> Dic
 	batch.collider_box(at.call(Vector3(0, 0.3 + 2.35 + 0.42, d * 0.5)), Vector3(1.8, 0.85, t), yaw)
 
 	# Timber frame read: corner posts, sill beam, top plate.
-	for sx3 in [-1.0, 1.0]:
-		for sz in [-1.0, 1.0]:
+	for sx3: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
 			batch.box_at(at.call(Vector3(sx3 * w * 0.5, 0.3 + wall_h * 0.5, sz * d * 0.5)),
 				Vector3(0.4, wall_h + 0.2, 0.4), yaw, c["timber_dark"], "wood")
 	batch.box_at(at.call(Vector3(0, 0.42, 0)), Vector3(w + 0.4, 0.24, d + 0.4), yaw, c["timber_dark"], "wood")
@@ -68,11 +68,11 @@ static func lodge_enterable(batch: GeoBatch, origin: Vector3, yaw: float) -> Dic
 	# Veranda deck outside the front wall.
 	batch.box_at(at.call(Vector3(0, 0.12, d * 0.5 + 1.6)), Vector3(9.6, 0.32, 3.2), yaw, c["timber_light"], "wood")
 	batch.collider_box(at.call(Vector3(0, 0.14, d * 0.5 + 1.6)), Vector3(9.6, 0.36, 3.2), yaw)
-	for sx4 in [-1.0, 1.0]:
+	for sx4: float in [-1.0, 1.0]:
 		batch.box_at(at.call(Vector3(sx4 * 4.4, 1.55, d * 0.5 + 3.05)), Vector3(0.26, 3.1, 0.26), yaw, c["timber_dark"], "wood")
 		batch.collider_box(at.call(Vector3(sx4 * 4.4, 1.55, d * 0.5 + 3.05)), Vector3(0.3, 3.1, 0.3), yaw)
 	batch.box_at(at.call(Vector3(0, 3.2, d * 0.5 + 3.0)), Vector3(9.4, 0.26, 3.4), yaw, c["thatch_dark"], "matte")
-	for sx5 in [-2.2, 2.2]:
+	for sx5: float in [-2.2, 2.2]:
 		batch.box_at(at.call(Vector3(sx5, 2.55, d * 0.5 + 2.4)), Vector3(0.42, 0.5, 0.42), yaw, c["brass"], "stone")
 		batch.box_at(at.call(Vector3(sx5, 2.53, d * 0.5 + 2.4)), Vector3(0.3, 0.34, 0.3), yaw, c["window"], "glow_warm")
 
@@ -109,12 +109,15 @@ static func timber_house(batch: GeoBatch, origin: Vector3, yaw: float, variant: 
 	# Main walls, slightly inset.
 	batch.box_at(at.call(Vector3(0, 0.56 + wall_h * 0.5, 0)), Vector3(w, wall_h, d), yaw, plaster, "matte")
 	# Corner posts and mid beams: the timber frame read.
-	for sx in [-1.0, 1.0]:
-		for sz in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
 			batch.box_at(at.call(Vector3(sx * (w * 0.5 + 0.04), 0.56 + wall_h * 0.5, sz * (d * 0.5 + 0.04))),
 				Vector3(0.34, wall_h + 0.1, 0.34), yaw, c["timber_dark"], "wood")
 		batch.box_at(at.call(Vector3(sx * (w * 0.5 + 0.03), 0.56 + wall_h * 0.5, 0)),
 			Vector3(0.22, wall_h, 0.22), yaw, c["timber_warm"], "wood")
+	# Mid beams on the local +/-Z faces belong to their own axis loop: `sz` only
+	# exists inside the corner-post loop above, which is what broke the parse.
+	for sz: float in [-1.0, 1.0]:
 		batch.box_at(at.call(Vector3(0, 0.56 + wall_h * 0.5, sz * (d * 0.5 + 0.03))),
 			Vector3(0.22, wall_h, 0.22), yaw, c["timber_warm"], "wood")
 	batch.box_at(at.call(Vector3(0, 0.66, 0)), Vector3(w + 0.5, 0.22, d + 0.5), yaw, c["timber_dark"], "wood")
@@ -136,12 +139,12 @@ static func timber_house(batch: GeoBatch, origin: Vector3, yaw: float, variant: 
 	batch.box_at(at.call(door_local + Vector3(0.34, 0.05, 0.10)), Vector3(0.1, 0.1, 0.06), yaw, c["brass"], "stone")
 
 	# Two windows on the front, one on each side.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		var wl := Vector3(sx * w * 0.27, 0.56 + 1.65, d * 0.5 + 0.08)
 		batch.box_at(at.call(wl), Vector3(1.15, 1.05, 0.1), yaw, c["timber_dark"], "wood")
 		batch.box_at(at.call(wl + Vector3(0, 0.0, 0.05)), Vector3(0.95, 0.85, 0.05), yaw, c["window"], "glow_warm")
 		batch.box_at(at.call(wl + Vector3(0, 0.0, 0.09)), Vector3(0.07, 0.85, 0.04), yaw, c["timber_dark"], "wood")
-	for sz in [-1.0, 1.0]:
+	for sz: float in [-1.0, 1.0]:
 		var wl2 := Vector3(w * 0.5 + 0.06, 0.56 + 1.7, sz * d * 0.25)
 		batch.box_at(at.call(wl2), Vector3(0.1, 0.95, 1.0), yaw, c["timber_dark"], "wood")
 		batch.box_at(at.call(wl2 + Vector3(0.05, 0.0, 0.0)), Vector3(0.05, 0.78, 0.82), yaw, c["window"], "glow_warm")
@@ -152,7 +155,7 @@ static func timber_house(batch: GeoBatch, origin: Vector3, yaw: float, variant: 
 
 	# Porch deck and small awning.
 	batch.box_at(at.call(Vector3(0, 0.16, d * 0.5 + 1.1)), Vector3(3.2, 0.3, 2.2), yaw, c["timber_light"], "wood")
-	for sx2 in [-1.0, 1.0]:
+	for sx2: float in [-1.0, 1.0]:
 		batch.box_at(at.call(Vector3(sx2 * 1.35, 1.25, d * 0.5 + 2.0)), Vector3(0.2, 2.2, 0.2), yaw, c["timber_dark"], "wood")
 	batch.box_at(at.call(Vector3(0, 2.45, d * 0.5 + 1.6)), Vector3(3.4, 0.18, 2.4), yaw, roof_dark, "matte")
 
@@ -185,7 +188,7 @@ static func lodge(batch: GeoBatch, origin: Vector3, yaw: float) -> Dictionary:
 	batch.box_at(at.call(Vector3(0, 3.5, 5.9)), Vector3(10.2, 0.22, 3.6), yaw, c["thatch_dark"], "matte")
 
 	# Lanterns under the veranda beam.
-	for sx in [-3.4, 3.4]:
+	for sx: float in [-3.4, 3.4]:
 		batch.box_at(at.call(Vector3(sx, 2.7, 6.6)), Vector3(0.5, 0.6, 0.5), yaw, c["brass"], "stone")
 		batch.box_at(at.call(Vector3(sx, 2.68, 6.6)), Vector3(0.36, 0.42, 0.36), yaw, c["window"], "glow_warm")
 
@@ -221,7 +224,7 @@ static func well(batch: GeoBatch, origin: Vector3) -> void:
 	var c := p()
 	batch.cylinder(Transform3D(Basis(), origin + Vector3(0, 0.45, 0)), 1.35, 0.9, 10, c["stone_wall"], "stone")
 	batch.cylinder(Transform3D(Basis(), origin + Vector3(0, 0.92, 0)), 1.12, 0.1, 10, Color(0.20, 0.26, 0.30), "gloss")
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		batch.box_at(origin + Vector3(sx * 1.0, 1.8, 0), Vector3(0.22, 1.9, 0.22), 0.0, c["timber_dark"], "wood")
 	batch.prism(Transform3D(Basis(Vector3.UP, PI * 0.5), origin + Vector3(0, 2.7, 0)), 2.4, 0.9, 2.6, c["thatch"], "matte")
 	batch.collider_box(origin + Vector3(0, 0.6, 0), Vector3(2.7, 1.2, 2.7))
@@ -319,7 +322,7 @@ static func shrine(batch: GeoBatch, origin: Vector3, yaw: float) -> Dictionary:
 	batch.box_at(at.call(Vector3(0, 0.2, 0)), Vector3(9.0, 0.4, 7.0), yaw, c["shrine_stone"], "stone")
 	batch.box_at(at.call(Vector3(0, 0.52, 0)), Vector3(7.4, 0.24, 5.6), yaw, c["stone_shade"], "stone")
 	# Two pillars and a lintel.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		batch.box_at(at.call(Vector3(sx * 2.6, 2.2, -1.6)), Vector3(1.0, 3.6, 1.0), yaw, c["shrine_stone"], "stone")
 		batch.collider_box(at.call(Vector3(sx * 2.6, 2.2, -1.6)), Vector3(1.0, 3.6, 1.0), yaw)
 	batch.box_at(at.call(Vector3(0, 4.15, -1.6)), Vector3(6.4, 0.7, 1.2), yaw, c["shrine_stone"], "stone")
@@ -360,7 +363,7 @@ static func bridge(batch: GeoBatch, from: Vector3, to: Vector3, width: float = 2
 		pos.y = y
 		batch.box_at(pos, Vector3(width, 0.18, length / span + 0.06), yaw, c["timber_light"], "wood")
 	# Stringers and rails.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		var side := Vector3(cos(yaw), 0.0, -sin(yaw)) * (width * 0.5 - 0.1) * float(sx)
 		var mid := (from + to) * 0.5
 		mid.y = y - 0.24

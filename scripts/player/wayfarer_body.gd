@@ -20,9 +20,6 @@ var _cape: Node3D
 
 var _phase: float = 0.0
 var _breathe: float = 0.0
-var _lean: float = 0.0
-var _bob: float = 0.0
-var _head_pitch: float = 0.0
 
 
 func configure(new_appearance: Dictionary) -> void:
@@ -108,16 +105,30 @@ func _build() -> void:
 	_head.position = Vector3(0, 0.66, 0)
 	_torso.add_child(_head)
 	var hb := GeoBatch.new()
-	hb.box_at(Vector3(0, 0.06, 0), Vector3(0.13, 0.12, 0.13), 0.0, skin.darkened(0.06), "soft")
-	hb.box_at(Vector3(0, 0.23, 0), Vector3(0.28, 0.28, 0.26), 0.0, skin, "soft")
-	hb.box_at(Vector3(0, 0.19, 0.14), Vector3(0.06, 0.05, 0.04), 0.0, skin.darkened(0.10), "soft")
-	for sx in [-1.0, 1.0]:
-		hb.box_at(Vector3(sx * 0.075, 0.25, 0.135), Vector3(0.05, 0.045, 0.02), 0.0,
-			Color(0.18, 0.16, 0.18), "gloss")
-		hb.box_at(Vector3(sx * 0.145, 0.23, 0.0), Vector3(0.03, 0.07, 0.06), 0.0, skin, "soft")
-		# Hair
-	hb.box_at(Vector3(0, 0.34, -0.01), Vector3(0.30, 0.12, 0.28), 0.0, hair, "soft")
+	# Neck.
+	hb.box_at(Vector3(0, 0.02, 0), Vector3(0.09, 0.10, 0.09), 0.0, skin.darkened(0.08), "soft")
+	# Face.
+	hb.box_at(Vector3(0, 0.235, 0), Vector3(0.28, 0.28, 0.26), 0.0, skin, "soft")
+	# Jaw line reads slightly narrower so the head is not a cube.
+	hb.box_at(Vector3(0, 0.13, 0.01), Vector3(0.23, 0.11, 0.24), 0.0, skin.darkened(0.05), "soft")
+	# Nose.
+	hb.box_at(Vector3(0, 0.21, 0.145), Vector3(0.05, 0.055, 0.03), 0.0, skin.darkened(0.10), "soft")
+	# Eyes with a readable iris; the frame picks the iris colour.
+	var iris := Color(0.16, 0.22, 0.30) if not female else Color(0.34, 0.20, 0.24)
+	for sx2: float in [-1.0, 1.0]:
+		hb.box_at(Vector3(sx2 * 0.075, 0.26, 0.135), Vector3(0.055, 0.05, 0.015), 0.0, Color(0.96, 0.94, 0.90), "gloss")
+		hb.box_at(Vector3(sx2 * 0.075, 0.25, 0.143), Vector3(0.024, 0.026, 0.012), 0.0, iris, "gloss")
+		# Brow.
+		hb.box_at(Vector3(sx2 * 0.075, 0.295, 0.133), Vector3(0.06, 0.016, 0.02), 0.0, hair.darkened(0.2), "soft")
+	# Mouth line.
+	hb.box_at(Vector3(0, 0.145, 0.142), Vector3(0.07, 0.014, 0.012), 0.0, skin.darkened(0.22), "soft")
+	# Ears.
+	for sx3: float in [-1.0, 1.0]:
+		hb.box_at(Vector3(sx3 * 0.146, 0.22, 0.0), Vector3(0.026, 0.06, 0.03), 0.0, skin.darkened(0.05), "soft")
+	# Hair.
+	hb.box_at(Vector3(0, 0.34, -0.01), Vector3(0.31, 0.13, 0.29), 0.0, hair, "soft")
 	hb.box_at(Vector3(0, 0.28, -0.13), Vector3(0.28, 0.20, 0.10), 0.0, hair, "soft")
+	hb.box_at(Vector3(0, 0.395, -0.02), Vector3(0.30, 0.05, 0.28), 0.0, hair.lightened(0.05), "soft")
 	var hair_style := int(appearance.get("hair", 0))
 	match hair_style:
 		0:
@@ -131,10 +142,16 @@ func _build() -> void:
 	hb.commit_visual(_head)
 
 	# --- arms ----------------------------------------------------------------
-	_arm_l = _limb("ArmL", Vector3(-shoulder * 0.52, 0.58, 0), skin, main, trim, 0.30, p)
-	_arm_r = _limb("ArmR", Vector3(shoulder * 0.52, 0.58, 0), skin, main, trim, 0.30, p)
+	_arm_l = _limb("ArmL", Vector3(-shoulder * 0.52, 0.58, 0), skin, main, trim, 0.30)
+	_arm_r = _limb("ArmR", Vector3(shoulder * 0.52, 0.58, 0), skin, main, trim, 0.30)
 	_torso.add_child(_arm_l)
 	_torso.add_child(_arm_r)
+
+	# Belt at the waist.
+	var belt := GeoBatch.new()
+	belt.box_at(Vector3(0, 0.24, 0.0), Vector3(hip + 0.03, 0.05, 0.28), 0.0, p["timber_dark"].lightened(0.05), "wood")
+	belt.box_at(Vector3(0, 0.24, 0.15), Vector3(0.07, 0.05, 0.02), 0.0, Color(0.85, 0.75, 0.45), "gloss")
+	belt.commit_visual(_torso)
 
 	# --- legs ----------------------------------------------------------------
 	var leg_x := hip * 0.28
@@ -154,16 +171,16 @@ func _build() -> void:
 	cb.commit_visual(_cape)
 
 
-func _limb(node_name: String, pos: Vector3, skin: Color, sleeve: Color, trim: Color, length: float,
-		p: Dictionary) -> Node3D:
+func _limb(node_name: String, pos: Vector3, skin: Color, sleeve: Color, trim: Color, length: float) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.name = node_name
 	pivot.position = pos
 	var b := GeoBatch.new()
 	b.box_at(Vector3(0, -length * 0.5, 0), Vector3(0.15, length, 0.15), 0.0, sleeve, "soft")
 	b.box_at(Vector3(0, -length - 0.02, 0), Vector3(0.13, 0.06, 0.13), 0.0, trim, "soft")
-	b.box_at(Vector3(0, -length - 0.22, 0), Vector3(0.12, 0.34, 0.12), 0.0, skin, "soft")
-	b.box_at(Vector3(0, -length - 0.42, 0.01), Vector3(0.13, 0.14, 0.15), 0.0, skin.darkened(0.06), "soft")
+	b.box_at(Vector3(0, -length - 0.22, 0), Vector3(0.12, 0.30, 0.12), 0.0, skin, "soft")
+	# Hand.
+	b.box_at(Vector3(0, -length - 0.46, 0.0), Vector3(0.10, 0.10, 0.11), 0.0, skin.lightened(0.03), "soft")
 	b.commit_visual(pivot)
 	return pivot
 

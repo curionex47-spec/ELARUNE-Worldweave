@@ -243,6 +243,186 @@ def check_variant_inference(path: Path, src: str) -> None:
            "no ':=' on Variant-returning expressions" if not hits else str(hits))
 
 
+
+# ------------------------------------- 2c. GDScript scope and loop-variable typing
+# TWO confirmed editor errors came from this exact family:
+#   (1) `var cx := sx2 * ...` where sx2 came from `for sx2 in [-1.0, 1.0]`
+#       -> an untyped literal Array, so the element is Variant and `:=` cannot infer.
+#   (2) `sz` used at the `for sx` indent level, outside the `for sz` body
+#       -> "Identifier sz not declared in the current scope".
+# These checks model both, per file, with indentation-aware block ranges.
+
+FOR_DECL = re.compile(
+    r"^(?P<indent>\t*)for\s+(?P<var>\w+)(?:\s*:\s*[\w\[\]]+)?\s+in\s+(?P<iter>.+?)\s*:\s*(?:#.*)?$"
+)
+BARE_ARRAY_DECL = re.compile(r"^\s*var\s+(\w+)\s*:\s*(?:Array|Dictionary)\s*(?:=|$)")
+UNTYPED_INIT_DECL = re.compile(r"^\s*var\s+(\w+)\s*:=\s*(?:\[|\{|Array\.new\(\)|\{\})")
+TYPED_ARRAY_DECL = re.compile(r"^\s*var\s+(\w+)\s*:\s*Array\[")
+
+
+def _iterable_is_untyped(iter_expr: str, untyped_names: set[str]) -> bool:
+    e = iter_expr.strip()
+    if e.startswith("[") or e.startswith("{"):
+        return True
+    if e.endswith(".keys()") or e.endswith(".values()") or e.endswith(".all()"):
+        return True
+    head = re.match(r"^(\w+)$", e)
+    if head and head.group(1) in untyped_names:
+        return True
+    return False
+
+
+def check_loop_scope(path: Path, src: str) -> None:
+    lines = src.splitlines()
+    untyped: set[str] = set()
+    typed_arrays: set[str] = set()
+    for line in lines:
+        m = TYPED_ARRAY_DECL.match(line)
+        if m:
+            typed_arrays.add(m.group(1))
+            continue
+        m = BARE_ARRAY_DECL.match(line) or UNTYPED_INIT_DECL.match(line)
+        if m:
+            untyped.add(m.group(1))
+
+    leaks: list[str] = []
+    inferences: list[str] = []
+
+    for idx, line in enumerate(lines):
+        if line.strip().startswith("#"):
+            continue
+        m = FOR_DECL.match(line)
+        if not m:
+            continue
+        indent = len(m.group("indent"))
+        var = m.group("var")
+        iter_expr = m.group("iter")
+
+        # Body = following lines with greater indentation.
+        body_end = idx
+        for j in range(idx + 1, len(lines)):
+            if not lines[j].strip():
+                body_end = j
+                continue
+            if len(lines[j]) - len(lines[j].lstrip("\t")) <= indent:
+                break
+            body_end = j
+
+        # (A) scope leak: any use of `var` at indent <= its loop indent, after the body.
+        for j in range(body_end + 1, len(lines)):
+            text = lines[j]
+            if not text.strip() or text.strip().startswith("#"):
+                continue
+            cur_indent = len(text) - len(text.lstrip("\t"))
+            if cur_indent < indent:
+                break
+            if re.match(r"^\s*for\s+%s\b" % re.escape(var), text) or re.match(
+                r"^\s*var\s+%s\b" % re.escape(var), text
+            ):
+                break
+            if cur_indent <= indent and re.search(r"\b%s\b" % re.escape(var), text):
+                leaks.append(f"line {j + 1}: '{var}' used at indent {cur_indent}, declared at indent {indent}")
+
+        # (B) inference from an untyped loop element.
+        if not _iterable_is_untyped(iter_expr, untyped):
+            continue
+        for j in range(idx + 1, body_end + 1):
+            body_line = lines[j]
+            m2 = re.match(r"^\s*var\s+\w+\s*:=\s*(.+)$", body_line)
+            if not m2:
+                continue
+            rhs = m2.group(1).split("#")[0].strip()
+            if " as " in rhs:
+                continue
+            if not re.match(r"^%s\b" % re.escape(var), rhs):
+                continue
+            inferences.append(f"line {j + 1}: ':=' starts with untyped loop var '{var}': {rhs[:64]}")
+
+    record(f"loop scope {path.relative_to(ROOT)}", not leaks,
+           "no out-of-scope loop variable use" if not leaks else str(leaks))
+    record(f"loop inference {path.relative_to(ROOT)}", not inferences,
+           "no ':=' over untyped loop elements" if not inferences else str(inferences))
+
+
+
+# ---------------------------------------- 2d. warning classes the editor reports
+# These mirror Godot 4.7 warnings that appear in the Debugger panel:
+#   INT_AS_ENUM_WITHOUT_CAST, INTEGER_DIVISION, SHADOWED (parameter vs function),
+#   UNUSED_PRIVATE_CLASS_VARIABLE, UNUSED_VARIABLE.
+ENUM_PROP = re.compile(r"\.(physical_keycode|keycode|unicode|button_index)\s*=\s*int\(")
+INT_DIV_LITERAL = re.compile(r"\b\w+\s*/\s*\d+\b")
+UNUSED_PRIV_DECL = re.compile(r"^\s*var\s+(_\w+)\s*(?::[^=]+)?(?:=|$)")
+FUNC_DECL = re.compile(r"^func\s+(\w+)\s*\(([^)]*)\)")
+
+
+def check_warning_classes(path: Path, src: str) -> None:
+    lines = src.splitlines()
+
+    enum_hits = [f"line {i + 1}: {l.strip()[:70]}" for i, l in enumerate(lines)
+                 if ENUM_PROP.search(l)]
+    record(f"enum casts {path.relative_to(ROOT)}", not enum_hits,
+           "no int() into an enum property" if not enum_hits else str(enum_hits))
+
+    div_hits = []
+    for i, l in enumerate(lines):
+        code = l.split("#")[0]
+        if " var " in code or code.strip().startswith("var "):
+            if INT_DIV_LITERAL.search(code) and "float(" not in code and not re.search(r"\d+\.\d+", code):
+                div_hits.append(f"line {i + 1}: {code.strip()[:70]}")
+    record(f"integer division {path.relative_to(ROOT)}", not div_hits,
+           "no integer division by a literal" if not div_hits else str(div_hits))
+
+    func_names = {m.group(1) for m in (FUNC_DECL.match(l) for l in lines) if m}
+    shadow_hits = []
+    for i, l in enumerate(lines):
+        m = FUNC_DECL.match(l)
+        if not m:
+            continue
+        for param in m.group(2).split(","):
+            pname = param.strip().split(":")[0].split("=")[0].strip()
+            if pname.startswith("*") or pname.startswith("/"):
+                pname = pname[1:]
+            if pname and pname in func_names:
+                shadow_hits.append(f"line {i + 1}: parameter '{pname}' shadows func {pname}()")
+    record(f"parameter shadowing {path.relative_to(ROOT)}", not shadow_hits,
+           "no parameter shadows a function" if not shadow_hits else str(shadow_hits))
+
+    unused_priv = []
+    for i, l in enumerate(lines):
+        m = UNUSED_PRIV_DECL.match(l)
+        if not m:
+            continue
+        name = m.group(1)
+        uses = len(re.findall(r"\b%s\b" % re.escape(name), src))
+        if uses <= 1:
+            unused_priv.append(f"line {i + 1}: {name}")
+    record(f"unused private vars {path.relative_to(ROOT)}", not unused_priv,
+           "no unused private members" if not unused_priv else str(unused_priv))
+
+    unused_local = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^(\t*)var\s+(\w+)\s*(?::[^=]+)?:=", l)
+        if not m:
+            continue
+        indent = len(m.group(1))
+        name = m.group(2)
+        used_after = False
+        for j in range(i + 1, len(lines)):
+            text = lines[j]
+            if not text.strip():
+                continue
+            cur = len(text) - len(text.lstrip("\t"))
+            if cur < indent:
+                break
+            if re.search(r"\b%s\b" % re.escape(name), text.split("#")[0]):
+                used_after = True
+                break
+        if not used_after:
+            unused_local.append(f"line {i + 1}: {name}")
+    record(f"unused locals {path.relative_to(ROOT)}", not unused_local,
+           "all locals are read" if not unused_local else str(unused_local))
+
+
 # ------------------------------------------------------------------- 3. scenes
 EXT_RES = re.compile(r'\[ext_resource type="[^"]+" path="res://([^"]+)"')
 NODE_LINE = re.compile(r'^\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?', re.M)
@@ -324,7 +504,159 @@ def check_data() -> None:
            "all item constants exist in items.json" if not missing_in_json else f"missing {missing_in_json}")
 
 
-# ------------------------------------------------------------------- 5. reports
+# ---------------------------------------------------------- 5. imported assets
+def check_imported_assets() -> None:
+    """Provenance, integrity and placement checks for the imported CC0 GLB layer."""
+    import hashlib
+
+    kit = ROOT / "scripts/world/asset_kit.gd"
+    record("imported asset kit", kit.is_file(), f"found {kit.relative_to(ROOT)}" if kit.is_file() else "scripts/world/asset_kit.gd missing")
+
+    manifest_path = ROOT / "assets/external/3dassets-dev/manifest.json"
+    if not manifest_path.is_file():
+        record("imported manifest", False, "assets/external/3dassets-dev/manifest.json missing")
+        return
+    try:
+        manifest = json.loads(read(manifest_path))
+    except json.JSONDecodeError as exc:
+        record("imported manifest", False, f"manifest is not valid JSON: {exc}")
+        return
+    entries = manifest.get("entries", [])
+    record("imported manifest", bool(entries), f"{len(entries)} provenance entries")
+
+    attribution: list[str] = []
+    known: set[str] = set()
+    for entry in entries:
+        slug = str(entry.get("asset_id", ""))
+        known.add(slug)
+        for key in ("provider", "license", "source_url", "local_path", "recorded_at", "sha256"):
+            if not entry.get(key):
+                attribution.append(f"{slug}: missing {key}")
+        if "cc0" not in str(entry.get("license", "")).lower():
+            attribution.append(f"{slug}: licence not CC0 ({entry.get('license')})")
+        rel = str(entry.get("local_path", ""))
+        if rel.startswith("/") or ".." in rel.split("/"):
+            attribution.append(f"{slug}: unsafe local_path {rel}")
+        if not rel or not (ROOT / rel).is_file():
+            attribution.append(f"{slug}: file missing at {rel}")
+    record("imported provenance", not attribution,
+           "; ".join(attribution[:5]) or f"{len(known)} entries fully attributed and present")
+
+    broken: list[str] = []
+    for entry in entries:
+        slug = str(entry.get("asset_id", ""))
+        rel = str(entry.get("local_path", ""))
+        if not rel or not (ROOT / rel).is_file():
+            continue
+        blob = (ROOT / rel).read_bytes()
+        if len(blob) < 20 or blob[0:4] != b"glTF":
+            broken.append(f"{slug}: not a GLB")
+            continue
+        if int.from_bytes(blob[8:12], "little") != len(blob):
+            broken.append(f"{slug}: declared length mismatch")
+            continue
+        if entry.get("sha256") and hashlib.sha256(blob).hexdigest() != entry["sha256"]:
+            broken.append(f"{slug}: sha256 mismatch")
+    record("imported GLB integrity", not broken,
+           "; ".join(broken[:5]) or f"{len(known)} GLB files valid and hash-matched")
+
+    # The runtime GLBs are the ones actually loaded; they must not require an
+    # extension the engine may not implement (KHR_mesh_quantization was the
+    # reason 17 of 18 models failed to load).
+    runtime_problems: list[str] = []
+    runtime_seen = 0
+    for entry in entries:
+        slug = str(entry.get("asset_id", ""))
+        rel = str(entry.get("runtime_path", ""))
+        if not rel:
+            runtime_problems.append(f"{slug}: no runtime_path")
+            continue
+        path = ROOT / rel
+        if not path.is_file():
+            runtime_problems.append(f"{slug}: runtime file missing")
+            continue
+        runtime_seen += 1
+        blob = path.read_bytes()
+        if len(blob) < 20 or blob[0:4] != b"glTF":
+            runtime_problems.append(f"{slug}: runtime not a GLB")
+            continue
+        json_len = int.from_bytes(blob[12:16], "little")
+        try:
+            doc = json.loads(blob[20:20 + json_len])
+        except json.JSONDecodeError:
+            runtime_problems.append(f"{slug}: runtime JSON chunk invalid")
+            continue
+        if doc.get("extensionsRequired"):
+            runtime_problems.append(f"{slug}: still requires {doc['extensionsRequired']}")
+        if entry.get("runtime_sha256") and hashlib.sha256(blob).hexdigest() != entry["runtime_sha256"]:
+            runtime_problems.append(f"{slug}: runtime sha256 mismatch")
+    record("imported runtime GLBs", not runtime_problems and runtime_seen == len(entries),
+           "; ".join(runtime_problems[:5]) or f"{runtime_seen} runtime GLBs valid with no required extensions")
+
+    plan_path = ROOT / "data/hearthvale_asset_placement.json"
+    if not plan_path.is_file():
+        record("imported placement", False, "data/hearthvale_asset_placement.json missing")
+        return
+    try:
+        plan = json.loads(read(plan_path))
+    except json.JSONDecodeError as exc:
+        record("imported placement", False, f"placement JSON invalid: {exc}")
+        return
+    placements = plan.get("placements", [])
+    anchors = {
+        "shrine_lanterns", "shrine_center", "farm_beds", "hearthvale.lodge",
+        "hearthvale.farm", "hearthvale.street", "hearthvale.bridge",
+        "hearthvale.shrine", "hearthvale.overlook", "hearthvale.mill",
+    }
+    problems: list[str] = []
+    seen: dict[tuple[float, float], int] = {}
+    ids: dict[str, int] = {}
+    for index, place in enumerate(placements, start=1):
+        pid = str(place.get("poi", ""))
+        if not pid:
+            problems.append(f"#{index}: no stable id")
+        elif pid in ids:
+            problems.append(f"#{index}: duplicate id {pid} (also #{ids[pid]})")
+        else:
+            ids[pid] = index
+        if str(place.get("model", "")) not in known:
+            problems.append(f"#{index}: model not in manifest")
+        if place.get("at") == "anchor":
+            if place.get("anchor") not in anchors:
+                problems.append(f"#{index}: unknown anchor {place.get('anchor')}")
+        elif "x" not in place or "z" not in place:
+            problems.append(f"#{index}: world placement without x/z")
+        else:
+            x, z = float(place["x"]), float(place["z"])
+            if not (abs(x) < 90.0 and abs(z) < 90.0):
+                problems.append(f"#{index}: coordinate outside the valley ({x}, {z})")
+            key = (round(x, 2), round(z, 2))
+            if key in seen:
+                problems.append(f"#{index}: duplicate position {key}")
+            seen[key] = index
+        if float(place.get("scale", 1.0)) <= 0.0:
+            problems.append(f"#{index}: non-positive scale")
+    record("imported placement", not problems,
+           "; ".join(problems[:5]) or f"{len(placements)} placements valid across {len(known)} models")
+
+    # Spawn safety: the ground must collide from above and the player must have
+    # both a fall guard and a ground-snapping spawn.
+    terrain_src = read(ROOT / "scripts/world/terrain.gd") if (ROOT / "scripts/world/terrain.gd").is_file() else ""
+    wayfarer_src = read(ROOT / "scripts/player/wayfarer.gd") if (ROOT / "scripts/player/wayfarer.gd").is_file() else ""
+    spawn_src = read(ROOT / "scripts/world/hearthvale.gd") if (ROOT / "scripts/world/hearthvale.gd").is_file() else ""
+    spawn_issues: list[str] = []
+    if "faces.append(v00)\n\t\t\tfaces.append(v01)\n\t\t\tfaces.append(v11)" not in terrain_src:
+        spawn_issues.append("terrain collision is not counter-clockwise from above")
+    if "_guard_against_falling" not in wayfarer_src or "set_spawn_point" not in wayfarer_src:
+        spawn_issues.append("wayfarer lacks the fall guard or spawn point")
+    for needed in ("_checkpoint_is_sane", "_snap_player_to_ground", "set_spawn_point"):
+        if needed not in spawn_src:
+            spawn_issues.append(f"hearthvale spawn misses {needed}")
+    record("spawn safety wiring", not spawn_issues,
+           "; ".join(spawn_issues) or "CCW ground collision, checkpoint sanity, ground snap and fall guard wired")
+
+
+# ------------------------------------------------------------------- 6. reports
 def check_reports() -> None:
     reports = ROOT / "reports"
     latest = sorted(p.name for p in reports.glob("(latest) *"))
@@ -343,6 +675,8 @@ def main() -> int:
         check_indentation(f, src)
         check_res_paths(f, src)
         check_variant_inference(f, src)
+        check_loop_scope(f, src)
+        check_warning_classes(f, src)
 
     table = build_symbol_table(files)
     for f in files:
@@ -350,6 +684,7 @@ def main() -> int:
     check_input_actions(files)
     check_scenes()
     check_data()
+    check_imported_assets()
     check_reports()
 
     print("=" * 78)

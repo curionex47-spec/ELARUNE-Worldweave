@@ -157,14 +157,23 @@ static func _template(slug: String) -> Node3D:
 	var generated: Node = null
 	var origin := ""
 
-	# 1. Editor-imported resource, when the importer has produced one.
-	var primary: String = str(_runtime_paths.get(slug, _paths.get(slug, "")))
-	var imported_path: String = str(_paths.get(slug, ""))
-	if ResourceLoader.exists(imported_path) and imported_path.get_extension() == "glb":
+	# 1. Editor-imported resource, when the importer has produced one. Check the
+	# runtime copy first: the original provider GLBs may be valid=false while the
+	# dequantized copies import cleanly, and an exported build only keeps the
+	# imported resource, not the raw .glb.
+	var imported_candidates: Array = []
+	if _runtime_paths.has(slug):
+		imported_candidates.append(str(_runtime_paths[slug]))
+	imported_candidates.append(str(_paths[slug]))
+	for cand in imported_candidates:
+		var imported_path := str(cand)
+		if not ResourceLoader.exists(imported_path):
+			continue
 		var res: Resource = ResourceLoader.load(imported_path, "", ResourceLoader.CACHE_MODE_REUSE)
 		if res is PackedScene:
 			generated = (res as PackedScene).instantiate()
 			origin = "imported_resource"
+			break
 
 	# 2/3. Runtime parse of the dequantized GLB, then the original.
 	if generated == null:

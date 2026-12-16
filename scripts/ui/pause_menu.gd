@@ -11,7 +11,6 @@ signal menu_requested
 const TABS := ["journal", "satchel", "wayfarer", "settings"]
 
 var _current_tab: String = "journal"
-var _tab_buttons: Dictionary = {}
 var _content: VBoxContainer
 var _body: VBoxContainer
 var _confirm_row: HBoxContainer
@@ -60,7 +59,6 @@ func _build_shell() -> void:
 		b.custom_minimum_size = Vector2(200, 50)
 		b.pressed.connect(func() -> void: show_tab(tab))
 		rail.add_child(b)
-		_tab_buttons[tab] = b
 	rail.add_child(UiKit.spacer(12))
 	var resume := UiKit.button("Resume", true)
 	resume.pressed.connect(close)

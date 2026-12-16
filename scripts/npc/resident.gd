@@ -19,8 +19,6 @@ var pose: String = "idle"
 var kind: String = "npc"
 
 var _speed: float = 1.25
-var _greeted: bool = false
-var _settled: bool = false
 
 
 func setup(anchor_table: Dictionary) -> void:
@@ -56,11 +54,9 @@ func tick(delta: float) -> void:
 		body.face_yaw(atan2(dir.x, dir.z), delta)
 		if body != null:
 			body.animate(delta, _speed, true, 0.0)
-		_settled = false
 	else:
 		if body != null:
 			body.animate(delta, 0.0, true, 0.0)
-		_settled = true
 		_face_player(delta)
 
 
@@ -127,7 +123,6 @@ func interact(player: Node) -> void:
 	options.append({"text": "Farewell", "primary": true, "callback": Callable()})
 	hud.show_dialogue(name_text, text, options)
 	AudioService.play_ui("paper")
-	_greeted = true
 
 
 func _contextual_line() -> String:

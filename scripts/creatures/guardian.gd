@@ -26,7 +26,7 @@ func _build() -> void:
 	add_child(_root)
 	var b := GeoBatch.new()
 	# Legs and hips.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		b.box_at(Vector3(sx * 0.42, 0.55, 0), Vector3(0.36, 1.1, 0.42), 0.0, c["guardian_wood"], "wood")
 		b.box_at(Vector3(sx * 0.42, 0.12, 0.06), Vector3(0.42, 0.24, 0.6), 0.0, c["bark"], "wood")
 	b.box_at(Vector3(0, 1.25, 0), Vector3(1.05, 0.5, 0.7), 0.0, c["guardian_wood"], "wood")
@@ -35,7 +35,7 @@ func _build() -> void:
 	b.box_at(Vector3(0, 2.1, 0.14), Vector3(0.7, 1.0, 0.6), 0.3, c["bark"], "wood")
 	b.box_at(Vector3(0, 1.62, 0.3), Vector3(0.9, 0.2, 0.3), 0.0, c["vines"], "foliage")
 	# Shoulders, arms, antlers.
-	for sx2 in [-1.0, 1.0]:
+	for sx2: float in [-1.0, 1.0]:
 		b.box_at(Vector3(sx2 * 0.82, 2.3, 0), Vector3(0.5, 0.5, 0.5), 0.0, c["bark"], "wood")
 		b.box_at(Vector3(sx2 * 1.05, 1.85, 0.1), Vector3(0.32, 1.1, 0.32), sx2 * 0.12, c["guardian_wood"], "wood")
 		b.box_at(Vector3(sx2 * 1.15, 1.2, 0.2), Vector3(0.3, 0.42, 0.3), 0.0, c["bark"], "wood")
@@ -46,7 +46,7 @@ func _build() -> void:
 	b.box_at(Vector3(0, 3.2, 0), Vector3(0.5, 0.16, 0.4), 0.0, c["vines"], "foliage")
 	b.commit_visual(_root)
 
-	for sx3 in [-1.0, 1.0]:
+	for sx3: float in [-1.0, 1.0]:
 		var eye := MeshInstance3D.new()
 		var qm := BoxMesh.new()
 		qm.size = Vector3(0.16, 0.1, 0.06)

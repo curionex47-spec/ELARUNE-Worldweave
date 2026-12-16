@@ -21,11 +21,8 @@ var _camera: Camera3D
 var _line_label: Label
 var _beat: int = -1
 var _finishing: bool = false
-var _replay: bool = false
 var _ui: CanvasLayer
 
-var _moon_a: MeshInstance3D
-var _moon_b: MeshInstance3D
 var _sun: DirectionalLight3D
 var _environment: Environment
 var _sky_material: ProceduralSkyMaterial
@@ -33,8 +30,7 @@ var _water: MeshInstance3D
 
 
 func _ready() -> void:
-	var payload := SceneRouter.take_payload()
-	_replay = bool(payload.get("replay", false))
+	SceneRouter.take_payload()  # clears any pending route payload
 	_build_set()
 	_build_camera()
 	_build_ui()
@@ -63,7 +59,7 @@ func _build_set() -> void:
 			a, c["rock_dark"] if i % 3 == 0 else c["rock"], "stone")
 
 	# The First Weaver arch, to the east.
-	for sx in [-1.0, 1.0]:
+	for sx: float in [-1.0, 1.0]:
 		batch.box_at(Vector3(11.0, 3.2, -3.0 + sx * 3.2), Vector3(1.0, 7.5, 1.0), 0.0, c["shrine_stone"], "stone")
 	batch.box_at(Vector3(11.0, 7.2, -3.0), Vector3(1.2, 1.0, 7.6), 0.0, c["shrine_stone"], "stone")
 	batch.box_at(Vector3(11.0, 8.0, -3.0), Vector3(1.6, 0.5, 8.2), 0.0, c["ruin_moss"], "stone")
@@ -135,8 +131,9 @@ func _build_set() -> void:
 	_sun.directional_shadow_max_distance = 60.0
 	add_child(_sun)
 
-	_moon_a = _moon("MoonAsh", Vector3(-34, 26, -70), 4.4, Color(0.96, 0.95, 0.90))
-	_moon_b = _moon("MoonEmber", Vector3(-22, 31, -74), 2.6, Color(0.99, 0.86, 0.70))
+	# Both moons are added to the tree by _moon(); they need no handle here.
+	_moon("MoonAsh", Vector3(-34, 26, -70), 4.4, Color(0.96, 0.95, 0.90))
+	_moon("MoonEmber", Vector3(-22, 31, -74), 2.6, Color(0.99, 0.86, 0.70))
 
 
 func _moon(node_name: String, pos: Vector3, radius: float, color: Color) -> MeshInstance3D:

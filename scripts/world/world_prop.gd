@@ -28,7 +28,6 @@ var world: Node = null
 var visuals: Node3D
 var _prompt_anchor: Node3D
 var _lit: bool = false
-var _bridge_visual: Node3D = null
 var _glow_mesh: Node3D = null
 
 
@@ -89,7 +88,7 @@ func _build() -> void:
 			verb_text = "Plant"
 		"bench":
 			b.box_at(Vector3(0, 0.85, 0), Vector3(2.2, 0.18, 1.0), 0.0, c["timber_light"], "wood")
-			for sx in [-1.0, 1.0]:
+			for sx: float in [-1.0, 1.0]:
 				b.box_at(Vector3(sx * 0.9, 0.45, 0), Vector3(0.2, 0.9, 0.8), 0.0, c["timber_dark"], "wood")
 			b.box_at(Vector3(-0.5, 1.0, -0.28), Vector3(0.5, 0.16, 0.34), 0.4, c["iron"], "stone")
 			b.box_at(Vector3(0.4, 1.0, 0.1), Vector3(0.4, 0.12, 0.3), 1.1, c["timber_warm"], "wood")
@@ -134,7 +133,7 @@ func _build() -> void:
 		"well":
 			b.cylinder(Transform3D(Basis(), Vector3(0, 0.45, 0)), 1.3, 0.9, 10, c["stone_wall"], "stone")
 			b.cylinder(Transform3D(Basis(), Vector3(0, 0.92, 0)), 1.08, 0.1, 10, Color(0.22, 0.30, 0.34), "gloss")
-			for sx2 in [-1.0, 1.0]:
+			for sx2: float in [-1.0, 1.0]:
 				b.box_at(Vector3(sx2 * 1.0, 1.7, 0), Vector3(0.22, 1.8, 0.22), 0.0, c["timber_dark"], "wood")
 			b.prism(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, 2.55, 0)), 2.4, 0.85, 2.4, c["thatch"], "matte")
 			b.collider_box(Vector3(0, 0.6, 0), Vector3(2.6, 1.2, 2.6))
@@ -173,8 +172,8 @@ func _build() -> void:
 			verb_text = "Light the hearth"
 		"table":
 			b.box_at(Vector3(0, 0.72, 0), Vector3(1.7, 0.14, 0.9), 0.0, c["timber_light"], "wood")
-			for sx3 in [-1.0, 1.0]:
-				for sz in [-1.0, 1.0]:
+			for sx3: float in [-1.0, 1.0]:
+				for sz: float in [-1.0, 1.0]:
 					b.box_at(Vector3(sx3 * 0.72, 0.36, sz * 0.34), Vector3(0.14, 0.72, 0.14), 0.0,
 						c["timber_dark"], "wood")
 			b.box_at(Vector3(0.4, 0.82, 0.1), Vector3(0.3, 0.1, 0.4), 0.3, c["cloth_cream"], "matte")
@@ -218,7 +217,6 @@ func _build_broken_bridge(b: GeoBatch) -> void:
 	b.box_at(Vector3(0.2, 0.30, 2.5), Vector3(2.2, 0.14, 0.4), -0.22, c["timber_warm"], "wood")
 	b.box_at(Vector3(-1.2, 0.65, 0.4), Vector3(0.16, 1.2, 0.16), 0.0, c["timber_dark"], "wood")
 	b.box_at(Vector3(1.2, 0.65, 0.4), Vector3(0.16, 1.2, 0.16), 0.0, c["timber_dark"], "wood")
-	_bridge_visual = null
 
 
 # ------------------------------------------------------------------ lifecycle ---

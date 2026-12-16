@@ -58,7 +58,7 @@ func refresh_quality() -> void:
 
 # ------------------------------------------------------------------ transitions ---
 
-func goto_scene(path: String, payload: Dictionary = {}, message: String = "") -> void:
+func goto_scene(path: String, next_payload: Dictionary = {}, message: String = "") -> void:
 	if _fading:
 		push_warning("[SceneRouter] ignored re-entrant transition to %s" % path)
 		return
@@ -67,7 +67,8 @@ func goto_scene(path: String, payload: Dictionary = {}, message: String = "") ->
 		return
 	_fading = true
 	_back_handler = Callable()
-	_payload = payload
+	# `next_payload` was named `payload`, which shadowed payload() below.
+	_payload = next_payload
 	AudioService.play_ui("paper")
 	await _fade_to(1.0, 0.28, message)
 	var err := get_tree().change_scene_to_file(path)

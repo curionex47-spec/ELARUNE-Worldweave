@@ -17,10 +17,6 @@ var _moon_a: MeshInstance3D
 var _moon_b: MeshInstance3D
 var _rain: GPUParticles3D
 var _weather: String = "clear"
-var _star_field: MeshInstance3D
-
-var _cached_phase: String = ""
-
 
 func build(target_terrain: Terrain) -> void:
 	terrain = target_terrain
@@ -168,8 +164,14 @@ func apply_time() -> void:
 	sun.light_color = Color(1.0, 0.96, 0.86).lerp(Color(1.0, 0.74, 0.48), sunset * 0.9)
 	sun.visible = day_amount > 0.02
 
+	# Ambient is sky-sourced, so a dark night sky would otherwise crush the
+	# valley to black. Hold a readable floor and let fog thin out by day.
+	environment.ambient_light_energy = lerpf(0.55, 0.9, day_amount)
+	environment.fog_density = lerpf(0.0092, 0.0062, day_amount)
+	environment.tonemap_exposure = lerpf(1.06, 1.0, day_amount)
+
 	moon_light.rotation = Vector3(-deg_to_rad(70.0), deg_to_rad(300.0), 0.0)
-	moon_light.light_energy = (1.0 - day_amount) * 0.22
+	moon_light.light_energy = (1.0 - day_amount) * 0.28
 	moon_light.visible = day_amount < 0.6
 	var moon_fade := clampf((0.28 - day_amount) * 3.0, 0.0, 1.0)
 	if _moon_a != null:

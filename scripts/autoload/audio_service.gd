@@ -11,9 +11,6 @@ signal music_changed(track_id)
 const RATE := 16000
 const BUSES := ["Music", "Ambience", "SFX", "UI", "Voice"]
 
-const UI_SFX := ["click", "hover", "paper", "confirm", "deny", "chime"]
-const WORLD_SFX := ["step_grass", "step_wood", "chop", "pickup", "plant", "water", "harvest", "craft", "jump", "land"]
-
 var _ui_cache: Dictionary = {}
 var _world_cache: Dictionary = {}
 var _music_cache: Dictionary = {}
