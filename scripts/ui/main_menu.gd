@@ -60,7 +60,7 @@ func _build_diorama() -> void:
 	# Lantern walk along the near bank.
 	for i in 5:
 		var x := -11.0 + 5.5 * float(i)
-		var z := 6.6 + sin(float(i)) * 0.8
+		var z := 4.6 + sin(float(i)) * 0.8  # keep clear of the camera at z=9
 		batch.box_at(Vector3(x, 1.2, z), Vector3(0.16, 2.4, 0.16), 0.0, c["iron"], "stone")
 		batch.box_at(Vector3(x, 2.3, z), Vector3(0.34, 0.42, 0.34), 0.0, c["window"], "glow_warm")
 
@@ -93,7 +93,7 @@ func _build_diorama() -> void:
 	var wmat := WorldMaterials.get_material("water") as ShaderMaterial
 	if wmat != null:
 		var dup := wmat.duplicate() as ShaderMaterial
-		dup.set_shader_parameter("moon_strength", 0.85)
+		dup.set_shader_parameter("moon_strength", 0.35)  # 0.85 blew the water out to white
 		dup.set_shader_parameter("opacity", 0.93)
 		dup.set_shader_parameter("flow_speed", 0.09)
 		water.material_override = dup
@@ -210,9 +210,8 @@ func _build_ui() -> void:
 	_ui.add_child(root)
 
 	var scrim := ColorRect.new()
-	scrim.color = Color(0.03, 0.04, 0.06, 0.22)
-	scrim.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	scrim.anchor_right = 0.46
+	scrim.color = Color(0.03, 0.04, 0.06, 0.20)  # full-rect: a left-only scrim left a visible vertical seam
+	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(scrim)
 
@@ -233,11 +232,13 @@ func _build_ui() -> void:
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cols.add_child(left)
 
-	var title := UiKit.label("ELARUNE", 52, ThemeService.palette.ink)
+	var title := UiKit.label("ELARUNE", 52, Color(0.96, 0.92, 0.82))  # parchment on dusk; palette ink was unreadable here
 	left.add_child(title)
-	left.add_child(UiKit.label("THE WORLDWEAVE", 17, ThemeService.palette.accent))
+	left.add_child(UiKit.label("THE WORLDWEAVE", 17, Color(0.72, 0.88, 0.66)))
 	left.add_child(UiKit.spacer(6))
-	left.add_child(UiKit.body("An offline, single-player life-simulation adventure. One Wayfarer, one valley, and a river that has forgotten its own order.", 15, true))
+	var blurb := UiKit.body("An offline, single-player life-simulation adventure. One Wayfarer, one valley, and a river that has forgotten its own order.", 15, true)
+	blurb.add_theme_color_override("font_color", Color(0.88, 0.86, 0.78))
+	left.add_child(blurb)
 	left.add_child(UiKit.spacer(14))
 
 	var buttons := UiKit.vbox(8)
@@ -255,7 +256,7 @@ func _build_ui() -> void:
 	cont.pressed.connect(_on_continue)
 	buttons.add_child(cont)
 	if not has_save:
-		buttons.add_child(UiKit.label("No journey saved yet.", 12, ThemeService.palette.ink_soft))
+		buttons.add_child(UiKit.label("No journey saved yet.", 12, Color(0.82, 0.80, 0.72)))
 
 	var newb := UiKit.button("New Journey", false)
 	newb.pressed.connect(func() -> void: SceneRouter.goto_creator())
